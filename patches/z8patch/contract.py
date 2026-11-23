@@ -208,6 +208,9 @@ def verify_contract(old,new,features):
     end=((loader[0]>>5)&65535)|(((loader[1]>>5)&65535)<<16)
     need(end==0x40BA3000 and not any(new[0xa44000:0xa44060]), 'About resources and private RAM')
     need((new[0xE0FE90:0xE0FE94]!=old[0xE0FE90:0xE0FE94])==raw,'pre-capture hook ownership')
+    for va in (0x410DD4D8,0x410E95A8,0x410D71E0,0x410DDE5C):
+        at = va-base
+        need((new[at:at+4]!=old[at:at+4])==raw,'release-mode bank hook ownership')
     for va in (0x40EC8D24,0x40EC8D28,0x406C2304,0x410B7C64):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==photo,'photo capture hook ownership')
