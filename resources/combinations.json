@@ -1056,7 +1056,7 @@
       "bytes": 4,
       "purpose": "recall release modes: Release mode pages: row of the stored value",
       "old_sha256": "68e74820fb5e9a4c292a0cfd1a93d3e55444158ac1e9fc16e6b5ad142c5e2856",
-      "new_sha256": "033932d6a9f5db3d1d8cbe82094db1eadeb3c6470cfdb278678a4f50de4b0f61"
+      "new_sha256": "9b99a69d1323867e055a5b59158e1a1e2629d0694d800709cc8ee37e55b7054d"
     },
     {
       "offset": "0x3b6090",
@@ -1161,7 +1161,7 @@
       "bytes": 1616,
       "purpose": "recall release modes: menu pages",
       "old_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
-      "new_sha256": "32cd49dcf380807ef1e8f6e96779d0604dafd6a6d817fc9550332b427447e8a9"
+      "new_sha256": "39d0192388a58ed757a2fbb7bf383bf931e3dc9dc55efc761599089f3ab1b4f9"
     },
     {
       "offset": "0x89f000",
@@ -1172,10 +1172,10 @@
     },
     {
       "offset": "0x89f200",
-      "bytes": 876,
+      "bytes": 900,
       "purpose": "recall release modes: code",
-      "old_sha256": "b7fbec450a4da215d0f778737445d0d3ad164d12e33b31e982eb75b64b4585e0",
-      "new_sha256": "d242046b7f29ef9d9db73e6ef5a40b760232d6b16f0d54d9426524c14cdff7de"
+      "old_sha256": "fa807c957eafe34b850cb453a096df2e5899f0902a837fccd59f9aafa869fb44",
+      "new_sha256": "3d0876dc42778949518437ebfec98f4e52f7a00c42255c9cec7ac6b90123b45f"
     },
     {
       "offset": "0x89f800",
@@ -1959,7 +1959,7 @@
       "bytes": 512,
       "purpose": "recall release modes: events of the frame rate rows",
       "old_sha256": "1bf66849f7a362f75509cef232227604501bb21420dcc2c63ba00992526148ae",
-      "new_sha256": "f1c5300bb9bf986fa77e01d606a7bdaa42abad89e9ff8548dccbee17bb1b4d4a"
+      "new_sha256": "ba3131053d1c3f120bc09d423191ec37017e50d8f338281e8f4e9be47880581e"
     },
     {
       "offset": "0x3992d10",
@@ -2092,14 +2092,14 @@
       "bytes": 8,
       "purpose": "recall release modes: Release mode page refresh, body controls (state 24Eh)",
       "old_sha256": "6c3316bffe8a979188f5e4f3d3844c2f5333adbb29d9ae5cfce3f11faa02a449",
-      "new_sha256": "d54c892d49a50e6cbf8ef3c5894b8f873d5f9022a5dd5fb6ca4a190b93a093f9"
+      "new_sha256": "67a56f9afffe7601811aa0689d6ffb4f6eac57a7f92c0f6af42770dcd949915d"
     },
     {
       "offset": "0x4bf8878",
       "bytes": 8,
       "purpose": "recall release modes: Release mode page refresh, lens and grip controls (state 308h)",
       "old_sha256": "69e832d8bf49a5c2a31106b3ee89378b7a12e3b8059421fae971124cfb95c16a",
-      "new_sha256": "d54c892d49a50e6cbf8ef3c5894b8f873d5f9022a5dd5fb6ca4a190b93a093f9"
+      "new_sha256": "67a56f9afffe7601811aa0689d6ffb4f6eac57a7f92c0f6af42770dcd949915d"
     },
     {
       "offset": "0x4c03828",

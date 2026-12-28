@@ -56,7 +56,7 @@ SITES = {                                       # VA: (stock word, entry label, 
     0x40515FD8: (0x321F03E9, 'rsf_cursor', 'Release mode pages: row of the stored value'),
 }
 # The burst icons with 15, 30, 60 and 120 are those of the stock live view (64x32; most menu icons are 72x36).
-ICON_S, ICON_BURST = 0x1656, 0x17E2
+ICON_S = 0x1656
 # Continuous high-speed and Continuous low-speed get the icons of that size too: stock 72x36 icon -> 64x32 icon.
 SPEED_ICONS = {
     0xDB7: 0x85B, 0xDB8: 0x85C, 0xDB9: 0x85D, 0xDBA: 0x85E, 0xDBB: 0x85F, 0xDBC: 0x14BA, 0xDBE: 0x14BB, 0xDB5: 0x14BC,
@@ -223,7 +223,13 @@ def code(rows_at):
     b.b(0x405131B8)
 
     # ---- Refresh callback of the Release mode page: the stock one (icons of the first two rows), then the icon of the
-    # new row in the same way: the selected frame rate, or the plain burst icon when no C mode is stored ----
+    # new row: the selected frame rate, or none when no C mode is stored.  Icon number 0 is a real picture, so the
+    # element is set to mode 0, which draws nothing (4032AE44h), as stock does at 40472F4Ch ----
+    b.label('rsf_refresh_set')
+    b.raw(0xAA1303E0)                           # mov x0,x19
+    b.bl(0x403F61EC)                            # (element, mode, number)
+    b.raw(0xA8C17BF3)                           # ldp x19,x30,[sp],#0x10
+    b.raw(0xD65F03C0)
     b.label('rsf_refresh')
     b.raw(0xA9BF7BF3)                           # stp x19,x30,[sp,#-0x10]!
     b.raw(0xAA0003F3)                           # mov x19,x0
@@ -240,13 +246,15 @@ def code(rows_at):
     b.movk_w16(0, ID_MODE >> 16)
     b.bl(0x403EC398)
     for value, _, icon, _ in EXTRA:
-        b.mov_w(1, icon)
+        b.mov_w(2, icon)
         b.cmp_wi(0, value)
-        b.b_cond('eq', 'refresh_set')
-    b.mov_w(1, ICON_BURST)
-    b.label('refresh_set')
-    b.raw(0xAA1303E0)                           # mov x0,x19
-    b.bl(0x403F645C)
+        b.b_cond('eq', 'refresh_show')
+    b.mov_w(1, 0)
+    b.mov_w(2, 0)
+    b.b(b.labels['rsf_refresh_set'])
+    b.label('refresh_show')
+    b.mov_w(1, 1)                               # mode 1: icon
+    b.b(b.labels['rsf_refresh_set'])
     b.label('refresh_done')
     b.raw(0xA8C17BF3)                           # ldp x19,x30,[sp],#0x10
     b.raw(0xD65F03C0)
@@ -412,7 +420,7 @@ def edits(eg, strings):
         require([w[0] for w in words] == [0x416, 0x417, 0x3C0] and listing[4] & 0xFFFF == 3,
                 'recall release modes: stock rows')
         group = words[0]
-        group[0], group[5], group[6] = TITLE, ICON_BURST, GROUP_ITEM
+        group[0], group[6] = TITLE, GROUP_ITEM          # no icon number, as stock: the refresh callback sets it
         tables = struct.unpack_from('<3Q', eg, listing[3] - BASE)
         opened = []
 
