@@ -6,14 +6,14 @@
 
 ### 新增
 
-- **释放模式随照片拍摄菜单库切换。** “扩展菜单库”开启时，单张、低速／高速连拍、C15、C30、C60、C120 和自拍保存在每个照片拍摄菜单库（A–D）中，选择菜单库时恢复。关闭时行为同原厂，并恢复开启前的释放模式。“管理菜单库 › 复制”一并复制。低速／高速连拍速度和预拍选项仍跟随自定义设定库。没有菜单项和新字符串。作者已在 Z8 上测试菜单库切换、扩展菜单库开／关、复制和关机后保持（固件 03.12.r2，模块字节与本版本相同）。见[释放模式随菜单库切换](docs/release-mode-banks.md)。
+- **释放模式随照片拍摄菜单库切换。** “扩展菜单库”开启时，单张、低速／高速连拍、C15、C30、C60、C120 和自拍保存在每个照片拍摄菜单库（A–D）中，选择菜单库时恢复。关闭时行为同原厂，并恢复开启前的释放模式。“管理菜单库 › 复制”一并复制。低速／高速连拍速度和预拍选项仍跟随自定义设定库。没有菜单项和新字符串。PR 作者已在 Z8 上测试菜单库切换、扩展菜单库开／关、复制和关机后保持（固件 03.12.r2，不含下述重设和载入的修改）；本版本的菜单库切换、重设、载入和关机后保持已在另一台 Z8 上测试。见[释放模式随菜单库切换](docs/release-mode-banks.md)。
 
 ### 合并时的修改
 
 - 按 v0.5.2 的 `patches/` 目录结构移植。v0.5.2 起所有组合的复制边界都是 0x40BA3000，PR 中修改仅 RAW 组合复制边界的部分不再需要。
 - 发布包的源码清单补入 `patches/z8relbank`。
 - “重设照片拍摄菜单”现将所重设菜单库的释放模式设为单张（PR 中保持不变）。原厂重设会同时关闭扩展菜单库；若重设前为开启，当前释放模式也变为单张，其他菜单库的释放模式保留。新增第五处钩子 0x410D74B0。
-- 从存储卡载入菜单设定后，四个菜单库的释放模式均设为单张（文件不包含释放模式）；扩展菜单库开启时，当前释放模式也变为单张。新增第六处钩子 0x410D7434。
+- 从存储卡载入菜单设定后，四个菜单库的释放模式均设为单张（文件不包含释放模式）；若载入前或载入后扩展菜单库为开启，当前释放模式也变为单张。新增第六处钩子 0x410D7434。文件将扩展菜单库从开启变为关闭的情况尚未在机身上测试。
 - macOS 和 Windows 构建工具的 RAW 预拍说明加入释放模式随菜单库切换（含限制与指南链接）。
 - macOS 构建工具：版本号默认值改为 04.10；此前用旧版本构建过时，不再沿用上次的 04.09。
 
@@ -27,14 +27,14 @@ Changes since v0.5.2, limited to the RAW pre-capture group; the seven selections
 
 **Added**
 
-- Release mode per photo shooting menu bank. With Extended menu banks On, Single frame, Continuous L/H, C15, C30, C60, C120 and self-timer are stored in each photo shooting menu bank (A–D) and restored when it is selected. Off behaves as stock and restores the release mode used before it was turned On. Manage menu banks › Copy copies it too. Continuous L/H frame rates and the pre-release capture options still follow the Custom settings bank. No menu rows or strings. The author tested bank switching, Extended menu banks On/Off, Copy and retention after power-off on a Z8 (firmware 03.12.r2, the same module bytes as this release). See [Release mode per photo shooting menu bank](docs/release-mode-banks.md).
+- Release mode per photo shooting menu bank. With Extended menu banks On, Single frame, Continuous L/H, C15, C30, C60, C120 and self-timer are stored in each photo shooting menu bank (A–D) and restored when it is selected. Off behaves as stock and restores the release mode used before it was turned On. Manage menu banks › Copy copies it too. Continuous L/H frame rates and the pre-release capture options still follow the Custom settings bank. No menu rows or strings. The PR's author tested bank switching, Extended menu banks On/Off, Copy and retention after power-off on a Z8 (firmware 03.12.r2, without the Reset and Load changes below); bank switching, Reset, Load and retention after power-off in this release were tested on another Z8. See [Release mode per photo shooting menu bank](docs/release-mode-banks.md).
 
 **Changed while merging**
 
 - Ported to the v0.5.2 `patches/` layout. Since v0.5.2 every selection copies up to 0x40BA3000, so the PR's RAW-only copy-boundary change is dropped.
 - The release source list now includes `patches/z8relbank`.
 - Reset photo shooting menu now sets the reset bank's release mode to Single frame (the PR left it unchanged). The stock reset also turns Extended menu banks Off; if it was On, the live release mode becomes Single frame too, and the other banks keep theirs. This adds a fifth hook at 0x410D74B0.
-- Loading menu settings from a card now sets all four banks' release modes to Single frame, as the file does not contain them; with Extended menu banks On, the live release mode becomes Single frame too. This adds a sixth hook at 0x410D7434.
+- Loading menu settings from a card now sets all four banks' release modes to Single frame, as the file does not contain them; if Extended menu banks is On before or after the load, the live release mode becomes Single frame too. This adds a sixth hook at 0x410D7434. Loading a file that turns Extended menu banks from On to Off has not been tested on a camera.
 - The RAW pre-capture description in the macOS and Windows builders now covers the release mode per bank, with its limits and a guide link.
 - macOS builder: the version defaults to 04.10, also for users who built with an earlier release, instead of keeping their last 04.09.
 

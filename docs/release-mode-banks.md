@@ -10,7 +10,7 @@
 
 使用 `--features raw-precapture` 时，若“照片拍摄菜单”中的**扩展菜单库**为“开启”，释放模式（单张拍摄、低速连拍、高速连拍、C15、C30、C60、C120 和自拍）会保存在每个照片拍摄菜单库（A–D）中，选择该菜单库时恢复。例如：菜单库 A = C30，菜单库 B = 高速连拍，菜单库 C = 单张拍摄。对应[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 1 项。
 
-**状态：已在 Z8 机身上测试（固件 03.12.r2，与本分支相同的代码与地址）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持也已确认正常。**
+**状态：PR #67 的作者已在 Z8 机身上测试（固件 03.12.r2，不含后来加入的重设和载入钩子）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持也已确认正常。v0.5.3（04.10）在另一台 Z8 上测试：菜单库切换、“重设照片拍摄菜单”、从存储卡载入菜单设定以及关机后保持均正常。尚未在机身上测试：载入的文件将扩展菜单库从“开启”变为“关闭”的情况。**
 
 ### 行为
 
@@ -20,7 +20,7 @@
 - “管理菜单库”›“复制”会连同菜单库一起复制释放模式。
 - 切换到 C15–C120 时的附带调整与用释放模式按钮选择该模式时相同（原厂规则）。
 - 低速连拍和高速连拍的拍摄速度以及预拍选项（预拍连拍和释放后连拍，DS 02001C11h／02001C12h）不在此列：与原厂一样跟随“自定义设定库”。
-- “重设照片拍摄菜单”将所重设菜单库的释放模式设为单张；原厂重设任一菜单库时都会把扩展菜单库恢复为“关闭”，此后所有菜单库共用当前释放模式；若重设前为“开启”，当前释放模式也变为单张。其他菜单库保留各自的释放模式，再次开启扩展菜单库后即可使用。恢复出厂设置（“重设所有设定”）会清除已保存的值。存储卡上的“保存／载入菜单设定”不包含这些值；成功载入后，四个菜单库的释放模式均设为单张，扩展菜单库为“开启”时当前释放模式也变为单张。
+- “重设照片拍摄菜单”将所重设菜单库的释放模式设为单张；原厂重设任一菜单库时都会把扩展菜单库恢复为“关闭”，此后所有菜单库共用当前释放模式；若重设前为“开启”，当前释放模式也变为单张。其他菜单库保留各自的释放模式，再次开启扩展菜单库后即可使用。恢复出厂设置（“重设所有设定”）会清除已保存的值。存储卡上的“保存／载入菜单设定”不包含这些值；成功载入后，四个菜单库的释放模式均设为单张；若载入前或载入后扩展菜单库为“开启”，当前释放模式也变为单张。
 - 没有菜单项，不新增字符串。
 
 ### 原理
@@ -37,9 +37,9 @@
 | 0x410D71E0 | `bl 0x410DDA64`（复制菜单库） | 复制源菜单库的释放模式字节 |
 | 0x410DDE5C | `bl 0x41012CF0`（复制到当前菜单库时的 C 档检查） | 恢复复制得到的释放模式 |
 | 0x410D74B0 | `b 0x410D79B0`（重设分派函数 0x410D7374 中“重设照片拍摄菜单”的尾调用，w0 = 菜单库） | 原厂重设列表（0x44183208）的第一项就是扩展菜单库，因此在重设之前读取该设置；若为“开启”且当前选择的是其他菜单库，先把当前释放模式存入该菜单库。重设之后把所重设菜单库的字节设为单张；若重设前为“开启”，经原厂单项设定函数 0x410D61D0（入队、06000108h 规则、提交，在原厂重设已释放的设置锁下）把当前释放模式设为单张 |
-| 0x410D7434 | `bl 0x410DF358`（重设分派函数的类型 2：从存储卡载入菜单设定，w1 = 0） | 载入成功后把菜单库 A–D 的字节设为单张（全局值不变）；扩展菜单库为“开启”且当前释放模式不是单张时，经 0x410D61D0 设为单张。此处分派函数持有设置锁 0xA047E55C8，因此钩子在该调用前释放锁，之后重新取得 |
+| 0x410D7434 | `bl 0x410DF358`（重设分派函数的类型 2：从存储卡载入菜单设定，w1 = 0） | 载入成功后把菜单库 A–D 的字节设为单张（全局值不变）；载入前或载入后扩展菜单库为“开启”且当前释放模式不是单张时，经 0x410D61D0 设为单张。此处分派函数持有设置锁 0xA047E55C8，因此钩子在该调用前释放锁，之后重新取得 |
 
-- 代码：`patches/z8relbank/patcher.py`，用 `patches.z8prores.a64.Block` 汇编为 0x409FF800 处的 1,392 字节，没有编译单元（`resources/compiled.json` 不变）。v0.5.2 起所有组合的代码复制边界都是 0x40BA3000，已覆盖整个预拍代码区，因此复制边界不变。`patches/z8patch/contract.py` 检查六处钩子仅在选择 `raw-precapture` 时存在。`resources/combinations.json` 中包含 `raw-precapture` 的 8 种配置各增加 7 行，其余不变。
+- 代码：`patches/z8relbank/patcher.py`，用 `patches.z8prores.a64.Block` 汇编为 0x409FF800 处的 1,420 字节，没有编译单元（`resources/compiled.json` 不变）。v0.5.2 起所有组合的代码复制边界都是 0x40BA3000，已覆盖整个预拍代码区，因此复制边界不变。`patches/z8patch/contract.py` 检查六处钩子仅在选择 `raw-precapture` 时存在。`resources/combinations.json` 中包含 `raw-precapture` 的 8 种配置各增加 7 行，其余不变。
 
 ## English
 
@@ -47,7 +47,7 @@
 
 Installed with `--features raw-precapture`. With **Extended menu banks** On in the Photo shooting menu, the release mode (Single frame, Continuous L, Continuous H, C15, C30, C60, C120 and self-timer) is stored in each photo shooting menu bank (A–D) and restored when that bank is selected. Example: bank A = C30, bank B = Continuous H, bank C = Single frame. Item 1 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41).
 
-**Status: tested on a Z8 (firmware 03.12.r2, the same code at the same address as this branch): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off were also confirmed working.**
+**Status: tested on a Z8 by the author of PR #67 (firmware 03.12.r2, without the Reset and Load hooks added later): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off were also confirmed working. v0.5.3 (04.10) was tested on another Z8: switching banks, Reset photo shooting menu, loading menu settings from a card and retention after power-off all work. Not yet tested on a camera: loading a file that turns Extended menu banks from On to Off.**
 
 ### Behaviour
 
@@ -57,7 +57,7 @@ Installed with `--features raw-precapture`. With **Extended menu banks** On in t
 - Manage menu banks › Copy copies the release mode with the bank.
 - The side effects of C15–C120 are applied as when the mode is chosen with the release mode button (stock rules).
 - The Continuous L and Continuous H frame rates and the Pre-Release Capture options (pre-release and post-release burst, DS 02001C11h/02001C12h) are not included: they follow the Custom settings bank, as in stock firmware.
-- Reset photo shooting menu sets the reset bank's release mode to Single frame. The stock reset of any bank also turns Extended menu banks Off, after which all banks share the live release mode; if it was On before the reset, the live release mode becomes Single frame too. The other banks keep their release modes, which apply again once Extended menu banks is turned back On. A factory reset ("Reset all settings") clears the stored values. Save/load menu settings on a memory card does not include them; after a successful load, all four banks' release modes are set to Single frame, and with Extended menu banks On the live release mode becomes Single frame too.
+- Reset photo shooting menu sets the reset bank's release mode to Single frame. The stock reset of any bank also turns Extended menu banks Off, after which all banks share the live release mode; if it was On before the reset, the live release mode becomes Single frame too. The other banks keep their release modes, which apply again once Extended menu banks is turned back On. A factory reset ("Reset all settings") clears the stored values. Save/load menu settings on a memory card does not include them; after a successful load, all four banks' release modes are set to Single frame, and if Extended menu banks is On before or after the load, the live release mode becomes Single frame too.
 - No menu item and no strings.
 
 ### How it works
@@ -74,6 +74,6 @@ Installed with `--features raw-precapture`. With **Extended menu banks** On in t
 | 0x410D71E0 | `bl 0x410DDA64` (copy bank) | copies the source bank's release-mode byte |
 | 0x410DDE5C | `bl 0x41012CF0` (C-mode check when copying into the selected bank) | restores the copied release mode |
 | 0x410D74B0 | `b 0x410D79B0` (the reset dispatcher 0x410D7374's tail call for Reset photo shooting menu, w0 = bank) | Extended menu banks is the first item of the stock reset list (0x44183208), so the hook reads it before the reset; if it is On and another bank is selected, the live release mode is stored in that bank first. After the reset, sets the reset bank's byte to Single frame; if Extended menu banks was On, sets the live release mode to Single frame through the stock single-setting setter 0x410D61D0 (queue, the 06000108h rule, commit; the stock reset has released the settings lock by then) |
-| 0x410D7434 | `bl 0x410DF358` (type 2 of the reset dispatcher: load menu settings from the card, w1 = 0) | after a successful load, sets the bytes of banks A–D to Single frame (the global value is kept); with Extended menu banks On and the live release mode not Single frame, sets it to Single frame through 0x410D61D0. The dispatcher holds the settings lock 0xA047E55C8 here, so the hook releases it before that call and takes it again afterwards |
+| 0x410D7434 | `bl 0x410DF358` (type 2 of the reset dispatcher: load menu settings from the card, w1 = 0) | after a successful load, sets the bytes of banks A–D to Single frame (the global value is kept); with Extended menu banks On before or after the load and the live release mode not Single frame, sets it to Single frame through 0x410D61D0. The dispatcher holds the settings lock 0xA047E55C8 here, so the hook releases it before that call and takes it again afterwards |
 
-- Code: `patches/z8relbank/patcher.py`, 1,392 bytes at 0x409FF800 assembled with `patches.z8prores.a64.Block`; no compiled unit (`resources/compiled.json` is unchanged). Since v0.5.2 every selection copies up to 0x40BA3000, which already covers the whole pre-capture cave, so the copy boundary is unchanged. `patches/z8patch/contract.py` checks that the six hooks are present exactly when `raw-precapture` is selected. In `resources/combinations.json` each of the 8 profiles with `raw-precapture` gains 7 rows; nothing else changes.
+- Code: `patches/z8relbank/patcher.py`, 1,420 bytes at 0x409FF800 assembled with `patches.z8prores.a64.Block`; no compiled unit (`resources/compiled.json` is unchanged). Since v0.5.2 every selection copies up to 0x40BA3000, which already covers the whole pre-capture cave, so the copy boundary is unchanged. `patches/z8patch/contract.py` checks that the six hooks are present exactly when `raw-precapture` is selected. In `resources/combinations.json` each of the 8 profiles with `raw-precapture` gains 7 rows; nothing else changes.

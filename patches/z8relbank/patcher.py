@@ -36,7 +36,8 @@ Six one-word hooks (each checked against the stock word):
   H5  410D7434  bl 410DF358 (w1 = 0), reset type 2 of the dispatcher 410D7374: Load menu settings from the card
                 (NCSET012.bin on either card; both callers of the dispatcher reach it).  The file has no release modes, so
                 after a successful load the bytes of banks A..D are set to Single frame (the global value is kept).
-                With Extended menu banks On and the live release mode not Single frame, the live release mode is set
+                With Extended menu banks On before or after the load (the file contains that setting) and the live
+                release mode not Single frame, the live release mode is set
                 to Single frame through 410D61D0; the dispatcher holds the settings lock 0xA047E55C8 here, so the hook
                 releases it around that call and takes it again before returning to the dispatcher's own unlock.
 
@@ -296,7 +297,13 @@ def code():
     # ---- rb_load (H5): w0 = card, w1 = 0; called by the reset dispatcher under the settings lock ----
     b.label('rb_load')
     size = _prologue(b, 1)
+    b.mov_wr(19, 0)
+    b.bl('rb_ext_on')                   # before the load: the file can turn Extended menu banks Off
+    b.mov_wr(20, 0)
+    b.mov_wr(0, 19)
+    b.mov_w(1, 0)
     b.bl(LOAD_FILE)
+    b.mov_wr(19, 20)                    # Extended menu banks before the load
     b.mov_wr(20, 0)
     b.tbz_w(20, 0, 'load_out')
     for bank in range(4):
@@ -305,7 +312,8 @@ def code():
         b.mov_w(10, SINGLE)
         b.strb_w(10, 9)
     b.bl('rb_ext_on')
-    b.cbz_w(0, 'load_out')
+    _orr_w(b, 0, 0, 19)
+    b.cbz_w(0, 'load_out')              # Off before and after the load
     _mov_w32(b, 0, ID_MODE)
     b.mov_x(1, ZR)
     b.bl('rb_get')

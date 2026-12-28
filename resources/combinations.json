@@ -1101,10 +1101,10 @@
     },
     {
       "offset": "0x89f800",
-      "bytes": 1392,
+      "bytes": 1420,
       "purpose": "release-mode banks: code",
-      "old_sha256": "834b357d7d39eea0e0c10d11b2219f6830900756c8044936f5374c9e9490f05a",
-      "new_sha256": "fe5ecb8dcfb5e95ebd050e606ba03b8ee85fa6462b28caaa8d2b07510322bcd2"
+      "old_sha256": "9f0380200fef214623d19cbc73a44bb1e57a1d0c1451135c5c0124bd20544d1e",
+      "new_sha256": "119fe5c5c5961dde061a026ab36d5db7ed4e24ea5c6c3a6e2ed1718d55c09c50"
     },
     {
       "offset": "0x8f0000",
