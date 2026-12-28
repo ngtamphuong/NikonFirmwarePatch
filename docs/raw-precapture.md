@@ -30,7 +30,7 @@ v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调�
 - 打开菜单或 i 菜单、进入待机或关机时，调用结束，恢复原来的释放模式。连拍期间松开按钮，本次连拍仍按调用的模式继续。
 - 换回其他固件后，保存的 C 档不起作用，释放模式保持不变，该菜单显示“单张拍摄”。
 
-基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。已在 Z8 上测试：各档之间的调用、C 档与单张／低速／高速连拍互相调用、RAW 与 RAW＋JPEG 文件、多重曝光／HDR 合成／间隔拍摄时不切换、“保存当前设定”，以及菜单设定的保存与载入。
+基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。已在 Z8 上测试：各档之间的调用、C 档与单张／低速／高速连拍互相调用、RAW 与 RAW＋JPEG 文件、多重曝光／HDR 合成／间隔拍摄时不切换、“保存当前设定”，以及菜单设定的保存与载入。v0.5.6 的菜单和图标也已在 Z8 上测试。
 
 ### 机内单张处理
 
@@ -91,7 +91,7 @@ Since v0.5.5, Release mode in Recall shooting functions and Recall shooting func
 - Opening a menu or the i menu, standby and switching the camera off end the recall and return to the previous release mode. If the button is released during a burst, that burst continues in the recalled mode.
 - On other firmware a stored C mode has no effect: the release mode stays as it is, and the menu shows Single frame.
 
-Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Tested on a Z8: recalls between C modes and in both directions between C modes and Single frame, Continuous L and H; RAW and RAW+JPEG files; no change during multiple exposure, HDR overlay and interval timer shooting; Save current settings; saving and loading menu settings.
+Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Tested on a Z8: recalls between C modes and in both directions between C modes and Single frame, Continuous L and H; RAW and RAW+JPEG files; no change during multiple exposure, HDR overlay and interval timer shooting; Save current settings; saving and loading menu settings. The v0.5.6 menu and icons were tested on a Z8 too.
 
 ### Processing one image on the camera
 
