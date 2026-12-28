@@ -2,18 +2,20 @@
 
 ## v0.5.4 — 预拍选项和连拍速度随照片拍摄菜单库切换 / Pre-release options and frame rates per photo shooting menu bank
 
-以下为相对 v0.5.3 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的 7 种组合除“关于NFP”中的工具版本外与 v0.5.3 相同。示例固件版本为 04.11。
+以下为相对 v0.5.3 的变化，涉及 RAW 预拍组和静态照片工具组；不含这两组的 3 种组合除“关于NFP”中的工具版本外与 v0.5.3 相同。示例固件版本为 04.11。
 
 - **预拍选项和连拍速度随照片拍摄菜单库切换。** “扩展菜单库”开启时，预拍连拍、释放后连拍以及低速／高速连拍的拍摄速度与释放模式一起保存在每个照片拍摄菜单库（A–D）中。原厂固件中这四项属于自定义设定库；切换照片拍摄菜单库也会改变所选自定义设定库中的值，以最后切换的菜单库为准。已在 Z8 机身上测试。见[说明](docs/release-mode-banks.md)。
 - “重设照片拍摄菜单”把所重设菜单库的这四项设为原厂默认值。从存储卡载入菜单设定后，四个菜单库均从文件中的值开始。
+- **“像素变化合成”页面改用原厂菜单框架。** 打开后左侧菜单栏保持显示，标题栏右侧有返回图标（与 MENU 相同）。页码只在超过 20 组时显示，并靠近返回图标。扫描不到约 1 秒时不再闪现“正在扫描存储卡”。合成引擎未改。只在模拟器中测试，尚未在相机上测试。见[像素位移指南](docs/pixelshift.md)。
 - 修正 README 中全选示例的 SHA-256；v0.5.3 的 README 列出的是加入重设和载入修改之前的值。
 
 ### English
 
-Changes since v0.5.3, limited to the RAW pre-capture group; the seven selections without `raw-precapture` match v0.5.3 apart from the toolkit version on About NFP. The example firmware version is 04.11.
+Changes since v0.5.3, limited to the RAW pre-capture and still photo tools groups; the three selections with neither match v0.5.3 apart from the toolkit version on About NFP. The example firmware version is 04.11.
 
 - **Pre-release options and frame rates per photo shooting menu bank.** With Extended menu banks On, the pre-release burst, post-release burst and Continuous L/H frame rates are stored in each photo shooting menu bank (A–D) together with the release mode. In stock firmware these four belong to the Custom settings bank; selecting a photo shooting menu bank also changes them in the selected Custom settings bank, and the last bank selected wins. Tested on a Z8. See [the guide](docs/release-mode-banks.md).
 - Reset photo shooting menu sets these four settings of the reset bank to the stock defaults. After loading menu settings from a card, all four banks start from the values in the file.
+- **Pixel shift merge opens inside the stock menu frame.** The left sidebar stays visible and the title bar has a back icon, which acts as MENU. The page counter appears only with more than 20 groups, next to the back icon. "Scanning cards..." no longer flashes by; it appears only when a scan takes longer than about a second. The merge engine is unchanged. Tested in an emulator only, not yet on a camera. See [the guide](docs/pixelshift.md#english).
 - Corrected the SHA-256 of the full-selection example in the README; v0.5.3's README listed the value from before the Reset and Load changes.
 
 ## [v0.5.3](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.3) — 释放模式随照片拍摄菜单库切换 / Release mode per photo shooting menu bank

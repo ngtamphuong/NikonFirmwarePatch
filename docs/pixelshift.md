@@ -10,6 +10,8 @@
 
 v0.5.0 的页面改用原厂菜单的按键、底栏和字形：底栏显示可点按的“MENU 取消”和“OK 确定”，左键与 MENU 一样返回，确认页选择取消会回到列表，有损压缩的组显示“仅支持无损压缩”。合成引擎与 v0.4.0 相同。
 
+v0.5.4 起页面位于原厂菜单框架内：左侧菜单栏保持显示，标题栏右侧的返回图标与 MENU 相同。每页 20 组，超过一页时标题栏显示页码。扫描超过约 1 秒才显示“正在扫描存储卡”。
+
 ### 支持范围
 
 起始文件编号、文件夹和卡槽不限（v0.4.0 起已包含组识别修复；v0.3.0／r1 只认起始编号 `0001`、`2049` 等，见[已知问题](known-issues.md)）。同一文件夹中可连续拍多组，跨过 `DSC_9999` 进入下一文件夹的组也可识别。
@@ -21,7 +23,7 @@ v0.5.0 的页面改用原厂菜单的按键、底栏和字形：底栏显示可�
 1. 使用原厂像素变化拍摄取得完整组，等待写卡完成。
 2. 打开照片拍摄菜单中的“像素变化合成”。
 3. 上下移动，OK 勾选，选择开始合成并确认；已有输出的组可再次合成。
-4. 列表中按 MENU 或左键返回。合成中按 MENU 取消；OK 不取消。半按离开页面也会取消，再次进入可查看结果。等写入结束再关机或取卡。
+4. 列表中按 MENU、左键或点按返回图标返回。合成中按 MENU 取消；OK 不取消。半按离开页面也会取消，再次进入可查看结果。等写入结束再关机或取卡。
 
 ### 输出与显示
 
@@ -43,6 +45,8 @@ v0.5.0 的页面改用原厂菜单的按键、底栏和字形：底栏显示可�
 
 In v0.5.0 the page uses the stock menu keys, footer and glyphs. The footer shows tappable MENU Cancel and OK keys, the left key goes back like MENU, Cancel on the confirmation page returns to the list, and lossy groups show "Use lossless". The merge engine is unchanged from v0.4.0.
 
+Since v0.5.4 the page sits inside the stock menu frame: the left sidebar stays visible, and the back icon in the title bar acts as MENU. Each page lists 20 groups; the title bar shows the page number when there is more than one page. "Scanning cards..." appears only when a scan takes longer than about a second.
+
 ### Supported modes
 
 Any starting file number, folder and card slot is accepted (fixed since v0.4.0; v0.3.0/r1 accept only groups starting at `0001`, `2049` and similar, see [known issues](known-issues.md#english)). Several groups can be shot in one folder, and a group rolling over `DSC_9999` into the next folder is recognized.
@@ -54,7 +58,7 @@ Supports complete **4/8/16/32-frame, FX/L, 8256×5504, 14-bit lossless-compresse
 1. Capture a complete group using stock pixel-shift shooting and wait for writes to finish.
 2. Open Pixel shift merge in the photo shooting menu.
 3. Move up/down, use OK to select groups, then start and confirm merging. Groups with existing outputs can be merged again.
-4. In the list, MENU or the left key goes back. MENU cancels an active merge; OK does not. Leaving by half-press also cancels, and the result is available on re-entry. Wait for writes before power-off or card removal.
+4. In the list, MENU, the left key or the back icon goes back. MENU cancels an active merge; OK does not. Leaving by half-press also cancels, and the result is available on re-entry. Wait for writes before power-off or card removal.
 
 ### Files and display
 

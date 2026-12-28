@@ -2,6 +2,7 @@
 from patches.z8prores.package import require
 import struct
 from patches.z8prores.menu import Image
+from patches.z8patch.image import branch, movz, movk
 BASE = 1075183616
 CAVE, SLOT_END = (1083768832, 1084162048)
 RUNTIME_SOURCE, RUNTIME = (1084149760, 43218030592)
@@ -40,6 +41,18 @@ LAYOUT_BYTES = 272
 PROGRESS_LAYOUT, FOOTER_RESOURCE, FOOTER_OK = (1136180440, 15, 2713)
 REVIEW_LAYOUT_VA, TITLE_RESOURCE, LAYOUT_RESOURCES = (1084147712, 2, 17)
 C5_PAGE_RAM = 42992466496
+# Browser page inside the stock menu frame, as the stock page "Pixel shift shooting" (state 0xBD, layout 0x43DFAD10):
+# header from x = 76 beside the sidebar, back icon node 6.  Page flag 0x10 is set on every full-width stock menu page and
+# on none with the sidebar; 0x800 makes the page entry skip drawing the parent page (state 1, the sidebar).
+MENU_LAYOUT, MENU_PAGE_FLAGS, MENU_TOUCH = (0x43DFAD10, 0x80001008, (0x43ED1278, 1))
+MENU_LEFT, MENU_VIEW = (76, (76, 58, 708, 424))
+BACK_ICON, BACK_NODE, BACK_EVENT, MENU_EVENT = (0x3A5, 6, 0x306, 0x27E)   # stock 0x403AE748 gives node 6 event 0x306
+# Browser hooks, between the review layout and the runtime image.  The compiled unit is unchanged; two of its
+# instructions are redirected here.
+UI_HOOKS_VA = 0x409ECD00
+SCAN_SITE, SCAN_WORD, SCAN_BLANK = (0x40993370, 0x529B6A88, 0x409932F0)    # mov w8,#0xdb54; empty-label path
+COUNTER_SITE, COUNTER_WORD = (0x409931A0, 0x52800021)                      # mov w1,#1 before FW_DYNAMIC(counter, w1)
+SCAN_TEXT_POLLS = 10                                                       # GUI polls of 100 ms
 HIDE_SITE = 1079875348
 HIDE_LIST = 1118992264
 CALLBACKS = {79631984: (1079875332, 'psm_photo_entry'), 79632016: (1079875592, 'psm_photo_refresh')}
@@ -88,6 +101,51 @@ def strings(base, entries):
         new_tables.append((offsets, list(texts)))
     return (tables, blobs, new_tables, labels)
 
+def ui_hooks(browser_event):
+    """Three small routines for the browser page: (code, {name: address}).
+
+    scan     label of the only row while the cards are scanned: empty at first, "Scanning cards..." after about one
+             second.  It counts in wait_polls (runtime +0x24), which browser_poll uses only until a worker has taken
+             the job (claimed +0x14 == serial +0x10) and browser_post clears for each job.
+    counter  the page counter is visible only with more than one page (over 20 groups).  x26 - 0xC = &browser.scan.
+    back     the back icon's event acts as MENU: confirmation -> list -> photo shooting menu.
+    """
+    at, out, names = UI_HOOKS_VA, bytearray(), {}
+
+    def w(*words):
+        for x in words:
+            out.extend(x if isinstance(x, bytes) else struct.pack('<I', x))
+
+    def here():
+        return at + len(out)
+    names['scan'] = here()
+    w(movz(9, RUNTIME & 0xFFFF), movk(9, RUNTIME >> 16 & 0xFFFF, 16), movk(9, RUNTIME >> 32, 32),
+      0xB940252A,                                   # ldr w10,[x9,#0x24]   wait_polls
+      0x2942312B,                                   # ldp w11,w12,[x9,#0x10] serial, claimed
+      0x6B0C017F,                                   # cmp w11,w12
+      0x54000061,                                   # b.ne +12 (browser_poll is counting)
+      0x1100054A,                                   # add w10,w10,#1
+      0xB900252A,                                   # str w10,[x9,#0x24]
+      0x7100001F | SCAN_TEXT_POLLS << 10 | 10 << 5, # cmp w10,#SCAN_TEXT_POLLS
+      0x54000042)                                   # b.hs +8
+    w(branch(here(), SCAN_BLANK))
+    w(SCAN_WORD)
+    w(branch(here(), SCAN_SITE + 4))
+    names['counter'] = here()
+    w(0xF85F4349,                                   # ldur x9,[x26,#-0xc]  scan
+      0x2A1F03E1,                                   # mov w1,wzr
+      0xB40000A9,                                   # cbz x9,+20
+      0x9141E129,                                   # add x9,x9,#0x78,lsl #12
+      0xB956F929,                                   # ldr w9,[x9,#0x16f8]  ngroups
+      0x7100513F,                                   # cmp w9,#20
+      0x1A9F97E1,                                   # cset w1,hi
+      0xD65F03C0)                                   # ret
+    names['back'] = here()
+    w(movz(1, MENU_EVENT, w=True))
+    w(branch(here(), browser_event))
+    require(at + len(out) <= RUNTIME_SOURCE, 'Browser hooks reach the runtime image')
+    return bytes(out), names
+
 def build_main(stock, code, symbols, af_code, strings_context):
     base = stock
     img = Image(stock)
@@ -112,6 +170,13 @@ def build_main(stock, code, symbols, af_code, strings_context):
             break
     require([e for _, e, _ in ok_rows] == list(OK_EVENTS), 'Pixel shift OK events')
     entry = {k: int(symbols[k]['va'], 16) for k in (ENTRY, 'psm_photo_entry', 'psm_photo_refresh')}
+    hooks, hook_at = ui_hooks(int(symbols['ps8_browser_event']['va'], 16))
+    code = bytearray(code)
+    for site, old, new in ((SCAN_SITE, SCAN_WORD, branch(SCAN_SITE, hook_at['scan'])),
+                           (COUNTER_SITE, COUNTER_WORD, branch(COUNTER_SITE, hook_at['counter'], link=True))):
+        require(struct.unpack_from('<I', code, site - CAVE)[0] == old, 'Compiled browser differs at a hook site')
+        code[site - CAVE:site - CAVE + 4] = new
+    code = bytes(code)
     put('P1 PS3 code and read-only tables (merge, NEF decoder, NEFX writer, native adapter)', CAVE - BASE, code, zero=True)
     put('PS11 AF kernel', AF_VA - BASE, af_code, zero=True)
     row = list(ROW_STOCK)
@@ -160,13 +225,18 @@ def build_main(stock, code, symbols, af_code, strings_context):
         x0, y0, x1, y1 = coords
         r[6:10] = [x0 | y0 << 16, x1 | y1 << 16] * 2
         return r
-    title = resource(1138697736, 1)
+    menu = [resource(MENU_LAYOUT, i) for i in range(4)]
+    require(menu[0][1] == 6 and menu[0][6] == MENU_LEFT and menu[0][14] == 3 and menu[1][0] == PIXEL_SHIFT_STRING
+            and menu[1][1] == 1 and menu[2][:2] == [BACK_ICON, 4] and menu[2][14] == BACK_NODE and not any(menu[3]),
+            'stock Pixel shift shooting layout')
+    header, title, back = menu[:3]
+    title = rect(title, (82, 8, 525, 48))
     title[0] = ids['label']
     title[14] = 5120
     background = rect(resource(1138697736, 0), (0, 56, 720, 426))
     background[10:14] = [35] * 4
     background[14] = 5121
-    footer = resource(1138697736, 7)
+    footer = rect(resource(1138697736, 7), (MENU_LEFT, 426, 720, 480))
     footer[14] = 5122
     # Factory two-button group 149 builds distinct touch targets from real keys.
     # Its designer supplies icon spacing and right-to-left ordering.
@@ -182,11 +252,12 @@ def build_main(stock, code, symbols, af_code, strings_context):
     require((first_event[0xAE2], first_event[0xABD]) == (0x27E, 0x2AE),
             'Unexpected native footer actions')
     buttons[14] = 5123
-    counter = rect(resource(1138697736, 5), (592, 8, 714, 48))
+    counter = rect(resource(1138697736, 5), (529, 8, 645, 48))
     counter[0] = 276
+    counter[2:4] = [2, 2]                                                  # right-aligned beside the back icon
     counter[14] = 5125
     counter[10:14] = [56, 56, 39, 39]
-    layout = b''.join((struct.pack('<17I', *r) for r in [resource(1138697736, 0), title, footer, buttons, counter])) + bytes(68)
+    layout = b''.join((struct.pack('<17I', *r) for r in [header, title, footer, buttons, counter, back])) + bytes(68)
     rows_va = sub_at + len(layout)
     count = 24
     rows_blob = bytearray()
@@ -199,20 +270,24 @@ def build_main(stock, code, symbols, af_code, strings_context):
         rows_blob += struct.pack('<11I', *row)
     ptrs_va = rows_va + len(rows_blob)
     table_va = ptrs_va + 8 * count
-    browser_events = (638, 643, 644, 645, 646, 651, 669, 670, 671, 672, 686, 955)
-    tables_blob = b''.join((struct.pack('<4Q', e, int(symbols['ps8_browser_event']['va'], 16) if e != 955 else 0, 0, 1676) for e in browser_events))
+    browser_events = (638, 643, 644, 645, 646, 651, 669, 670, 671, 672, 686, BACK_EVENT, 955)
+    actions = {BACK_EVENT: hook_at['back'], 955: 0}
+    tables_blob = b''.join((struct.pack('<4Q', e, actions.get(e, int(symbols['ps8_browser_event']['va'], 16)), 0, 1676) for e in browser_events))
     page_va = table_va + len(tables_blob)
     sub_page = bytearray(stock[79558672:79558672 + 80])
-    struct.pack_into('<4Q', sub_page, 0, 2147489816, sub_at, rows_va, ptrs_va)
+    struct.pack_into('<4Q', sub_page, 0, MENU_PAGE_FLAGS, sub_at, rows_va, ptrs_va)
     struct.pack_into('<H', sub_page, 32, count)
-    struct.pack_into('<4h', sub_page, 34, 6, 60, 714, 418)
+    struct.pack_into('<8h', sub_page, 34, *MENU_VIEW, *MENU_VIEW)            # both orientations, as stock menu pages
+    struct.pack_into('<QH', sub_page, 64, *MENU_TOUCH)
     sub_blob = layout + rows_blob + struct.pack('<' + 'Q' * count, *[table_va] * count) + tables_blob + sub_page
     ui += bytes(sub_at - UI_VA - len(ui)) + sub_blob
-    submenu_page = dict(page=hex(page_va), layout=hex(sub_at), rows=hex(rows_va), row_tables=[hex(table_va)], template_page='0x4bdf810', template_row=0, row_count=count, frame_template='0x43df2608')
+    submenu_page = dict(page=hex(page_va), layout=hex(sub_at), rows=hex(rows_va), row_tables=[hex(table_va)], template_page='0x4bdf810', template_row=0, row_count=count, frame_template='0x43df2608', menu_template=hex(MENU_LAYOUT))
     require(UI_VA + len(ui) <= REVIEW_LAYOUT_VA, 'Unexpected firmware structure')
     review_layout = bytearray(stock[PROGRESS_LAYOUT - BASE:PROGRESS_LAYOUT - BASE + 68 * LAYOUT_RESOURCES])
     struct.pack_into('<I', review_layout, 68 * TITLE_RESOURCE, ids['review_title'])
     require(REVIEW_LAYOUT_VA + len(review_layout) <= RUNTIME_SOURCE, 'Unexpected firmware structure')
+    require(REVIEW_LAYOUT_VA + len(review_layout) <= UI_HOOKS_VA, 'Unexpected firmware structure')
+    put('P8 browser hooks: delayed scan label, page counter, back icon', UI_HOOKS_VA - BASE, hooks, zero=True)
     page[3] = UI_VA
     put('P5 private progress events; P6 submenu page (layout, rows, row tables, page record)', UI_VA - BASE, ui, zero=True)
     put(f'P6 state {SUBMENU:#x} page -> the new submenu page {page_va:#x}', STATES + 96 * SUBMENU + 80, struct.pack('<Q', page_va))
