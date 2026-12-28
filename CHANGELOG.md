@@ -6,7 +6,7 @@
 
 - **预拍选项和连拍速度随照片拍摄菜单库切换。** “扩展菜单库”开启时，预拍连拍、释放后连拍以及低速／高速连拍的拍摄速度与释放模式一起保存在每个照片拍摄菜单库（A–D）中。原厂固件中这四项属于自定义设定库；切换照片拍摄菜单库也会改变所选自定义设定库中的值，以最后切换的菜单库为准。已在 Z8 机身上测试。见[说明](docs/release-mode-banks.md)。
 - “重设照片拍摄菜单”把所重设菜单库的这四项设为原厂默认值。从存储卡载入菜单设定后，四个菜单库均从文件中的值开始。
-- **“像素变化合成”移到“像素变化拍摄”菜单的最后一行，页面改用原厂菜单框架。** 照片拍摄菜单不再有单独的一行。左侧菜单栏保持显示，标题栏右侧有返回图标（与 MENU 相同），页码只在超过 20 组时显示。打开时先扫描存储卡，再一次画出列表，避免闪烁；扫描超过约 1 秒才显示“正在扫描存储卡”。相机把“像素变化拍摄”显示为灰色时（例如 C15 至 C120、多重曝光或 HDR 叠加开启时），也不能打开合成。合成引擎未改。页面布局已在 Z8 上确认；新的菜单位置和打开方式只在模拟器中测试。见[像素位移指南](docs/pixelshift.md)。
+- **“像素变化合成”移到“像素变化拍摄”菜单的最后一行，页面改用原厂菜单框架。** 照片拍摄菜单不再有单独的一行。左侧菜单栏保持显示，标题栏右侧有返回图标（与 MENU 相同），页码只在超过 20 组时显示。打开时先扫描存储卡，再一次画出列表，避免闪烁；扫描超过约 1 秒才显示“正在扫描存储卡”。相机把“像素变化拍摄”显示为灰色时（例如 C15 至 C120、多重曝光或 HDR 叠加开启时），也不能打开合成。合成引擎未改。已在 Z8 机身上测试。见[像素位移指南](docs/pixelshift.md)。
 - 修正 README 中全选示例的 SHA-256；v0.5.3 的 README 列出的是加入重设和载入修改之前的值。
 
 ### English
@@ -15,7 +15,7 @@ Changes since v0.5.3, limited to the RAW pre-capture and still photo tools group
 
 - **Pre-release options and frame rates per photo shooting menu bank.** With Extended menu banks On, the pre-release burst, post-release burst and Continuous L/H frame rates are stored in each photo shooting menu bank (A–D) together with the release mode. In stock firmware these four belong to the Custom settings bank; selecting a photo shooting menu bank also changes them in the selected Custom settings bank, and the last bank selected wins. Tested on a Z8. See [the guide](docs/release-mode-banks.md).
 - Reset photo shooting menu sets these four settings of the reset bank to the stock defaults. After loading menu settings from a card, all four banks start from the values in the file.
-- **Pixel shift merge moves to the last row of Pixel shift shooting and opens inside the stock menu frame.** Its separate row in the photo shooting menu is gone. The left sidebar stays visible, the title bar has a back icon, which acts as MENU, and the page counter appears only with more than 20 groups. Opening scans the cards first and then draws the list once, to avoid a flash; "Scanning cards..." appears only when a scan takes longer than about a second. While the camera greys out Pixel shift shooting (for example in C15 to C120, or with multiple exposure or HDR overlay on), merge cannot be opened either. The merge engine is unchanged. The page layout was confirmed on a Z8; the new menu location and opening were tested in an emulator only. See [the guide](docs/pixelshift.md#english).
+- **Pixel shift merge moves to the last row of Pixel shift shooting and opens inside the stock menu frame.** Its separate row in the photo shooting menu is gone. The left sidebar stays visible, the title bar has a back icon, which acts as MENU, and the page counter appears only with more than 20 groups. Opening scans the cards first and then draws the list once, to avoid a flash; "Scanning cards..." appears only when a scan takes longer than about a second. While the camera greys out Pixel shift shooting (for example in C15 to C120, or with multiple exposure or HDR overlay on), merge cannot be opened either. The merge engine is unchanged. Tested on a Z8. See [the guide](docs/pixelshift.md#english).
 - Corrected the SHA-256 of the full-selection example in the README; v0.5.3's README listed the value from before the Reset and Load changes.
 
 ## [v0.5.3](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.3) — 释放模式随照片拍摄菜单库切换 / Release mode per photo shooting menu bank
