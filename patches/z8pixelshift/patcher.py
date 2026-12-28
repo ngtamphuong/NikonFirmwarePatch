@@ -2,7 +2,8 @@
 from patches.z8prores.package import require
 import struct
 from patches.z8prores.menu import Image
-from patches.z8patch.image import branch, movz, movk
+from patches.z8prores.a64 import Block
+from patches.z8patch.image import branch, table_copy
 BASE = 1075183616
 CAVE, SLOT_END = (1083768832, 1084162048)
 RUNTIME_SOURCE, RUNTIME = (1084149760, 43218030592)
@@ -20,9 +21,6 @@ ENTRY = 'psm_menu_action'
 SOURCES = ('ps8.c', 'firmware.c', 'job.c', 'job.h', 'nefx.c', 'nefx.h', 'nef.c', 'nef.h', 'psm.c', 'psm.h', 'crc32_slice8.inc', 'group.c', 'group.h', 'af_window.c', 'af_window.h', 'afrow.c', 'afrow.h', 'afrow_fma_a64.c', 'io_pipe.c', 'io_pipe.h', 'browser.c', 'browser.h', 'browser_fw.inc', 'thumbnail.c', 'thumbnail.h', 'ui_strings.h')
 TABLE_DIR, BLOB_DIR, LANGUAGES, STOCK_ENTRIES = (51496352, 59223896, 36, 3137)
 PIXEL_SHIFT_STRING = 2222
-ROWS, ROW = (63371152, 45)
-ROW_STOCK = (1082, 65535, 65535, 0, 1052741, 4903, 11283, 262148, 4294967295, 4294967295, 2)
-ROW_AUTO_CAPTURE = (1794, 2620, 1794, 0, 1052736, 65535, 11533, 262148, 4294967295, 4294967295, 2)
 ROW_ALL = 2
 ROW_ALL_STOCK = (1082, 65535, 65535, 0, 1052737, 2884, 11434, 262148, 4294967295, 4294967295, 2)
 ROW_EVENTS = 63373224
@@ -53,12 +51,23 @@ UI_HOOKS_VA = 0x409ECD00
 SCAN_SITE, SCAN_WORD, SCAN_BLANK = (0x40993370, 0x529B6A88, 0x409932F0)    # mov w8,#0xdb54; empty-label path
 COUNTER_SITE, COUNTER_WORD = (0x409931A0, 0x52800021)                      # mov w1,#1 before FW_DYNAMIC(counter, w1)
 SCAN_TEXT_POLLS = 10                                                       # GUI polls of 100 ms
-HIDE_SITE = 1079875348
+CLEAR_SITE, CLEAR_WORD = (0x40994BF4, 0xD63F0100)                          # blr x8: page entry's own FW_SCREEN(3,7)
+ENTRY_SCAN_SITE, ENTRY_SCAN_WORD, ENTRY_SCANNED = (0x40994C04, 0x889FFEBF, 0x40994C70)     # stlr wzr,[x21]
+ENTRY_POLL_SITE = 0x40994C80                                               # bl browser_poll
+# mov w1,#0x19 (photo shooting menu) before FW_TRANSITION: progress page MENU (2) and OK, browser MENU
+PARENT_SITES, PARENT_WORD = ((0x409922A4, 0x409922C4, 0x40992344, 0x40995378), 0x52800321)
+# Runtime page offsets (psm_runtime); OPENING is past the structure, inside its private 12 KiB page.
+STATE, STATUS, SERIAL, CLAIMED, WAIT_POLLS, BROWSER_PAGE, OPENING = (0x4, 0xC, 0x10, 0x14, 0x24, 0x688, 0x2FF0)
+NO_MEMORY, REQUEST_TARGET, STAY = (5, 0xC, 0x68C)
+OPEN_POLLS = 50                                                            # of 10 ms: at most half a second
+FW_SLEEP, FW_TIMER_CANCEL, FW_CHANGE_PAGE = (0x40D2D654, 0x403D7144, 0x403AD6D8)   # change page, no redraw
+# The menu row: seventh in the stock page "Pixel shift shooting" (state 0xBD)
+HOST_STATE, HOST_PAGE, HOST_ROWS, HOST_POINTERS, HOST_COUNT = (0xBD, 0xA028CF7C0, 0x43DFAE20, 0x43DFAF28, 6)
+HOST_ITEM = 0x3B97                                 # census: in no row, MOVZ immediate or aligned u32 of the all-feature EG
 HIDE_LIST = 1118992264
 CALLBACKS = {79631984: (1079875332, 'psm_photo_entry'), 79632016: (1079875592, 'psm_photo_refresh')}
-EVENTS, OK_EVENTS, EVENTS_END = (1138916160, (646, 651, 671, 686), 955)
-OK_ACTION, OK_TARGET, NEW_TARGET = (1077615528, 197, 197)
-ROW45_TARGET = SUBMENU
+OK_EVENTS = (646, 651, 671, 686)
+OK_ACTION, NEW_TARGET = (1077615528, 197)
 EVENTS_ALL, OK_EVENTS_ALL, OK_TARGET_ALL = (1138791584, (646, 671, 686), 29)
 FS_DISPATCH = 1076734092
 FS = {1076734540: ('open', 4), 1076734636: ('close', 5), 1076734796: ('read', 7), 1076734904: ('write', 8), 1076735012: ('seek', 9), 1076735236: ('create', 12), 1076735320: ('rename', 13), 1076735400: ('remove', 14), 1076736156: ('list', 23), 1076736428: ('exists', 26)}
@@ -101,50 +110,154 @@ def strings(base, entries):
         new_tables.append((offsets, list(texts)))
     return (tables, blobs, new_tables, labels)
 
-def ui_hooks(browser_event):
-    """Three small routines for the browser page: (code, {name: address}).
+def ui_hooks(symbols):
+    """Small routines for the browser page and its menu row: (code, {name: address}).
 
-    scan     label of the only row while the cards are scanned: empty at first, "Scanning cards..." after about one
-             second.  It counts in wait_polls (runtime +0x24), which browser_poll uses only until a worker has taken
-             the job (claimed +0x14 == serial +0x10) and browser_post clears for each job.
-    counter  the page counter is visible only with more than one page (over 20 groups).  x26 - 0xC = &browser.scan.
-    back     the back icon's event acts as MENU: confirmation -> list -> photo shooting menu.
+    scan        label of the only row while the cards are scanned: empty at first, "Scanning cards..." after about one
+                second.  It counts in wait_polls, which browser_poll uses only until a worker has taken the job
+                (claimed == serial) and browser_post clears for each job.
+    counter     the page counter is visible only with more than one page (over 20 groups).  x26 - 0xC = &browser.scan.
+    back        the back icon's event acts as MENU: confirmation -> list -> Pixel shift shooting menu.
+    open        OK on the menu row.  The stock page entry clears the screen, calls the page callbacks and only then
+                places the rows, so a page that starts its scan there first shows an empty list.  This routine scans
+                while the previous menu is still on screen (at most OPEN_POLLS * 10 ms; a longer scan goes on behind
+                the page as before), changes the page with the callbacks held back (OPENING), and draws once.  A result
+                waiting for review still goes to the progress page through the stock transition.
+    entry_scan  page entry: keeps the scan made by `open` instead of starting another.
+    poll        page entry's first poll, and
+    refresh     the page's refresh callback: nothing while `open` changes the page.
     """
-    at, out, names = UI_HOOKS_VA, bytearray(), {}
+    va = {k: int(v['va'], 16) for k, v in symbols.items()}
+    b = Block(UI_HOOKS_VA)
 
-    def w(*words):
-        for x in words:
-            out.extend(x if isinstance(x, bytes) else struct.pack('<I', x))
+    def ldar_w(rt, rn):
+        b.raw(0x88DFFC00 | rn << 5 | rt)
 
-    def here():
-        return at + len(out)
-    names['scan'] = here()
-    w(movz(9, RUNTIME & 0xFFFF), movk(9, RUNTIME >> 16 & 0xFFFF, 16), movk(9, RUNTIME >> 32, 32),
-      0xB940252A,                                   # ldr w10,[x9,#0x24]   wait_polls
-      0x2942312B,                                   # ldp w11,w12,[x9,#0x10] serial, claimed
-      0x6B0C017F,                                   # cmp w11,w12
-      0x54000061,                                   # b.ne +12 (browser_poll is counting)
-      0x1100054A,                                   # add w10,w10,#1
-      0xB900252A,                                   # str w10,[x9,#0x24]
-      0x7100001F | SCAN_TEXT_POLLS << 10 | 10 << 5, # cmp w10,#SCAN_TEXT_POLLS
-      0x54000042)                                   # b.hs +8
-    w(branch(here(), SCAN_BLANK))
-    w(SCAN_WORD)
-    w(branch(here(), SCAN_SITE + 4))
-    names['counter'] = here()
-    w(0xF85F4349,                                   # ldur x9,[x26,#-0xc]  scan
-      0x2A1F03E1,                                   # mov w1,wzr
-      0xB40000A9,                                   # cbz x9,+20
-      0x9141E129,                                   # add x9,x9,#0x78,lsl #12
-      0xB956F929,                                   # ldr w9,[x9,#0x16f8]  ngroups
-      0x7100513F,                                   # cmp w9,#20
-      0x1A9F97E1,                                   # cset w1,hi
-      0xD65F03C0)                                   # ret
-    names['back'] = here()
-    w(movz(1, MENU_EVENT, w=True))
-    w(branch(here(), browser_event))
-    require(at + len(out) <= RUNTIME_SOURCE, 'Browser hooks reach the runtime image')
-    return bytes(out), names
+    def opening(rt, base):                          # rt = OPENING, base = runtime
+        b.mov_x64(base, RUNTIME)
+        b.ldr_w(rt, base, OPENING)
+
+    b.label('scan')
+    b.mov_x64(9, RUNTIME)
+    b.ldr_w(10, 9, WAIT_POLLS)
+    b.ldr_w(11, 9, SERIAL)
+    b.ldr_w(12, 9, CLAIMED)
+    b.cmp_w(11, 12)
+    b.b_cond('ne', 'scan_test')                     # browser_poll is counting
+    b.add_xi(10, 10, 1)
+    b.str_w(10, 9, WAIT_POLLS)
+    b.label('scan_test')
+    b.cmp_wi(10, SCAN_TEXT_POLLS)
+    b.b_cond('hs', 'scan_text')
+    b.b(SCAN_BLANK)
+    b.label('scan_text')
+    b.raw(SCAN_WORD)
+    b.b(SCAN_SITE + 4)
+
+    b.label('counter')
+    b.raw(0xF85F4349)                               # ldur x9,[x26,#-0xc]  scan
+    b.mov_w(1, 0)
+    b.cbz_x(9, 'counter_out')
+    b.raw(0x9141E129)                               # add x9,x9,#0x78,lsl #12
+    b.ldr_w(9, 9, 0x16F8)                           # ngroups
+    b.cmp_wi(9, 20)
+    b.raw(0x1A9F97E1)                               # cset w1,hi
+    b.label('counter_out')
+    b.ret()
+
+    b.label('back')
+    b.mov_w(1, MENU_EVENT)
+    b.b(va['ps8_browser_event'])
+
+    b.label('entry_scan')                           # x21 = &state (not 1 here), x19 = &browser
+    opening(9, 8)
+    b.cmp_wi(9, 2)
+    b.b_cond('eq', 'entry_kept')
+    b.raw(ENTRY_SCAN_WORD)
+    b.b(ENTRY_SCAN_SITE + 4)
+    b.label('entry_kept')
+    b.b(ENTRY_SCANNED)
+
+    b.label('poll')
+    opening(9, 8)
+    b.cbnz_w(9, 'held')
+    b.b(va['browser_poll'])
+    b.label('refresh')
+    opening(9, 8)
+    b.cbnz_w(9, 'held')
+    b.b(va['ps8_browser_refresh'])
+    b.label('held')
+    b.mov_w(0, 0)
+    b.ret()
+
+    b.label('open')                                 # x0 = transition request, target at +0xC (0x68C: stay)
+    b.stp_pre(29, 30, -48)
+    b.add_xi(29, 31, 0)
+    b.stp(19, 20, 16)
+    b.str_x(21, 31, 32)
+    b.mov_x(19, 0)
+    b.mov_x64(20, RUNTIME)
+    b.mov_w(9, 0)                                   # the runtime page survives a power cycle
+    b.str_w(9, 20, OPENING)
+    b.mov_w(9, SUBMENU)
+    b.str_w(9, 19, REQUEST_TARGET)
+    b.bl(va[ENTRY])                                 # may turn the target into 0xC5 (review)
+    b.ldr_w(9, 19, REQUEST_TARGET)
+    b.cmp_wi(9, SUBMENU)
+    b.b_cond('ne', 'open_out')
+    b.mov_w(9, STAY)
+    b.str_w(9, 19, REQUEST_TARGET)
+    b.mov_w(9, 1)
+    b.str_w(9, 20, OPENING)
+    b.mov_w(0, 0)
+    b.bl(va['ps8_browser_entry'])                   # no page yet: borrow the text slots, start the scan
+    b.mov_w(21, OPEN_POLLS)
+    b.label('open_wait')
+    b.add_xi(9, 20, STATE)
+    ldar_w(9, 9)
+    b.cmp_wi(9, 1)
+    b.b_cond('ne', 'open_ready')
+    b.mov_w(0, 10)
+    b.bl(FW_SLEEP)
+    b.subs_wi(21, 21, 1)
+    b.b_cond('ne', 'open_wait')
+    b.b('open_page')
+    b.label('open_ready')
+    b.ldr_w(9, 20, STATUS)
+    b.cmp_wi(9, NO_MEMORY)                          # no worker: put everything back and open as before
+    b.b_cond('ne', 'open_page')
+    b.mov_w(0, 0)
+    b.bl(va['ps8_browser_exit'])
+    b.mov_w(9, 0)
+    b.b('open_change')
+    b.label('open_page')
+    b.mov_w(9, 2)
+    b.label('open_change')
+    b.str_w(9, 20, OPENING)
+    b.mov_w(0, 2)
+    b.mov_w(1, SUBMENU)
+    b.bl(FW_CHANGE_PAGE)
+    b.mov_w(9, 0)
+    b.str_w(9, 20, OPENING)
+    b.ldr_x(9, 20, BROWSER_PAGE)
+    b.cbz_x(9, 'open_failed')
+    b.mov_w(0, 0x1A)                                # one poll timer only
+    b.bl(FW_TIMER_CANCEL)
+    b.bl(va['browser_poll'])                        # publishes the scan, draws the page, starts the timer
+    b.b('open_out')
+    b.label('open_failed')
+    b.mov_w(0, 0)
+    b.bl(va['ps8_browser_exit'])
+    b.label('open_out')
+    b.mov_w(0, 0)
+    b.ldr_x(21, 31, 32)
+    b.ldp(19, 20, 16)
+    b.ldp_post(29, 30, 48)
+    b.ret()
+
+    raw = b.bytes()
+    require(UI_HOOKS_VA + len(raw) <= RUNTIME_SOURCE, 'Browser hooks reach the runtime image')
+    return raw, dict(b.labels)
 
 def build_main(stock, code, symbols, af_code, strings_context):
     base = stock
@@ -159,35 +272,23 @@ def build_main(stock, code, symbols, af_code, strings_context):
     entries = strings(stock, STOCK_ENTRIES)[2]
     strings_context.add('pixelshift', [r[1] for r in entries])
     ids = dict(zip(('label', 'help', 'row_newest', 'row_all', 'review_title'), range(3142, 3147)))
-    events = EVENTS - BASE
-    ok_rows = []
-    for i in range(256):
-        event, action, guard, target = struct.unpack_from('<4Q', stock, events + 32 * i)
-        if event in OK_EVENTS:
-            require(action == OK_ACTION and target == OK_TARGET, 'Pixel shift stock transition')
-            ok_rows.append((i, event, guard))
-        if event == EVENTS_END:
-            break
-    require([e for _, e, _ in ok_rows] == list(OK_EVENTS), 'Pixel shift OK events')
-    entry = {k: int(symbols[k]['va'], 16) for k in (ENTRY, 'psm_photo_entry', 'psm_photo_refresh')}
-    hooks, hook_at = ui_hooks(int(symbols['ps8_browser_event']['va'], 16))
+    entry = {k: int(symbols[k]['va'], 16) for k in ('psm_photo_entry', 'psm_photo_refresh')}
+    hooks, hook_at = ui_hooks(symbols)
     code = bytearray(code)
     for site, old, new in ((SCAN_SITE, SCAN_WORD, branch(SCAN_SITE, hook_at['scan'])),
-                           (COUNTER_SITE, COUNTER_WORD, branch(COUNTER_SITE, hook_at['counter'], link=True))):
+                           (COUNTER_SITE, COUNTER_WORD, branch(COUNTER_SITE, hook_at['counter'], link=True)),
+                           (CLEAR_SITE, CLEAR_WORD, struct.pack('<I', 0xD503201F)),
+                           (ENTRY_SCAN_SITE, ENTRY_SCAN_WORD, branch(ENTRY_SCAN_SITE, hook_at['entry_scan'])),
+                           (ENTRY_POLL_SITE, struct.unpack('<I', branch(ENTRY_POLL_SITE, int(symbols['browser_poll']['va'], 16), link=True))[0],
+                            branch(ENTRY_POLL_SITE, hook_at['poll'], link=True)),
+                           *((at, PARENT_WORD, struct.pack('<I', 0x52800001 | HOST_STATE << 5)) for at in PARENT_SITES)):
         require(struct.unpack_from('<I', code, site - CAVE)[0] == old, 'Compiled browser differs at a hook site')
         code[site - CAVE:site - CAVE + 4] = new
     code = bytes(code)
     put('P1 PS3 code and read-only tables (merge, NEF decoder, NEFX writer, native adapter)', CAVE - BASE, code, zero=True)
     put('PS11 AF kernel', AF_VA - BASE, af_code, zero=True)
-    row = list(ROW_STOCK)
-    row[0], row[1], row[2] = (ids['label'], ids['help'], ids['label'])
-    row[4], row[5] = (ROW_AUTO_CAPTURE[4], ROW_AUTO_CAPTURE[5])
-    put('P3 photo menu row 45 (item 0x2C13): PS3 label and help; PS11 no value column (as row 46)', ROWS + ROW * 44, struct.pack('<11I', *row))
-    put('P3 photo menu entry: hide only 0x2CAA (mov w2,#1)', HIDE_SITE - BASE, struct.pack('<I', 1384120354))
     for at, (_, name) in CALLBACKS.items():
         put(f'P3 photo menu callback -> {name}', at, struct.pack('<Q', entry[name]))
-    for i, event, guard in ok_rows:
-        put(f'P3 item 0x2C13 OK transition {event:#x} -> {ENTRY}, target {ROW45_TARGET:#x} (submenu)', events + 32 * i, struct.pack('<4Q', event, entry[ENTRY], int(symbols['psm_menu_available']['va'], 16), ROW45_TARGET))
     page = list(struct.unpack_from('<10Q', stock, 79464272))
     require(page[:5] == [2147754248, PROGRESS_LAYOUT, 1136181596, 1136181640, 1], 'Unexpected firmware structure')
     footer = struct.unpack_from('<17I', stock, PROGRESS_LAYOUT - BASE + 68 * FOOTER_RESOURCE)
@@ -281,17 +382,47 @@ def build_main(stock, code, symbols, af_code, strings_context):
     struct.pack_into('<QH', sub_page, 64, *MENU_TOUCH)
     sub_blob = layout + rows_blob + struct.pack('<' + 'Q' * count, *[table_va] * count) + tables_blob + sub_page
     ui += bytes(sub_at - UI_VA - len(ui)) + sub_blob
+    # Seventh row of the stock Pixel shift shooting page; the six stock rows and their event tables are kept.
+    host = struct.unpack_from('<10Q', stock, data_off(HOST_PAGE))
+    host_state = struct.unpack_from('<12Q', stock, STATES + 96 * HOST_STATE)
+    require(host_state[10] == HOST_PAGE and host[:4] == (0x80001000, MENU_LAYOUT, HOST_ROWS, HOST_POINTERS)
+            and host[4] & 0xFFFF == HOST_COUNT, 'stock Pixel shift shooting page')
+    host_rows = stock[HOST_ROWS - BASE:HOST_ROWS - BASE + 44 * HOST_COUNT]
+    host_pointers = struct.unpack_from(f'<{HOST_COUNT}Q', stock, HOST_POINTERS - BASE)
+    merge_row = list(struct.unpack_from('<11I', host_rows, 44 * (HOST_COUNT - 1)))      # "Starting storage folder": no value
+    require(merge_row[4:7] == [0x101040, 0xFFFF, 0x2DBD], 'stock Starting storage folder row')
+    merge_row[0], merge_row[1], merge_row[2], merge_row[6] = ids['label'], ids['help'], ids['label'], HOST_ITEM
+    seen = []
+
+    def merge_event(event, action, guard, target):
+        if event in OK_EVENTS:
+            require(action == OK_ACTION and target == 0xBE, 'stock Pixel shift shooting OK transition')
+            seen.append(event)
+            return event, hook_at['open'], int(symbols['psm_menu_available']['va'], 16), STAY
+        return event, action, guard, target
+    merge_table = table_copy(stock, host_pointers[0], merge_event)                      # row 0's table: has the help events
+    require(sorted(seen) == sorted(OK_EVENTS), 'stock Pixel shift shooting OK events')
+    ui += bytes(-len(ui) % 16)
+    host_rows_va = UI_VA + len(ui)
+    host_blob = host_rows + struct.pack('<11I', *merge_row)
+    host_blob += bytes(-len(host_blob) % 16)
+    host_pointers_va = host_rows_va + len(host_blob)
+    merge_table_va = host_pointers_va + 8 * (HOST_COUNT + 2)
+    host_blob += struct.pack(f'<{HOST_COUNT + 2}Q', *host_pointers, merge_table_va, 0) + merge_table
+    ui += host_blob
+    put('P3 Pixel shift shooting page: rows and event tables with the merge row', data_off(HOST_PAGE) + 16,
+        struct.pack('<QQH', host_rows_va, host_pointers_va, HOST_COUNT + 1))
     submenu_page = dict(page=hex(page_va), layout=hex(sub_at), rows=hex(rows_va), row_tables=[hex(table_va)], template_page='0x4bdf810', template_row=0, row_count=count, frame_template='0x43df2608', menu_template=hex(MENU_LAYOUT))
     require(UI_VA + len(ui) <= REVIEW_LAYOUT_VA, 'Unexpected firmware structure')
     review_layout = bytearray(stock[PROGRESS_LAYOUT - BASE:PROGRESS_LAYOUT - BASE + 68 * LAYOUT_RESOURCES])
     struct.pack_into('<I', review_layout, 68 * TITLE_RESOURCE, ids['review_title'])
     require(REVIEW_LAYOUT_VA + len(review_layout) <= RUNTIME_SOURCE, 'Unexpected firmware structure')
     require(REVIEW_LAYOUT_VA + len(review_layout) <= UI_HOOKS_VA, 'Unexpected firmware structure')
-    put('P8 browser hooks: delayed scan label, page counter, back icon', UI_HOOKS_VA - BASE, hooks, zero=True)
+    put('P8 browser hooks: menu row, single drawing at opening, scan label, page counter, back icon', UI_HOOKS_VA - BASE, hooks, zero=True)
     page[3] = UI_VA
     put('P5 private progress events; P6 submenu page (layout, rows, row tables, page record)', UI_VA - BASE, ui, zero=True)
     put(f'P6 state {SUBMENU:#x} page -> the new submenu page {page_va:#x}', STATES + 96 * SUBMENU + 80, struct.pack('<Q', page_va))
-    put('P6 PS8 browser state callbacks', SUB_CALLBACKS, struct.pack('<5Q', int(symbols['ps8_browser_entry']['va'], 16), int(symbols['ps8_browser_exit']['va'], 16), 1079280800, 0, int(symbols['ps8_browser_refresh']['va'], 16)))
+    put('P6 PS8 browser state callbacks', SUB_CALLBACKS, struct.pack('<5Q', int(symbols['ps8_browser_entry']['va'], 16), int(symbols['ps8_browser_exit']['va'], 16), 1079280800, 0, hook_at['refresh']))
     put('P5 hidden C5 page becomes modal progress page', 79538752, struct.pack('<10Q', *page))
     put('P7 PS11 review copy of the progress layout (title resource 2 -> "Last merge result")', REVIEW_LAYOUT_VA - BASE, bytes(review_layout), zero=True)
     callbacks = [int(symbols[k]['va'], 16) for k in ('psm_modal_entry', 'psm_modal_exit')]

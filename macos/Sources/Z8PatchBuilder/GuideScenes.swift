@@ -670,12 +670,12 @@ struct GuideScene: View {
             cropView(ratio: r, label: crop.0, badge: crop.1)
         } else if t < 20 {
             let ticked = t >= 17.35
-            CamMenu(title: CamStr.psMerge(lang), counter: "1/1",
+            CamMenu(title: CamStr.psMerge(lang),
                     rows: [CamRow(text: CamStr.psSelected(ticked ? 1 : 0)(lang)), CamRow(text: CamStr.psAll(lang)),
                            psGroup(lang, "300NCZ_8/DSC_4660", 16, merged: false, checked: ticked),
                            psGroup(lang, "300NCZ_8/DSC_4676", 4, merged: true, checked: false)],
                     cursor: stepped(t, [(0, 2), (18.2, 0)], glide: 0.5), press: max(flash(t, 17.3), flash(t, 19.3)),
-                    rail: nil, back: false, footer: true, keys: [("MENU", CamStr.cancel(lang)), ("OK", CamStr.ok(lang))])
+                    rail: 0, footer: true, keys: [("MENU", CamStr.cancel(lang)), ("OK", CamStr.ok(lang))])
         } else {
             mergeView(start: 20)
         }

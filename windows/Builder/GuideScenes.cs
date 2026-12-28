@@ -135,7 +135,7 @@ internal sealed partial class CameraFrame
             }
             Menu("psMerge",[new(string.Format(S("psSelected"),ticked?1:0)),new(S("psAll")),
                 Set("300NCZ_8/DSC_4660",16,false,ticked),Set("300NCZ_8/DSC_4676",4,true,false)],
-                Glide(18.2,2,0,.5),Math.Max(Flash(17.3),Flash(19.3)),-1,footer:true);
+                Glide(18.2,2,0,.5),Math.Max(Flash(17.3),Flash(19.3)),0,footer:true);
         }else Merge();
     }
     void Merge()
