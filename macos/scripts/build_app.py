@@ -343,11 +343,14 @@ def main():
     stdlib_files = build_runtime(python_tgz, wheel, resources / 'runtime', spec, licenses)
     stringsdata = scratch / 'stringsdata'
     stringsdata.mkdir()
-    run('swift', 'build', '-c', 'release', '--arch', 'arm64', '--package-path', MACOS,
-        '--scratch-path', scratch / 'swift', *[f for arg in ('-emit-localized-strings', '-emit-localized-strings-path', stringsdata)
-                                               for f in ('-Xswiftc', arg)])
+    swift_build = ('swift', 'build', '-c', 'release', '--arch', 'arm64', '--package-path', MACOS, '--scratch-path', scratch / 'swift')
+    run(*swift_build, *[f for arg in ('-emit-localized-strings', '-emit-localized-strings-path', stringsdata)
+                        for f in ('-Xswiftc', arg)])
     interface_strings = check_strings(stringsdata)
-    binary = scratch / 'swift/arm64-apple-macosx/release' / EXECUTABLE
+    # The products folder depends on the SwiftPM build system (arm64-apple-macosx/release for the native one,
+    # out/Products/Release for swiftbuild, the default from Swift 6.4), so ask SwiftPM where it put the executable.
+    bin_path = run(*swift_build, '--show-bin-path', stdout=subprocess.PIPE, text=True).stdout.strip()
+    binary = Path(bin_path) / EXECUTABLE
     shutil.copy2(binary, contents / 'MacOS' / EXECUTABLE)
     make_icon(resources, scratch)
     install_strings(resources, scratch)
