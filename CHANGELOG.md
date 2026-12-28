@@ -1,6 +1,6 @@
 # 更新日志 / Changelog
 
-## v0.5.5 — 重新调用拍摄功能可选 C15 至 C120 / C15 to C120 in Recall shooting functions
+## [v0.5.5](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.5) — 重新调用拍摄功能可选 C15 至 C120 / C15 to C120 in Recall shooting functions
 
 以下为相对 v0.5.4 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的 7 种组合除“关于NFP”中的工具版本外与 v0.5.4 相同。示例固件版本为 04.12。
 
