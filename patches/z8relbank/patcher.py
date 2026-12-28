@@ -11,7 +11,7 @@ Storage: padding of settings group 1Eh (storage 0xA03D70A14, saved with the grou
 A..C at 0xA03D732B1..B3 (after the u8 setting 1E53h), D at 0xA03D732B9 and the global value at 0xA03D732BA (after the
 u8 setting 1E55h).  Byte = 0x80 | mode << 4 | kind; 0 = never stored (the release mode is left as it is).
 
-Four one-word hooks (each checked against the stock word):
+Five one-word hooks (each checked against the stock word):
   H1  410DD4D8  bl 41012CF0 in the photo-bank rule 410DD1EC (both callers: the rule dispatcher stub 410E958C and
                 410DF7F8).  The batch get reads {06000108h, 0600010Ah, 06000109h} for the rule's own C-mode check
                 (C15..C120 -> 07000685h and 0700050Eh to their defaults).  The hook saves the live release mode into
@@ -25,6 +25,11 @@ Four one-word hooks (each checked against the stock word):
                 (after saving the live release mode first when the source is the selected bank).
   H3b 410DDE5C  bl 41012CF0 in the copy function's C-mode check, reached only when the target is the selected bank:
                 restores the copied release mode into the copy's change list (x21 = 0xA0480B15C).
+  H4  410D74B0  b 410D79B0, the reset dispatcher 410D7374's tail call for Reset photo shooting menu (reset types
+                9..13 -> bank 0, 0, 1, 2, 3 in w0; its only caller): after the stock reset, the bank's byte is set to
+                Single frame, and with Extended menu banks On and the reset bank selected, the live release mode is set
+                to Single frame through the stock single-setting setter 410D61D0 (queue + the 06000108h rule +
+                commit, under the settings lock that the stock reset has released by then).
 
 The settings engine runs rules one level deep (dispatcher 410EA70C: queue the request, call its rule; dependents are
 applied without their own rules), so the hook queues each change together with the stock rule's dependents, exactly
@@ -46,6 +51,9 @@ QUEUE = 0x410E9318                      # (id, value, list): append to the chang
 RULE_MODE = 0x410E3408                  # 06000108h rule body (value, list): value != 4 -> queue 06000109h = 0
 RULE_KIND = 0x410EA108                  # 0600010Ah rule (id, value, list): C-mode resets, kind 2 case, 3902h mirror
 BANK_RULE, EXT_RULE, COPY_BANK = 0x410DD1EC, 0x410DD84C, 0x410DDA64
+RESET_BANK = 0x410D79B0                 # Reset photo shooting menu (w0 = bank 0..3)
+SET_ONE = 0x410D61D0                    # (id, value): set one setting through the engine (lock, rule, commit)
+SINGLE = 0x80                           # stored byte for Single frame (mode 0, kind 0)
 
 ID_MODE, ID_KIND = 0x06000108, 0x0600010A
 ID_BANK, ID_EXT = 0x02000546, 0x0200054B
@@ -60,6 +68,7 @@ SITES = {                               # VA: (stock target, link, entry label, 
     0x410E95A8: (EXT_RULE, False, 'rb_extended', 'Extended menu banks On/Off: global release mode'),
     0x410D71E0: (COPY_BANK, True, 'rb_copy', 'Copy bank: the release mode is copied with the bank'),
     0x410DDE5C: (BATCH_GET, True, 'rb_copy_select', 'Copy bank into the selected bank: restore the copied release mode'),
+    0x410D74B0: (RESET_BANK, False, 'rb_reset', 'Reset photo shooting menu: the bank\'s release mode becomes Single frame'),
 }
 
 
@@ -234,6 +243,36 @@ def code():
     b.label('cs_out')
     b.mov_wr(0, 19)
     _epilogue(b, 2, size)
+
+    # ---- rb_reset (H4): w0 = bank; tail-called by the reset dispatcher; returns the stock reset's result ----
+    b.label('rb_reset')
+    size = _prologue(b, 1)
+    b.mov_wr(19, 0)
+    b.bl(RESET_BANK)
+    b.mov_wr(20, 0)
+    b.cmp_wi(19, 3)
+    b.b_cond('hi', 'reset_out')
+    b.mov_wr(0, 19)
+    b.bl('rb_slot')
+    b.mov_w(10, SINGLE)
+    b.strb_w(10, 9)
+    b.bl('rb_ext_on')
+    b.cbz_w(0, 'reset_out')
+    _mov_w32(b, 0, ID_BANK)
+    b.mov_x(1, ZR)
+    b.bl('rb_get')
+    b.cmp_w(0, 19)
+    b.b_cond('ne', 'reset_out')
+    _mov_w32(b, 0, ID_MODE)
+    b.mov_x(1, ZR)
+    b.bl('rb_get')
+    b.cbz_w(0, 'reset_out')             # already Single frame
+    _mov_w32(b, 0, ID_MODE)
+    b.mov_w(1, 0)
+    b.bl(SET_ONE)
+    b.label('reset_out')
+    b.mov_wr(0, 20)
+    _epilogue(b, 1, size)
 
     # ---- rb_save(w0 = slot 0..4, x1 = list or 0): slot <- current release mode (0 if not storable) ----
     b.label('rb_save')
