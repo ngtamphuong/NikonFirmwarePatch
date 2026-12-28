@@ -1,6 +1,6 @@
 # 更新日志 / Changelog
 
-## v0.5.4 — 预拍选项和连拍速度随照片拍摄菜单库切换 / Pre-release options and frame rates per photo shooting menu bank
+## [v0.5.4](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.4) — 预拍选项和连拍速度随照片拍摄菜单库切换 / Pre-release options and frame rates per photo shooting menu bank
 
 以下为相对 v0.5.3 的变化，涉及 RAW 预拍组和静态照片工具组；不含这两组的 3 种组合除“关于NFP”中的工具版本外与 v0.5.3 相同。示例固件版本为 04.11。
 
