@@ -98,7 +98,10 @@ final class BuilderModel {
         } else {
             defaults = .standard
         }
-        version = defaults.string(forKey: "lastVersion") ?? BuilderModel.defaultVersion
+        // The last build's version is kept only while the release's default is unchanged, so an update
+        // starts from its own example version instead of the previous release's (04.09 after v0.5.2).
+        version = defaults.string(forKey: "lastVersionDefault") == BuilderModel.defaultVersion
+            ? defaults.string(forKey: "lastVersion") ?? BuilderModel.defaultVersion : BuilderModel.defaultVersion
         tag = defaults.string(forKey: "lastTag") ?? "p0"
         outputParent = defaults.string(forKey: "lastOutputParent").map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first
@@ -330,6 +333,7 @@ final class BuilderModel {
         result = outcome
         stage = .succeeded
         defaults.set(version, forKey: "lastVersion")
+        defaults.set(BuilderModel.defaultVersion, forKey: "lastVersionDefault")
         defaults.set(tag, forKey: "lastTag")
         var history = (defaults.dictionary(forKey: "identityHistory") as? [String: String]) ?? [:]
         history[identity] = outcome.features.map(\.rawValue).joined(separator: "+")

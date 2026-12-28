@@ -10,7 +10,7 @@
 
 使用 `--features raw-precapture` 时，若“照片拍摄菜单”中的**扩展菜单库**为“开启”，释放模式（单张拍摄、低速连拍、高速连拍、C15、C30、C60、C120 和自拍）会保存在每个照片拍摄菜单库（A–D）中，选择该菜单库时恢复。例如：菜单库 A = C30，菜单库 B = 高速连拍，菜单库 C = 单张拍摄。对应[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 1 项。
 
-**状态：已在 Z8 机身上测试（固件 03.12.r2，与本分支相同的代码与地址）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持尚未报告测试结果。**
+**状态：已在 Z8 机身上测试（固件 03.12.r2，与本分支相同的代码与地址）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持也已确认正常。**
 
 ### 行为
 
@@ -45,7 +45,7 @@
 
 Installed with `--features raw-precapture`. With **Extended menu banks** On in the Photo shooting menu, the release mode (Single frame, Continuous L, Continuous H, C15, C30, C60, C120 and self-timer) is stored in each photo shooting menu bank (A–D) and restored when that bank is selected. Example: bank A = C30, bank B = Continuous H, bank C = Single frame. Item 1 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41).
 
-**Status: tested on a Z8 (firmware 03.12.r2, the same code at the same address as this branch): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off have not been reported yet.**
+**Status: tested on a Z8 (firmware 03.12.r2, the same code at the same address as this branch): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off were also confirmed working.**
 
 ### Behaviour
 

@@ -12,6 +12,8 @@
 
 - 按 v0.5.2 的 `patches/` 目录结构移植。v0.5.2 起所有组合的复制边界都是 0x40BA3000，PR 中修改仅 RAW 组合复制边界的部分不再需要。
 - 发布包的源码清单补入 `patches/z8relbank`。
+- macOS 和 Windows 构建工具的 RAW 预拍说明加入释放模式随菜单库切换（含限制与指南链接）。
+- macOS 构建工具：版本号默认值改为 04.10；此前用旧版本构建过时，不再沿用上次的 04.09。
 
 ### 未包含
 
@@ -29,6 +31,8 @@ Changes since v0.5.2, limited to the RAW pre-capture group; the seven selections
 
 - Ported to the v0.5.2 `patches/` layout. Since v0.5.2 every selection copies up to 0x40BA3000, so the PR's RAW-only copy-boundary change is dropped.
 - The release source list now includes `patches/z8relbank`.
+- The RAW pre-capture description in the macOS and Windows builders now covers the release mode per bank, with its limits and a guide link.
+- macOS builder: the version defaults to 04.10, also for users who built with an earlier release, instead of keeping their last 04.09.
 
 **Not included**
 
