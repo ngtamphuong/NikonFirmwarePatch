@@ -257,6 +257,8 @@ SOURCE_FILES=(
     'patches/z8quality/src/hooks.S',
     'patches/z8relbank/__init__.py',
     'patches/z8relbank/patcher.py',
+    'patches/z8rsf/__init__.py',
+    'patches/z8rsf/patcher.py',
 )
 # Tracked but kept out of the ZIP: repository configuration, figures and screenshots, colour-report data
 # and plotting, the F LUT, earlier validation pages, publisher-only tools and the macOS app source (the app
