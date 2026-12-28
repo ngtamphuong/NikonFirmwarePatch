@@ -1,6 +1,7 @@
 """One read-only Setup > About NFP page for every nonempty Z8 C 3.11 selection."""
 import struct
 
+from patches.z8patch import translations
 from patches.z8prores.package import require, sha
 from .image import BASE, branch, table_copy
 
@@ -13,29 +14,24 @@ ENTER = (0x286, 0x28B, 0x29F, 0x2AE)
 # One shared UTF-16 block for all languages. The Build line is filled after
 # composition, just like the two ordinary package identity strings.
 COMMON = 0x40BA2000
-FIXED = ('NikonFirmwarePatch', 'Z8 C 3.11   NFP 0.5.6',
+FIXED = ('NikonFirmwarePatch', 'Z8 C 3.11   NFP 0.5.7',
          '(C) 2026 Xinmiao Zhao', 'and contributors', 'Patch: GPL-3.0-only')
 BUILD = COMMON + sum(len(v.encode('utf-16le')) for v in FIXED)
 REPOSITORY = 'github.com/XinmiaoZhao/NikonFirmwarePatch'
 FIRST = 3263
-FEATURES = {
-    'video-recording': ('Video', '视频', '短片'),
-    'log-colour': ('Log', 'Log', 'Log'),
-    'still-photo-tools': ('Photo', '照片', '相片'),
-    'raw-precapture': ('RAW Pre', 'RAW 预拍', 'RAW 預拍'),
-}
+FEATURES = ('video-recording', 'log-colour', 'still-photo-tools', 'raw-precapture')
 
 
 def localized(chosen, language):
     # A static widget selects one font for the whole string. Keep the
-    # ordinary feature line outside Chinese and split only the mixed text.
+    # feature line in one string outside Chinese and split only the mixed text.
+    title = translations.text(language, translations.ABOUT)
+    video, photo, raw = translations.text(language, translations.GROUPS)
+    words = [name if key in chosen else '' for key, name in zip(FEATURES, (video, 'Log', photo, raw))]
     if language not in (8, 9):
-        groups = '  '.join(FEATURES[key][0] for key in chosen)
-        return ['About NFP', groups, '', '', '', '', '']
-    i = 1 if language == 8 else 2
-    words = [values[i] if key in chosen else '' for key, values in FEATURES.items()]
+        return [title, '  '.join(filter(None, words)), '', '', '', '', '']
     raw, space, translated = words.pop().partition(' ')
-    return [('关于NFP', '關於NFP')[i-1], '', *words, raw+space, translated]
+    return [title, '', *words, raw+space, translated]
 
 
 def chinese_runs(chosen):

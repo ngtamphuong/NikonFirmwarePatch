@@ -22,11 +22,12 @@ the three timed-shooting state machines of the capture service (40FC8C58h).  A r
 running series, so while one of them is on or running the C mode is not recalled and the release mode stays as it was.
 
 Menu: the stock Release mode page lists Continuous high-speed >, Continuous low-speed > and Single frame.  A fourth row,
-"Extended high-speed >" (in other languages Nikon's name for these modes, from the stock help text C36h), opens a page
+"Extended high-speed >" (translated in z8patch/translations.py), opens a page
 of its own with 15, 30, 60 and 120 fps, built like the stock Continuous high-speed page (states 24Fh and 309h).  The
 two pages use the states 1B1h and 9Eh, stock placeholders that only a hidden "Disable" row could open, as the other new menu pages do.
 """
 import struct
+from patches.z8patch import translations
 from patches.z8opengate.a64x import Block
 from patches.z8patch.image import table_copy
 from patches.z8prores.package import require
@@ -89,22 +90,6 @@ FAMILIES = (
     ('body controls (state 24Eh)', 0xA028BC620, 0x24F, 0x1B1),
     ('lens and grip controls (state 308h)', 0xA028CC390, 0x309, 0x9E),
 )
-# English: the name chosen for the menu.  Others: "High-speed frame capture +" as the stock help text C36h of the
-# language calls it, without the line breaks.
-_JA = 'ハイスピードフレームキャプチャー＋'
-NAMES = {
-    0: _JA, 1: 'Extended high-speed', 2: 'Bildausschnitterfassung schnell +',
-    3: 'Prise de vue haute vitesse +', 4: 'Captura fotograma alta velocidad +',
-    5: 'Acquis. fotogramma alta velocità +', 6: 'Komp.bildtagning med hög hast. +', 7: 'Snelle beeldopname +',
-    8: '高速画面捕捉+', 9: '高速畫面捕捉 +', 10: '하이스피드 프레임캡쳐 +', 11: 'Высокоскоростной захват кадра +',
-    12: 'การบันทึกเฟรมความเร็วสูง +', 13: 'Tangkapan bgkai kcptn tggi +', 14: 'Captura imagem alta velocidade +',
-    15: 'Szybkie rejestrowanie klatek +', 16: 'Nopea kuvien tallennus +', 17: 'Billedoptagelse i høj hastighed +',
-    18: 'Høyhastighet bildefeltopptak +', 19: 'Vysokorychlostní zázn. kompozice +',
-    20: 'Yüksek hızlı çerçeve yakalama +', 21: 'Nagy sebességű képrögzítés +', 22: 'Καταγρ. καρέ υψηλής ταχύτητας +',
-    23: 'Captare cadre cu viteză ridicată +', 24: 'Високошв. захоплення кадру +', 25: _JA, 26: _JA,
-    27: 'हाई-स्पीड \u095e्रेम कैप्चर +', 28: _JA, 29: _JA, 30: _JA, 31: _JA, 32: 'Високоскор. засн. на кадри +',
-    33: 'Snimanje slike velikom brzinom +', 34: 'التقاط إطار عالي السرعة +', 35: _JA,
-}
 ZR = SP = 31
 
 
@@ -314,9 +299,11 @@ def labels(eg):
         fps = text(language, FPS_30)
         require(fps.count('30') == 1 and text(language, FPS_15) == fps.replace('30', '15'),
                 'recall release modes: stock frame rate strings')
-        name = NAMES[language]
-        plain, stock = (t.translate({ord(c): None for c in ' \n-'}) for t in (name, text(language, 0xC36)))
-        require(language == 1 or plain in stock, f'recall release modes: stock name in language {language}')
+        name = translations.text(language, translations.HIGH_SPEED)
+        table, blob = (struct.unpack_from('<Q', eg, d + 8 * language)[0] - BASE for d in (0x311C5A0, 0x387AF58))
+        first, last = (struct.unpack_from('<i', eg, table + 4 * i)[0] for i in (0, 3136))
+        require(set(name) <= set(eg[blob + first:blob + last].decode('utf-16le', 'replace')),
+                f'recall release modes: characters of the menu name in language {language}')
         out.append([name, fps.replace('30', '60'), fps.replace('30', '120')])
     return out
 

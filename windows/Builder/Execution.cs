@@ -110,6 +110,7 @@ public partial class MainWindow
                 Stack(Txt(r.Filename,14.5,"Ink",true),Txt(T("%@ bytes",result.Bytes.ToString("N0")),12.5,"Muted"))),
             Rule(15),Summary(T("Identity"),r.Identity,true),Summary(T("Groups"),State.Names),
             Summary("SHA-256",result.Hash[..32]+"\n"+result.Hash[32..],true),location);
+        if(State.AfText.Length>0) card.Children.Insert(4,Summary(T("AF"),State.AfText));
         SheetContent.Children.Add(Box(card,"Card",13,15,"Line"));
         SheetContent.Children.Add(Txt(Sentence("Offline verification is not"),12,"Muted").Space(12));
         var extra=Stack();SheetContent.Children.Add(extra);

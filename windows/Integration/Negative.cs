@@ -74,7 +74,8 @@ internal static partial class Program
             "reject 9 malformed checksum cases");
         bool Accepted(string[] features,string identity)
         {
-            try { Pipeline.Identity(JsonSerializer.SerializeToElement(new{features,output_identity=identity}),r);return true; }
+            try { Pipeline.Identity(JsonSerializer.SerializeToElement(new{features,output_identity=identity,
+                subject_models=Array.Empty<string>(),af_options=Array.Empty<string>()}),r);return true; }
             catch(InvalidDataException) {return false;}
         }
         Assert(Accepted(r.Features.Reverse().ToArray(),r.Identity) && !Accepted([..r.Features,r.Features[0]],r.Identity)

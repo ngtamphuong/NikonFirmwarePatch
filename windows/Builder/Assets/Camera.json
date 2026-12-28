@@ -184,36 +184,6 @@
     "文件格式",
     "檔案格式"
   ],
-  "psMerge": [
-    "Pixel shift merge",
-    "像素变化合成",
-    "像素位移合成"
-  ],
-  "psAll": [
-    "Select all unmerged",
-    "选择全部未合成",
-    "選擇全部未合成"
-  ],
-  "psNew": [
-    "new",
-    "未合成",
-    "未合成"
-  ],
-  "psMerged": [
-    "merged",
-    "已合成",
-    "已合成"
-  ],
-  "psShots": [
-    " shots ",
-    "张",
-    "張"
-  ],
-  "psSelected": [
-    "Merge selected ({0})",
-    "合成所选组 ({0})",
-    "合成所選組 ({0})"
-  ],
   "uncroppedRaw": [
     "Uncropped RAW",
     "RAW不裁切",

@@ -1,8 +1,13 @@
-> 当前四组版本 v0.5.6 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.7 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.6；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.7；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+
+## 拍摄对象侦测与 AF
+
+- **v0.5.7 的侦测模型和 AF 选项尚未在相机上测试。** 上游也未在相机上验证单点 AF 与跟踪调整同时使用。
+- **不含 Bird AF Boost。** 不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
 
@@ -32,16 +37,6 @@
 - 新增档位沿用原 ProRes 422 路径的画幅和帧率范围；不增加 ProRes RAW 或 3:2。
 
 档位、菜单库和文件编码标识见 [ProRes 指南](prores.md)。
-
-## 像素位移合成
-
-- **v0.3.0／v0.3.0-r1 只识别起始文件编号为 `0001`、`2049`、`4097`、`6145`、`8193` 的组**，其他组列表为空（[issue #17](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/17)）。v0.4.0 起已修复；机身上从 4660 和 4664 起拍的 4 张与 16 张组均合成成功。
-- **列表不显示被拒帧的数量或原因。** 已识别为像素位移、但因格式或完整性检查被拒的帧不会出现在列表中；空列表不一定表示卡上没有像素位移照片。若相机拍出的完整组仍不出现，请保留原片并报告。
-- **输入限完整的 4／8／16／32 张 FX/L、8256×5504、14-bit 无损压缩 NEF 组。** HE／HE★、DX、残缺或重复组不能合成，RAW 预拍生成的 HE／HE★ NEF 也不适用。
-- **机内缩略图只显示首帧。** 合成输出为 NEFX，需在电脑上查看；机内回放不能用来查看最终合成结果。
-- 4／8 张组输出 8256×5504，16／32 张组输出 16512×11008。重复合成另起文件名，不覆盖原片或旧输出。
-
-组选择、输出与取消操作见[像素位移指南](pixelshift.md)。
 
 ## SDR HEIF
 
@@ -78,7 +73,12 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.6, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.7, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+
+### Subject detection and AF
+
+- **The detection models and AF options of v0.5.7 have not been tested on a camera.** Upstream has not validated single-point AF together with the tracking adjustments on a camera either.
+- **Bird AF Boost is not included.** `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture
 
@@ -104,14 +104,6 @@ Applies to the current four-group release, v0.5.6, built from official Nikon Z8 
 
 - Resetting the movie menu does not reset the added grade; select the desired grade again.
 - Dimensions and frame rates remain those of stock ProRes 422. ProRes RAW and 3:2 are not added.
-
-### Pixel shift
-
-- **v0.3.0/v0.3.0-r1 recognize only groups whose first file number is `0001`, `2049`, `4097`, `6145` or `8193`**; other groups give an empty list ([issue #17](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/17)). v0.4.0 fixed group recognition. On camera, 4- and 16-frame groups starting at 4660 and 4664 merged successfully.
-- The list does not show how many frames were refused or why. Frames recognized as pixel shift but refused by the format or completeness checks are omitted, so an empty list does not prove that the card has no pixel-shift shots. If a complete camera group is still missing, keep the originals and report it.
-- Requires complete 4/8/16/32-frame FX/L 8256×5504 14-bit lossless NEF groups. HE/HE★, DX, incomplete and duplicate groups are unsupported.
-- Thumbnails show the first frame. View the merged NEFX on a computer; camera playback does not display the merged result.
-- Output is 8256×5504 for 4/8 frames and 16512×11008 for 16/32. Repeated merges use new filenames without overwriting inputs or earlier outputs.
 
 ### SDR HEIF
 

@@ -1,6 +1,7 @@
 """Three-choice Log colour module with per-clip playback; recording tables stay fixed."""
 import hashlib,json,struct
 from pathlib import Path
+from patches.z8patch.translations import LOG_SETTINGS
 from patches.z8patch.image import Image, BASE, va, data_off, table_copy, branch as enc_b, movz, movk
 from patches.z8prores.package import require
 TEXT_STYLE=0x2CE
@@ -68,7 +69,8 @@ LABELS = {0: 'Log設定', 1: 'Log settings', 2: 'Log-Einstellungen', 3: 'Réglag
           18: 'Log-innstillinger', 19: 'Nastavení Log', 20: 'Log ayarları', 21: 'Log beállítások', 22: 'Ρυθμίσεις Log',
           23: 'Setări Log', 24: 'Налаштування Log', 32: 'Настройки на Log', 33: 'Podešavanja Log'}
 JAPANESE_SLOTS = (0, 25, 26, 28, 29, 30, 31, 35)
-FALLBACK = 'Log settings'                                  # Thai (12), Hindi (27), Arabic (34) and any slot missing a glyph
+LABELS.update(LOG_SETTINGS)
+FALLBACK = 'Log settings'                                  # any slot missing a glyph
 
 def va_blob(d, eg):
     """LG_DATA + VA_AT: matrix and curve-B pointer tables of types 1, 2 (4 entries each, as 4167A2A0 / 4167A3C0: index

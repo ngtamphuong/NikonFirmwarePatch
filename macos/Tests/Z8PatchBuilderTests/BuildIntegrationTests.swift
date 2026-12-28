@@ -115,6 +115,20 @@ final class BuildIntegrationTests: XCTestCase {
         XCTAssertEqual(Set(rows.map { $0.split(separator: " ")[1] }).count, 15, "Every selection must give distinct bytes")
     }
 
+    func testSubjectModelsAndAFOptions() async throws {
+        let env = try env()
+        let dir = try scratch("af")
+        var r = request(env, FeatureID.allCases, folder: dir.appendingPathComponent("app"))
+        r.subjects = SubjectID.allCases
+        r.afOptions = AFOption.allCases
+        let outcome = try await BuildPipeline(runner: ToolRunner(layout: env.layout)).run(r) { _ in }
+        let cliFolder = dir.appendingPathComponent("cli")
+        let out = try await cli(env, [env.stock.path, "--features"] + r.featureArgs + r.afArgs
+                                + ["--version", "00.00", "--tag", "t0", "--output", cliFolder.path])
+        XCTAssertEqual(out.status, 0, out.stderr)
+        XCTAssertEqual(sha256Hex(try Data(contentsOf: cliFolder.appendingPathComponent("Z_8_0000.bin"))), outcome.sha256)
+    }
+
     func testRejectsModifiedAndPatchedInputs() async throws {
         let env = try env()
         let dir = try scratch("inputs")
@@ -199,17 +213,27 @@ final class BuildIntegrationTests: XCTestCase {
         XCTAssertEqual(names, ["Z_8_0000.bin.unverified", "manifest.json", "SHA256SUMS.txt"])
     }
 
+    /// With the reviewed compiler, source mode must give the prebuilt firmware. Any other compiler must
+    /// give the same bytes or stop without leaving firmware; a stop is reported as skipped, not passed.
     func testSourceModeMatchesPrebuilt() async throws {
         let env = try env()
         let dir = try scratch("source")
         var r = request(env, FeatureID.allCases, folder: dir.appendingPathComponent("source"))
         r.codeSource = .source
         r.compiler = "/usr/bin/clang"
-        let source = try await BuildPipeline(runner: ToolRunner(layout: env.layout)).run(r) { _ in }
+        let reviewed = try XCTUnwrap(Toolkit.inspect(env.layout).0.reviewedCompiler)
+        let check = await CompilerCheck.run("/usr/bin/clang", reviewed: reviewed)
+        let source: BuildOutcome
+        do {
+            source = try await BuildPipeline(runner: ToolRunner(layout: env.layout)).run(r) { _ in }
+        } catch let f as BuildFailure where check.verdict == .different {
+            XCTAssertTrue(f.message.contains("Compiled symbols differ") || f.message.contains("Patch code differs"), f.message)
+            let left = (try? FileManager.default.contentsOfDirectory(atPath: r.outputFolder.path)) ?? []
+            XCTAssertFalse(left.contains { $0.lowercased().hasSuffix(".bin") }, "A stopped build left firmware: \(left)")
+            throw XCTSkip("Matching the prebuilt firmware needs \(reviewed); this is \(check.versionLine)")
+        }
         let prebuilt = try await BuildPipeline(runner: ToolRunner(layout: env.layout))
             .run(request(env, FeatureID.allCases, folder: dir.appendingPathComponent("prebuilt"))) { _ in }
         XCTAssertEqual(source.sha256, prebuilt.sha256)
-        let check = await CompilerCheck.run("/usr/bin/clang", reviewed: Toolkit.inspect(env.layout).0.reviewedCompiler)
-        XCTAssertEqual(check.verdict, .reviewed, check.versionLine)
     }
 }

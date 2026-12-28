@@ -29,6 +29,23 @@ final class UnitTests: XCTestCase {
         XCTAssertThrowsError(try Catalog.parse(JSONSerialization.data(withJSONObject: json)))
     }
 
+    func testModelFilesAndArguments() throws {
+        let files = try XCTUnwrap(ModelFiles.load(Self.repo))
+        XCTAssertEqual(files.subjects.values.flatMap { $0 }.count, 7)
+        XCTAssertEqual(files.subjects[.animals]?.sorted(), ["PCNNP740.BIN", "QDATA_ANI_V2.BIN"])
+        XCTAssertEqual(files.singlePoint.count, 3)
+        let folder = FileManager.default.temporaryDirectory
+
+        var r = BuildRequest(input: folder, features: [.videoRecording], version: "00.00", tag: "t0", outputFolder: folder,
+                             codeSource: .prebuilt, compiler: "clang", expected: InputFacts(bytes: 0, sha256: ""))
+        XCTAssertEqual(r.afArgs, [])
+        XCTAssertEqual(r.afClaims, ["--subject-models", "--af-options"])
+        r.afOptions = [.tracking]
+        XCTAssertEqual(r.afArgs, ["--af-options", "tracking"])
+        r.subjects = [.people, .birds]
+        XCTAssertEqual(r.afArgs, ["--subject-models", "people", "birds", "--af-options", "tracking"])
+    }
+
     func testToolOutputParsing() {
         let ok = ToolOutput(status: 0, stdout: "noise\n{\n  \"status\": \"PASS\"\n}\n", stderr: "")
         XCTAssertEqual(ok.json()?["status"] as? String, "PASS")
@@ -41,7 +58,7 @@ final class UnitTests: XCTestCase {
     func testRuntimeMemberRuleMatchesBuildScript() {
         XCTAssertTrue(Toolkit.isRuntimeMember("patch.py"))
         XCTAssertTrue(Toolkit.isRuntimeMember("resources/gui-catalog.json"))
-        XCTAssertTrue(Toolkit.isRuntimeMember("patches/z8pixelshift/src/nefx.c"))
+        XCTAssertTrue(Toolkit.isRuntimeMember("patches/z8precapture/firmware.c"))
         XCTAssertFalse(Toolkit.isRuntimeMember("docs/known-issues.md"))
         XCTAssertFalse(Toolkit.isRuntimeMember("luts/RWG_Log3G10_F_v1_65.cube"))
         XCTAssertFalse(Toolkit.isRuntimeMember("macos/Package.swift"))
@@ -113,12 +130,27 @@ final class UnitTests: XCTestCase {
         XCTAssertTrue(Toolkit.inspect(layout).0.problems.contains("Missing: verify.py"))
     }
 
+    @MainActor func testSelectAllAndClearAF() {
+        let model = BuilderModel(layout: nil)
+        XCTAssertEqual(model.orderedAF, AFOption.allCases, "The AF options start on")
+        XCTAssertTrue(model.subjects.isEmpty)
+        XCTAssertFalse(model.hasSessionChoices)
+        model.selected = [.videoRecording]
+        model.selectAllAF()
+        XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
+        XCTAssertEqual(model.orderedAF, AFOption.allCases)
+        model.clearAF()
+        XCTAssertTrue(model.subjects.isEmpty && model.afOptions.isEmpty)
+        XCTAssertEqual(model.selected, [.videoRecording], "Feature groups are separate")
+    }
+
     @MainActor func testOutputFolderNamingNeverReusesAFolder() throws {
         let fm = FileManager.default
         let parent = fm.temporaryDirectory.appendingPathComponent("z8gui-names-\(UUID())", isDirectory: true)
         try fm.createDirectory(at: parent, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: parent) }
         let model = BuilderModel(layout: nil)
+        model.clearAF()
         model.outputParent = parent
         model.version = "04.09"
         model.tag = "p0"

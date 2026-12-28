@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "source": "https://github.com/YCX81/expeed7-models",
+  "author": "YCX81 and repository contributors",
+  "license": "CC BY-NC-SA 4.0 with the commercial photography and video production exception",
+  "subjects": [
+    "people",
+    "animals",
+    "birds",
+    "vehicles",
+    "airplanes"
+  ],
+  "models": [
+    {
+      "subject": "people",
+      "name": "People",
+      "file": "PCNNP700.BIN",
+      "source": "optimized_models/ipu/PCNNP700.BIN",
+      "file_bytes": 1301036,
+      "file_sha256": "f5b0800857bbe9aacd9e4ae0ff8da704c2f79c941d11779a7a06bc94450df556",
+      "wrapper_bytes": 64,
+      "address": "0x420300f0",
+      "bytes": 1300972,
+      "stock_sha256": "1c3e9753aaf23635b033ad15be3505ae1fdc9477e53363eb302e7954bc2fbbad",
+      "body_sha256": "719f4b12c3f30d520fb08948566447e43459542eb729e36129f2a32f49bc9061"
+    },
+    {
+      "subject": "animals",
+      "name": "Animals",
+      "file": "PCNNP740.BIN",
+      "source": "optimized_models/ipu/PCNNP740.BIN",
+      "file_bytes": 1165700,
+      "file_sha256": "7601c2aa6877a81c729c79a21ca12973ab5905f1f440818b9fd9cb29e3d15d1b",
+      "wrapper_bytes": 64,
+      "address": "0x421f00b0",
+      "bytes": 1165636,
+      "stock_sha256": "2cd4c959add30076c872a36d4275ebc8e102c469b405a9e034476c0872fac4d0",
+      "body_sha256": "89c0bd9daf6a9dbbc51547b908f8c7aecd91c09c3271626bf817a9f037e8f286"
+    },
+    {
+      "subject": "animals",
+      "name": "Auto animal",
+      "file": "QDATA_ANI_V2.BIN",
+      "source": "optimized_models/neupro_s/QDATA_ANI_V2.BIN",
+      "file_bytes": 1083248,
+      "file_sha256": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d",
+      "wrapper_bytes": 0,
+      "address": "0x41e0f7e0",
+      "bytes": 1083248,
+      "stock_sha256": "418f21fae72c525a7d9b598f0375b520464daeabda8018696e1db69405bb2541",
+      "body_sha256": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d"
+    },
+    {
+      "subject": "birds",
+      "name": "Birds",
+      "file": "PCNNP744_V4.BIN",
+      "source": "optimized_models/ipu/PCNNP744_V4.BIN",
+      "file_bytes": 1543790,
+      "file_sha256": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a",
+      "wrapper_bytes": 64,
+      "address": "0x423100b0",
+      "bytes": 1543726,
+      "stock_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+      "body_sha256": "b29bb376d3e93c76f5dea2af9b1917122628eb950225b1d54f41c1504f29cfa8"
+    },
+    {
+      "subject": "vehicles",
+      "name": "Vehicles",
+      "file": "PCNNP750_CAL.BIN",
+      "source": "optimized_models/ipu/PCNNP750_CAL.BIN",
+      "file_bytes": 1130174,
+      "file_sha256": "a5f1bb540d83d3dc44338e595feca75d4634e9330ff0986d0fc70d9d7f150d0c",
+      "wrapper_bytes": 64,
+      "address": "0x424900b0",
+      "bytes": 1130110,
+      "stock_sha256": "67e8ff4a578200a9a94f67b27bf49a9e5f29497180d980d71812b72d2457dd34",
+      "body_sha256": "aabf107a4917744c5fe6fa87ca6db3ca602e2df6decbc589052a10be12c3c14e"
+    },
+    {
+      "subject": "vehicles",
+      "name": "Auto vehicle",
+      "file": "QDATA_VEH_V2.BIN",
+      "source": "optimized_models/neupro_s/QDATA_VEH_V2.BIN",
+      "file_bytes": 1042864,
+      "file_sha256": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e",
+      "wrapper_bytes": 0,
+      "address": "0x41d10e30",
+      "bytes": 1042864,
+      "stock_sha256": "1a14b38f7905898d4de87f477d7ec945f4cbcbdcd28482640f16cffc3e156a76",
+      "body_sha256": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e"
+    },
+    {
+      "subject": "airplanes",
+      "name": "Airplanes",
+      "file": "PCNNP754.BIN",
+      "source": "optimized_models/ipu/PCNNP754.BIN",
+      "file_bytes": 1540614,
+      "file_sha256": "ebfdf5c2a568799c7ecc74f3bfd0fadc8c0f325c96d1368c0e90c8034b332682",
+      "wrapper_bytes": 64,
+      "address": "0x425b00b0",
+      "bytes": 1540550,
+      "stock_sha256": "66a34f2456804699256b3c9d79da3bb241e2d5b617877b18948c37bdd898d32d",
+      "body_sha256": "cf5ff57d979fd3b377e1b15ed9473df993f207f02b26fc2770cc9a67dec90d3f"
+    }
+  ]
+}

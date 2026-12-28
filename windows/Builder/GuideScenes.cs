@@ -104,7 +104,7 @@ internal sealed partial class CameraFrame
             });
         else if(t<12)
             Menu("imageArea",Areas(),5*P(8.6,9.4),Flash(11),0,header:"chooseImageArea",scroll:P(8.6,9.4));
-        else if(t<16){
+        else{
             double ratio=1.5+.89*P(12.25,13.05)+(65.0/24-2.39)*P(13.15,13.95);
             var (label,badge)=ratio<1.95?("FX · 8256×5504","FX"):ratio<2.55?("2.39:1 · 8256×3456","2.39"):("65:24 · 8256×3048","XPan");
             double reveal=P(14.25,15.35),h=480/ratio;
@@ -126,37 +126,6 @@ internal sealed partial class CameraFrame
                 Chip("NEF   FX · 8256×5504",next,284);
             });
         }
-        else if(t<20){
-            bool ticked=t>=17.35;
-            Item Set(string path,int n,bool merged,bool check){
-                string state=S(merged?"psMerged":"psNew");
-                return Lang==0?new($"{path} {n} shots {state}",Checked:check):
-                    new(path,n+S("psShots")+state,false,Checked:check);
-            }
-            Menu("psMerge",[new(string.Format(S("psSelected"),ticked?1:0)),new(S("psAll")),
-                Set("300NCZ_8/DSC_4660",16,false,ticked),Set("300NCZ_8/DSC_4676",4,true,false)],
-                Glide(18.2,2,0,.5),Math.Max(Flash(17.3),Flash(19.3)),0,footer:true);
-        }else Merge();
-    }
-    void Merge()
-    {
-        double k=P(20.3,21.6),done=P(21.8,22.3);
-        for(int i=0;i<4;i++){
-            double off=i*22*(1-k),x=65+off+35*k,y=50+off*.6+20*k;
-            Layer(i==0?1:1-k*.9,()=>{
-                Land(x,y,210,140);
-                Border(x,y,210,140,Paint("#595959"),1.5);
-            });
-        }
-        Layer(1-done,()=>{
-            Fill(90,258,300,8,Paint("#404040"),4);
-            Fill(90,258,300*P(20.2,21.8),8,Gold,4);
-        });
-        Layer(done,()=>{
-            Fill(155,271,54,23,Gold,3);
-            Label("NEFX",182,282,18,Black,46,Font.Mono,true);
-            Label("16512×11008",217,282,18,Ink,150,Font.Mono);
-        });
     }
 
     void Raw()

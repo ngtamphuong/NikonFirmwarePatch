@@ -142,11 +142,6 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         detail['recall-release-modes']=dict(edits=len(rsf),code_at=hex(RSF_AT),code_bytes=len(rsf[0]['new']))
         detail['release-mode-banks']=dict(edits=len(rb),code_at=hex(RB_AT),code_bytes=len(rb[0]['new']))
     if photo:
-        from patches.z8pixelshift.patcher import build_main
-        code,meta=load('pixelshift',code_source,compiler)
-        af,_=load('pixelshift-af',code_source,compiler)
-        part,detail['pixelshift']=build_main(eg,code,meta['symbols'],af,strings)
-        merge('pixelshift',part)
         from patches.z8heif.patcher import build_main as heif
         part, detail['sdr-heif'] = heif(eg,strings,unit)
         merge('sdr-heif',part)
@@ -176,12 +171,42 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
     return img, detail, rows
 
 
-def build(eg, version, tag, features, compiler='clang', code_source='prebuilt'):
+AF_OPTIONS = ('single-point','tracking')
+
+
+def selected_af(names):
+    names = list(names or ())
+    require(len(names)==len(set(names)) and set(names)<=set(AF_OPTIONS),'Select supported AF options, without duplicates')
+    return [n for n in AF_OPTIONS if n in names]
+
+
+def af_layer(img, chosen, folder, compiler, code_source):
+    """AF options, added after the feature groups. Their bytes are pinned in resources/af-layer.json."""
+    out = {}
+    if 'single-point' in chosen:
+        from patches.z8spaf import patcher as spaf
+        require(folder is not None,'Single-point AF subject detection needs the folder with its files')
+        out['single-point'] = spaf.apply(img,spaf.load(folder))
+    if 'tracking' in chosen:
+        from patches.z8track import patcher as track
+        code,meta = load('track',code_source,compiler)
+        out['tracking'] = track.apply(img,code,{k:int(v['va'],16) for k,v in meta['symbols'].items()})
+    return out
+
+
+def build(eg, version, tag, features, compiler='clang', code_source='prebuilt', subjects=(), models=None, af=()):
     chosen = selected_features(features)
     profiles, old_identity = compatibility(eg,chosen)
     public_words(version)
     require(re.fullmatch(r'[a-z][0-9]',tag), 'Tag must be a lowercase letter and digit')
     img, detail, _ = compose(eg,chosen,compiler,code_source)
+    # Networks are pinned one by one and touch no feature bytes, so they stay outside the feature recipes.
+    from patches.z8subject.patcher import edits as subject_edits, selected_subjects
+    subjects = selected_subjects(subjects)
+    require(not subjects or models is not None, 'Replacing subject-detection models needs the model folder')
+    for e in subject_edits(eg,subjects,models) if subjects else ():
+        img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+    detail['af'] = af_layer(img,selected_af(af),models,compiler,code_source)
     from patches.z8patch import about_page
     text = f'{version}.{tag}'.encode()
     detail['about'].update(about_page.stamp(img,text.decode(),(ROOT/'resources/combinations.json').read_bytes()))
@@ -201,6 +226,6 @@ def build(eg, version, tag, features, compiler='clang', code_source='prebuilt'):
                          before_sha256=sha(e['old']),after_sha256=sha(e['new'])))
         end=e['end']
     require(result[end:]==eg[end:],'Unlisted final change')
-    return result,dict(features=chosen,input_identity=old_identity,output_identity=text.decode(),
+    return result,dict(features=chosen,subject_models=subjects,af_options=selected_af(af),input_identity=old_identity,output_identity=text.decode(),
                        profiles={k:v['id'] for k,v in profiles.items()},edits=rows,preserved_ranges=preserved,
                        all_bytes_outside_edits_preserved=True,details=detail)

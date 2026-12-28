@@ -87,6 +87,11 @@ public partial class MainWindow
             ct.ThrowIfCancellationRequested();
             if(own!=inspection)return;
             State.Kit=kit;
+            if(kit!=null && State.Models==null)
+            {
+                State.Models=pipeline.LoadModelFiles();
+                DrawAutofocus();
+            }
             checkingSetup=false;
             if (path=="")return;
             var facts=await pipeline.InspectAsync(path,ct,()=>{

@@ -35,21 +35,22 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
    - 相机中的入口；
    - 操作演示动画；
    - 已知限制。
-3. **填写导出设置。**
-   - 版本号格式为 NN.NN（如 04.13），内部标记为一个小写字母加一位数字（如 p0），两者组成相机中显示的固件身份 `04.13.p0`。
+3. **选择侦测模型与 AF 选项（可选）。** 在“拍摄对象侦测与 AF”中打开需要的选项。所需文件已包含在应用内。见[说明](subject-detection.md)。
+4. **填写导出设置。**
+   - 版本号格式为 NN.NN（如 04.14），内部标记为一个小写字母加一位数字（如 p0），两者组成相机中显示的固件身份 `04.14.p0`。
    - 不同的功能组合请使用不同的版本号，以便在相机菜单中区分。若这台 Mac 曾用同一身份构建过另一组功能，应用会提示换号。
    - 00.xx 只用于离线测试，不能作为上机包。
    - 最后选择导出位置。
-4. **构建。** 点“构建固件…”。阅读风险说明并勾选确认后，点“开始构建”。应用依次显示四步：检查输入、构建固件、独立核验、读回校验。构建本身约 5–10 秒。
+5. **构建。** 点“构建固件…”。阅读风险说明并勾选确认后，点“开始构建”。应用依次显示四步：检查输入、构建固件、独立核验、读回校验。构建本身约 5–10 秒。
 
    <img src="images/macos-app-risk-zh.png" width="560" alt="构建前的风险确认" />
-5. **查看结果。** 完成后可以在 Finder 中显示输出、查看 manifest、拷贝 SHA-256。
+6. **查看结果。** 完成后可以在 Finder 中显示输出、查看 manifest、拷贝 SHA-256。
 
    <img src="images/macos-app-result-zh.png" width="560" alt="构建完成：固件身份、功能、SHA-256 与位置" />
 
 ### 输出
 
-每次构建都在导出位置新建一个文件夹，名称由身份和所选功能组成，如 `Z8-04.13.p0-video`。同名文件夹已存在时自动加序号，不会覆盖输入或此前的输出。文件夹内有：
+每次构建都在导出位置新建一个文件夹，名称由身份和所选功能组成，如 `Z8-04.14.p0-video`。同名文件夹已存在时自动加序号，不会覆盖输入或此前的输出。文件夹内有：
 
 - 修改后的固件，按版本号命名，如 `Z_8_0407.bin`；
 - `manifest.json`：输入、所选功能、固件身份、修改范围和各文件的哈希；
@@ -110,21 +111,22 @@ With the same input, groups and identity, the `.bin` is byte-identical to the co
    - camera controls;
    - operation guide animation;
    - known limits.
-3. **Fill in the export settings.**
-   - The version uses the format NN.NN (for example 04.13). The internal tag is one lowercase letter and one digit (for example p0). Together they form the identity shown on the camera, `04.13.p0`.
+3. **Choose detection models and AF options (optional).** Turn on what you want under Subject Detection and AF. The files they need are included in the app. See [the guide](subject-detection.md#english).
+4. **Fill in the export settings.**
+   - The version uses the format NN.NN (for example 04.14). The internal tag is one lowercase letter and one digit (for example p0). Together they form the identity shown on the camera, `04.14.p0`.
    - Give different selections different versions so they can be told apart in the camera menu. If this Mac has already built a different selection with the same identity, the app suggests another version.
    - 00.xx is reserved for offline tests and must not be installed.
    - Finally, choose the export location.
-4. **Build.** Click Build Firmware…. Read the risk notice, tick the acknowledgement and click Start Build. The app shows four steps: Check input, Build firmware, Verify independently and Read back. The build itself takes about 5–10 seconds.
+5. **Build.** Click Build Firmware…. Read the risk notice, tick the acknowledgement and click Start Build. The app shows four steps: Check input, Build firmware, Verify independently and Read back. The build itself takes about 5–10 seconds.
 
    <img src="images/macos-app-risk-en.png" width="560" alt="Risk confirmation before building" />
-5. **Review the result.** When it finishes, you can show the output in Finder, view the manifest or copy the SHA-256.
+6. **Review the result.** When it finishes, you can show the output in Finder, view the manifest or copy the SHA-256.
 
    <img src="images/macos-app-result-en.png" width="560" alt="Build finished: identity, groups, SHA-256 and location" />
 
 ### Output
 
-Each build creates a new folder at the export location. The folder name combines the identity and the selected groups, for example `Z8-04.13.p0-video`. A number is appended when that name exists; the input and earlier outputs are never overwritten. The folder holds:
+Each build creates a new folder at the export location. The folder name combines the identity and the selected groups, for example `Z8-04.14.p0-video`. A number is appended when that name exists; the input and earlier outputs are never overwritten. The folder holds:
 
 - the modified firmware, named after the version, such as `Z_8_0407.bin`;
 - `manifest.json`, with the input, selected groups, identity, edited ranges and file hashes;

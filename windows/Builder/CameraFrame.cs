@@ -93,7 +93,7 @@ internal sealed partial class CameraFrame(int group) : FrameworkElement
         Label(s,x+6,y+13,17,color,w-12,Font.Bold);
         return right?x-6:x+w+6;
     }
-    readonly record struct Item(string Text,string? Value=null,bool Arrow=true,string? Badge=null,bool? Checked=null);
+    readonly record struct Item(string Text,string? Value=null,bool Arrow=true,string? Badge=null);
     static Item[] Names(params string[] labels)=>labels.Select(v=>new Item(v)).ToArray();
     static readonly string[] rail=["\uE722","\uE714","\uE70F","\uE8B2","\uE90F","\uE968","\uE8FD"];
     void Menu(string title,Item[] rows,double cursor,double press=0,int tab=1,bool main=false,
@@ -126,13 +126,6 @@ internal sealed partial class CameraFrame(int group) : FrameworkElement
             double y=origin+36*i+17,left=x+8,right=472;
             bool selected=Math.Abs(cursor-i)<.5;
             var color=selected?Black:Ink;
-            if(row.Checked is bool check){
-                Border(left,y-9,18,18,color,1.5,2);
-                if(check)Label("\uE73E",left+9,y,14,color,16,Font.Icon,true);
-                Border(left+24,y-7,20,14,color,1,2);
-                Label("SD",left+34,y,10,color,18,Font.Bold,true);
-                left+=50;
-            }
             if(row.Badge!=null){
                 Border(left,y-9,30,18,color,1.2,2);
                 Label(row.Badge,left+15,y,10,color,27,Font.Bold,true);

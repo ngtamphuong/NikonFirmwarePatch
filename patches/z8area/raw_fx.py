@@ -22,6 +22,7 @@ processing and the multi-picture items, as the develop stage reads them. The swi
 the slot the quick picker already uses (z8area/quick keeps the bit). z8area/rawfx/hooks.S has the rules.
 """
 import struct
+from patches.z8patch import translations
 from patches.z8patch.image import BASE, branch
 from patches.z8prores.package import require
 from .icons_wide import UNCROPPED_PB
@@ -35,9 +36,6 @@ PAGE_REC = PAGES + 0x50 * PAGE
 ROWS, EVPTR, ROW_BYTES = 0x43DD28D0, 0x43DD2928, 44
 ALERT_ITEM, ALERT_LABEL, ALERT_EVENTS = 0x2D19, 0x6EB, 0x43E304E0
 OK_EVENTS, STOCK_TOGGLE = (0x286, 0x28B, 0x2AE), 0x4051226C
-ZH_HANS, ZH_HANT = 8, 9
-TEXT = {ZH_HANS: 'RAW不裁切', ZH_HANT: 'RAW不裁剪'}
-ENGLISH = 'Uncropped RAW'
 
 # (site, stock word, unit symbol, link): the stock instruction is replaced by a branch to the symbol.
 SITES = (
@@ -124,14 +122,14 @@ SITES = (
 
 
 def labels(stock):
-    """36 languages: Simplified and Traditional Chinese in the stock wording, English elsewhere."""
+    """The menu label in all 36 languages."""
     out = []
     for lang in range(36):
         table = struct.unpack_from('<Q', stock, 0x311C5A0 + lang * 8)[0] - BASE
         blob = struct.unpack_from('<Q', stock, 0x387AF58 + lang * 8)[0] - BASE
         offs = struct.unpack_from('<3137i', stock, table)
         chars = set(''.join(stock[blob + offs[i]:blob + offs[i + 1]].decode('utf-16le') for i in range(3136)))
-        text = TEXT.get(lang, ENGLISH)
+        text = translations.text(lang, translations.UNCROPPED)
         require(set(text) <= chars, f'Uncropped RAW label glyphs, language {lang}')
         out.append([text])
     return out

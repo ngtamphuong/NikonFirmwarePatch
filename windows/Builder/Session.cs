@@ -9,16 +9,31 @@ internal enum Flow { Closed, Confirm, Running, Cancelled, Failed, Success }
 
 internal sealed class Session
 {
-    readonly Dictionary<string,int> history = new();
+    readonly Dictionary<string,(int Mask,int Subjects,int Af)> history = new();
     public Input File { get; set; }
     public int Mask { get; private set; }
     public int Focus { get; private set; }
     public Release? Kit { get; set; }
+
+    // Subject detection and AF; what is off keeps Nikon's models and logic.
+    public static readonly string[] SubjectNames = ["People", "Animals", "Birds", "Vehicles", "Airplanes"];
+    public static readonly string[] AfNames = ["Subject detection in Single-point AF", "Steadier subject tracking"];
+    public int SubjectMask { get; private set; }
+    public int AfMask { get; private set; } = (1 << AfNames.Length) - 1;   // on unless turned off
+    public ModelFiles? Models { get; set; }
+    public bool HasSubject(int i) => (SubjectMask & (1 << i)) != 0;
+    public bool HasAf(int i) => (AfMask & (1 << i)) != 0;
+    public void SetSubject(int i, bool on) => SubjectMask = on ? SubjectMask | (1 << i) : SubjectMask & ~(1 << i);
+    public void SetAf(int i, bool on) => AfMask = on ? AfMask | (1 << i) : AfMask & ~(1 << i);
+    public void AllAf(bool select) { SubjectMask = select ? (1 << SubjectNames.Length) - 1 : 0; AfMask = select ? (1 << AfNames.Length) - 1 : 0; }
+    public string AfText => string.Join(T(", "), SubjectNames.Where((_, i) => HasSubject(i))
+        .Concat(AfNames.Where((_, i) => HasAf(i))).Select(n => T(n)));
+
     public string PathName { get; set; } = "";
     public Inspection? Facts { get; set; }
     public Request? Frozen { get; private set; }
     public bool ToolkitOk => Kit != null;
-    public string Version { get; set; } = "04.13";
+    public string Version { get; set; } = "04.14";
     public string Tag { get; set; } = "p0";
     public string Folder { get; set; } = "";
     public bool Advanced { get; set; }
@@ -39,9 +54,10 @@ internal sealed class Session
     public string Names => string.Join(T(", "), Selected.Select(i => Catalog.Groups[i].Name.Value));
     public string Identity => (ValidVersion ? Version : "NN.NN") + "." + Tag;
     public string Filename => $"Z_8_{(ValidVersion ? Version.Replace(".", "") : "NNNN")}.bin";
-    public string FolderName => $"Z8-{Identity}" + (Count == 0 ? "" : "-" + string.Join("+",Selected.Select(i => Catalog.Tokens[i])));
+    public string FolderName => $"Z8-{Identity}" + (Count == 0 ? "" : "-" + string.Join("+",Selected.Select(i => Catalog.Tokens[i]))
+        + (SubjectMask == 0 && AfMask == 0 ? "" : "+af"));
     public string Destination => Folder.TrimEnd('\\') + "\\" + FolderName;
-    public bool Reused => Count != 0 && history.TryGetValue(Identity, out int earlier) && earlier != Mask;
+    public bool Reused => Count != 0 && history.TryGetValue(Identity, out var earlier) && earlier != (Mask, SubjectMask, AfMask);
     public string Readiness => !ToolkitOk ? T("Unavailable")
         : File != Input.Valid ? T("Add the original C 3.11 firmware to begin")
         : Count == 0 ? T("Select at least one feature group")
@@ -52,7 +68,8 @@ internal sealed class Session
     public void Inspect(int i) => Focus = i;
     public void Toggle(int i) { Mask ^= 1 << i; Inspect(i); }
     public void All(bool select) => Mask = select ? 15 : 0;
-    Request Snapshot() => new(PathName, Mask, Version, Tag, Destination);
+    Request Snapshot() => new(PathName, Mask, Version, Tag, Destination,
+        SubjectMask, AfMask);
     public void Close() { Frozen = null; Acknowledged = false; Stage = Flow.Closed; }
     public void Confirm()
     {
@@ -71,7 +88,7 @@ internal sealed class Session
     {
         if (Stage != Flow.Running) throw new InvalidOperationException();
         Stage = outcome.Failure is {} error ? error.Cancelled ? Flow.Cancelled : Flow.Failed : Flow.Success;
-        if (outcome.Result is {} result) history[result.Request.Identity] = result.Request.Mask;
+        if (outcome.Result is {} result) history[result.Request.Identity] = (result.Request.Mask, result.Request.SubjectMask, result.Request.AfMask);
         if (outcome.Blocked || outcome.Failure?.Cause is SetupException) Kit = null;
         if (outcome.Failure is { Step: Phase.Input, Cancelled: false, Cause: not OutputExistsException and not TimeoutException })
         {

@@ -11,7 +11,7 @@ public partial class MainWindow : Window
     internal GuideClock Clock => guide;
     bool inspector = true, narrow, autoHidden;
     double railWidth=350;
-    Button clearButton = null!;
+    Button clearButton = null!, clearAfButton = null!;
     readonly Border[] rings=new Border[4], panels=new Border[4];
     readonly Grid[] ticks=new Grid[4];
     readonly Button[] choices=new Button[4];
@@ -72,14 +72,17 @@ public partial class MainWindow : Window
         clearButton=Mini(T("Clear"),()=>{State.All(false);Sync();}).Id("Clear");
         GroupHeading.Content=Heading(2,"Feature Groups",actions:Row(
             Mini(T("Select All"),()=>{State.All(true);Sync();}).Id("All").Space(right:6),clearButton));
-        ExportHeading.Content=Heading(3,"Export");
+        clearAfButton=Mini(T("Clear"),()=>{State.AllAf(false);DrawAutofocus();Sync();}).Id("ClearAf");
+        AfHeading.Content=Heading(3,"Subject Detection and AF",actions:Row(
+            Mini(T("Select All"),()=>{State.AllAf(true);DrawAutofocus();Sync();}).Id("AllAf").Space(right:6),clearAfButton));
+        ExportHeading.Content=Heading(4,"Export");
         Build.Content=Row(Glyph("\uE90F",15,"White").Space(right:8),Txt(T("Build Firmware…"),13.5,"White",true));
         Build.Id("Build",T("Build Firmware…"));
         Disclaimer.Text="⚠  "+Sentence("Experimental firmware");
         DrawInput();
         Cards.Children.Clear();
         for(int i=0;i<4;i++) Cards.Children.Add(FeatureCard(i));
-        DrawInspector(); DrawExport(); Sync();
+        DrawInspector(); DrawAutofocus(); DrawExport(); Sync();
     }
     static DockPanel Heading(int number,string key,string? subtitle=null,UIElement? actions=null)
     {
@@ -161,7 +164,7 @@ public partial class MainWindow : Window
 
     void Sync()
     {
-        bool[] done=[State.File==Input.Valid && State.ToolkitOk && State.Facts?.Valid==true,State.Count!=0,State.ExportReady];
+        bool[] done=[State.File==Input.Valid && State.ToolkitOk && State.Facts?.Valid==true,State.Count!=0,State.ModelsReady && State.ExportReady];
         int current=Array.IndexOf(done,false);
         var steps=new Grid{Width=IndicatorWidth(), HorizontalAlignment=HorizontalAlignment.Left};
         string[] keys=["Original firmware","Feature groups","steps.export"];
@@ -179,11 +182,13 @@ public partial class MainWindow : Window
         Steps.Content=steps;
         SyncChoices();
         clearButton.IsEnabled=State.Count>0;
+        clearAfButton.IsEnabled=State.SubjectMask!=0 || State.AfMask!=0;
         SelectionSummary.Content=Row((State.Count==0 ? (FrameworkElement)Glyph("\uECCA",15) : Mark()).Space(right:7),
             Txt(State.Count==0 ? T("No feature group selected"):T("%lld of 4 selected",State.Count),12.5,"Muted"));
         Build.IsEnabled=State.CanBuild;
         Readiness.Content=State.CanBuild ? Mark(size:18) : Glyph("\uECCA",18);
         Status.Text=checkingSetup ? T("Checking the bundled toolkit…") : State.Readiness;
+        SyncAutofocus();
         SyncExport();
     }
     void SyncChoices()

@@ -16,7 +16,7 @@
 
 toolkit ZIP 只收构建和核验固件需要的文件：`patch.py`、`verify.py`、`patches/` 下各功能的源码、配方和图标，测试与检查脚本，许可证、更新日志和文字说明（功能指南、已知问题、当前验证），以及由公开 C／汇编源码编译的补丁单元：
 
-`precapture.bin`、`pixelshift.bin`、`pixelshift-af.bin`、`opengate.bin`、`anamorphic.bin`、`h265.bin`、`log.bin`、`quality.bin`、`shared.bin`、`heif-format.bin`、`heif-capture.bin`、`heif-srgb.bin`、`area-sizes.bin`、`area-formula.bin`、`area-quick.bin`、`area-thumbnail.bin`、`heif-drive.bin`、`heif-icc.bin`、`precapture-menu.bin`、`framing-fixes.bin`、`heif-retouch.bin`、`heif-movie.bin`、`area-rawfx.bin`、`area-marks.bin`、`area-hlg-develop.bin`、`area-c120.bin`、`area-overlay.bin`、`area-retouch.bin`、`about.bin`。
+`precapture.bin`、`opengate.bin`、`anamorphic.bin`、`h265.bin`、`log.bin`、`quality.bin`、`shared.bin`、`heif-format.bin`、`heif-capture.bin`、`heif-srgb.bin`、`area-sizes.bin`、`area-formula.bin`、`area-quick.bin`、`area-thumbnail.bin`、`heif-drive.bin`、`heif-icc.bin`、`precapture-menu.bin`、`framing-fixes.bin`、`heif-retouch.bin`、`heif-movie.bin`、`area-rawfx.bin`、`area-marks.bin`、`area-hlg-develop.bin`、`area-c120.bin`、`area-overlay.bin`、`area-retouch.bin`、`about.bin`。
 
 仓库中的其他文件不进工具包，包括：README 和指南中的截图；色彩报告及其图表、数据和绘图脚本；后期 F LUT（另作附件提供）；旧版本的验证页；仓库配置与发布者工具；Mac 与 Windows 应用源码（应用分别提供 DMG 和 ZIP）。这些文件可以在 GitHub 上查看，或从同一版本的 Source code 归档取得。`tools/check_release.py` 用两张清单把每个已跟踪文件归入“工具包”或“仅仓库”，发布工具拒绝未归类的文件。
 
@@ -49,6 +49,8 @@ python tests/validate_prebuilt_cli.py --stock /path/to/Z_8_0311.bin --all-versio
 
 最后两项要用预编译单元，所以在解开的 toolkit 目录里运行；Git 检出不带机器码。`validate_combinations.py` 并行检查 15 种组合，`--jobs` 默认最多 6 个，每个进程约占 1.5 GB 内存，报告顺序与逐个检查时相同。
 
+已核对的编译器不可用时，可加 `--reviewed-units`：直接采用 `resources/` 中与已核对 SHA-256 一致的编译单元，不重新编译。v0.5.7 使用此方式打包。
+
 `build_release.py` 同时生成工具包和 F LUT 两个 ZIP 及 `SHA256SUMS.txt`。Mac app 按 [macos/README.md](../macos/README.md) 从这个工具包 ZIP 构建，签名公证后把它输出的 DMG 校验行并入同一份 `SHA256SUMS.txt`。发布工具只纳入明确列出的已提交文件。独立检查器核对成员、源码字节、代码及来源，额外固件、缺失文件和错误身份会被拒绝。附件保持不可变，修订发布新版本。
 
 ## 桌面端更新
@@ -64,6 +66,8 @@ python tests/validate_prebuilt_cli.py --stock /path/to/Z_8_0311.bin --all-versio
 ## English
 
 The five release assets are the [Windows x64 ZIP](windows-app.md#english), the [Mac disk image](macos-app.md#english), the command-line toolkit ZIP, the [F LUT ZIP](../luts/README.md) and `SHA256SUMS.txt`. The F LUT archive contains the `.cube`, its identity, numerical checks, guide and license. `build_release.py` writes the toolkit and F LUT archives and their checksums. Build both clients against the same toolkit. Follow the [Mac build guide](../macos/README.md) for signing and notarization and the [Windows guide](../windows/README.md) for the x64 package. Add the two final application checksums to the same file.
+
+When the reviewed compiler is not available, add `--reviewed-units` to `build_release.py`. It packages the units in `resources/` that match the reviewed SHA-256 instead of recompiling them. v0.5.7 is packaged this way.
 
 The toolkit ZIP carries what builds and verifies firmware: `patch.py`, `verify.py`, feature source, recipes and icons, tests and checkers, the license, changelog and text guides, plus the matching compiled patch units listed in `resources/compiled.json`. Other tracked files stay in the repository and in GitHub’s source archive of the tag: screenshots, the colour report with its figures, data and plotting scripts, the optional F LUT (offered as its own download), earlier validation pages, repository configuration, publisher-only tools, and the two desktop apps (shipped separately). `tools/check_release.py` assigns every tracked file to one of the two lists, and the release tool refuses unassigned files. Neither original nor patched firmware or camera media is distributed. The CLI toolkit excludes runtimes and compilers.
 

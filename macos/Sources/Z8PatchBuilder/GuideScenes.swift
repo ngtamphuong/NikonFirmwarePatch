@@ -3,8 +3,8 @@ import SwiftUI
 // Camera-operation guide animations, one per feature group.
 // Visual language follows the v0.4.0 intro storyboard (promo_v040_20261109/storyboard.src.html,
 // scenes S3–S6): camera menu colours sampled from emulator screenshots, the stylised landscape,
-// the 16:9 → 3:2 morph, desqueeze, pre-capture timeline and pixel-shift merge. v0.5.0 adds the
-// 4.1K 3:2 rows, SDR HEIF, the still crops and the stock footer keys of the pixel-shift page.
+// the 16:9 → 3:2 morph, desqueeze, and the pre-capture timeline. v0.5.0 adds the 4.1K 3:2 rows,
+// SDR HEIF and the still crops.
 // Camera wording follows the UI language through CamText: stock C 3.11 strings and the patch’s own
 // strings in English, Simplified and Traditional Chinese, checked against emulator screenshots.
 // Every scene is a pure function of t (seconds), drawn on a 480 × 320 logical camera screen.
@@ -49,7 +49,7 @@ struct FeatureGuide {
     static let timing: [FeatureID: (duration: Double, bounds: [(Double, Double)])] = [
         .videoRecording: (24, [(0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24)]),
         .logColour: (12, [(0, 4), (4, 8), (8, 12)]),
-        .stillPhotoTools: (24, [(0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24)]),
+        .stillPhotoTools: (16, [(0, 4), (4, 8), (8, 12), (12, 16)]),
         .rawPrecapture: (12, [(0, 4), (4, 8), (8, 12)]),
     ]
 
@@ -130,7 +130,6 @@ struct CamRail: View {
 struct CamRow {
     var text: String
     var value: String? = nil
-    var checked: Bool? = nil
     /// false for a plain value column without the sub-page arrow (e.g. the tone on Video file type).
     var chevron = true
     /// Small outlined icon before the text, e.g. the image-area marks "FX", "4:3", "2.39".
@@ -212,14 +211,6 @@ struct CamMenu: View {
     private func label(_ r: CamRow, selected: Bool) -> some View {
         let c = selected ? Color.black : Cam.text
         return HStack(spacing: 6) {
-            if let checked = r.checked {
-                RoundedRectangle(cornerRadius: 2).strokeBorder(c, lineWidth: 1.5)
-                    .frame(width: 18, height: 18)
-                    .overlay(checked ? Image(systemName: "checkmark").font(.system(size: 12, weight: .heavy)).foregroundStyle(c) : nil)
-                Text(verbatim: "SD").font(.system(size: 9, weight: .bold)).foregroundStyle(c)
-                    .padding(.horizontal, 2)
-                    .overlay(RoundedRectangle(cornerRadius: 2).strokeBorder(c, lineWidth: 1))
-            }
             if let b = r.badge {
                 Text(verbatim: b).font(.system(size: 10, weight: .bold).width(.condensed)).foregroundStyle(c)
                     .frame(width: 30, height: 18)
@@ -238,7 +229,7 @@ struct CamMenu: View {
         .padding(.horizontal, 8)
     }
 
-    /// Stock button-group bar (emulator screenshot of the pixel-shift page): grey strip, outlined keys.
+    /// Stock button-group bar (from emulator screenshots): grey strip, outlined keys.
     private var footerBar: some View {
         HStack(spacing: 6) {
             Spacer()
@@ -388,7 +379,6 @@ enum CamStr {
     static let sizeSettings = CamText("Image size settings", "图像尺寸设定", "影像大小設定")                 // 2297
     static let rawRecording = CamText("RAW recording", "RAW录制", "RAW 記錄")                              // 351
     static let ok = CamText("OK", "确定", "OK")                                                            // 1554
-    static let cancel = CamText("Cancel", "取消", "取消")                                                  // 332
     // Patch strings (id in the v0.5.0 four-group image).
     static let nraw32 = CamText("N-RAW 12-bit 3:2 (NEV)", "N-RAW 12位 3:2(NEV)", "N-RAW 12-bit 3:2(NEV)") // 3232
     static let prores422 = CamText("ProRes 422 10-bit (MOV)", "ProRes 422 10位(MOV)", "ProRes 422 10-bit(MOV)") // 3152
@@ -400,13 +390,6 @@ enum CamStr {
     static let logSettings = CamText("Log settings", "Log设定", "Log設定")                                // 3218
     static let sdrFileFormat = CamText("SDR file format", "SDR文件格式", "SDR檔案格式")                    // 3236
     static let fileFormat = CamText("File format", "文件格式", "檔案格式")                                 // 3237 (after the ◇ glyph)
-    static let psMerge = CamText("Pixel shift merge", "像素变化合成", "像素位移合成")                        // 3142 / ui_strings.h
-    // Pixel-shift page text (z8pixelshift/src/ui_strings.h).
-    static func psSelected(_ n: Int) -> CamText { CamText("Merge selected (\(n))", "合成所选组 (\(n))", "合成所選組 (\(n))") }
-    static let psAll = CamText("Select all unmerged", "选择全部未合成", "選擇全部未合成")
-    static let psNew = CamText("new", "未合成", "未合成")
-    static let psMerged = CamText("merged", "已合成", "已合成")
-    static let psShots = CamText(" shots ", "张", "張")
 }
 
 /// Frame size labels: English "×" with three spaces before a two-digit rate, Chinese "x" with two.
@@ -460,13 +443,6 @@ private func imageAreas(_ lang: Lang) -> [CamRow] {
     let en = ["FX    (36×24)", "DX   (24×16)", "4:3   (32×24)", "1:1   (24×24)", "16:9 (36×20)", "2.39:1 (36×15)", "65:24 (36×13)"]
     let zh = ["FX   (36x24)", "DX   (24x16)", "4:3  (32x24)", "1:1  (24x24)", "16:9 (36x20)", "2.39:1 (36x15)", "65:24 (36x13)"]
     return zip(["FX", "DX", "4:3", "1:1", "16:9", "2.39", "XPan"], lang == .en ? en : zh).map { CamRow(text: $0.1, badge: $0.0) }
-}
-
-/// A pixel-shift group row: English puts count and state in the row, Chinese in a right-hand column.
-private func psGroup(_ lang: Lang, _ path: String, _ shots: Int, merged: Bool, checked: Bool) -> CamRow {
-    let state = (merged ? CamStr.psMerged : CamStr.psNew)(lang)
-    if lang == .en { return CamRow(text: "\(path) \(shots) shots \(state)", checked: checked) }
-    return CamRow(text: path, value: "\(shots)\(CamStr.psShots(lang))\(state)", checked: checked, chevron: false)
 }
 
 /// OK-press flash centred at time `at`.
@@ -633,7 +609,7 @@ struct GuideScene: View {
     }
 
     // Photo tools: Tone mode → SDR file format HEIF → SDR-H shot and .HIF playback → Choose image
-    // area 2.39:1 → 2.39:1 and 65:24 framing → pixel-shift group list (stock keys) → merge to NEFX.
+    // area 2.39:1 → 2.39:1 and 65:24 framing with Uncropped RAW.
     @ViewBuilder private var photo: some View {
         if t < 4 {
             Pages(t: t, at: 1.3) {
@@ -664,20 +640,10 @@ struct GuideScene: View {
             CamMenu(title: CamStr.imageArea(lang), header: CamStr.chooseImageArea(lang), rows: imageAreas(lang),
                     cursor: stepped(t, [(0, 0), (8.6, 5)], glide: 0.8), press: flash(t, 11.0), rail: 0,
                     scroll: stepped(t, [(0, 0), (8.6, 1)], glide: 0.8))
-        } else if t < 16 {
+        } else {
             let r = 1.5 + (2.39 - 1.5) * prog(t, 12.25, 13.05) + (65.0 / 24 - 2.39) * prog(t, 13.15, 13.95)
             let crop = r < 1.95 ? ("FX · 8256×5504", "FX") : r < 2.55 ? ("2.39:1 · 8256×3456", "2.39") : ("65:24 · 8256×3048", "XPan")
             cropView(ratio: r, label: crop.0, badge: crop.1)
-        } else if t < 20 {
-            let ticked = t >= 17.35
-            CamMenu(title: CamStr.psMerge(lang),
-                    rows: [CamRow(text: CamStr.psSelected(ticked ? 1 : 0)(lang)), CamRow(text: CamStr.psAll(lang)),
-                           psGroup(lang, "300NCZ_8/DSC_4660", 16, merged: false, checked: ticked),
-                           psGroup(lang, "300NCZ_8/DSC_4676", 4, merged: true, checked: false)],
-                    cursor: stepped(t, [(0, 2), (18.2, 0)], glide: 0.5), press: max(flash(t, 17.3), flash(t, 19.3)),
-                    rail: 0, footer: true, keys: [("MENU", CamStr.cancel(lang)), ("OK", CamStr.ok(lang))])
-        } else {
-            mergeView(start: 20)
         }
     }
 
@@ -802,37 +768,5 @@ struct GuideScene: View {
         .frame(width: Cam.w, height: 74)
         .clipped()
         .offset(y: Cam.h - 74)
-    }
-
-    private func mergeView(start: Double) -> some View {
-        let k = prog(t, start + 0.3, start + 1.6)
-        let done = prog(t, start + 1.8, start + 2.3)
-        return ZStack {
-            Color.black
-            ForEach(0..<4, id: \.self) { i in
-                let off = CGFloat(i) * 22 * CGFloat(1 - k)
-                Landscape(trueAspect: 1.5)
-                    .frame(width: 210, height: 140)
-                    .overlay(Rectangle().strokeBorder(Color(white: 0.35), lineWidth: 1.5))
-                    .offset(x: -70 + off + 35 * CGFloat(k), y: -40 + off * 0.6 + 20 * CGFloat(k))
-                    .opacity(i == 0 ? 1 : 1 - k * 0.9)
-            }
-            VStack(spacing: 6) {
-                Spacer()
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color(white: 0.25)).frame(width: 300, height: 8)
-                    Capsule().fill(Cam.yellow).frame(width: 300 * CGFloat(prog(t, start + 0.2, start + 1.8)), height: 8)
-                }
-                .opacity(1 - done)
-                HStack(spacing: 8) {
-                    Text(verbatim: "NEFX").font(.system(size: 18, weight: .bold, design: .monospaced)).foregroundStyle(.black)
-                        .padding(.horizontal, 6).background(RoundedRectangle(cornerRadius: 3).fill(Cam.yellow))
-                    Text(verbatim: "16512×11008").font(.system(size: 18, weight: .semibold, design: .monospaced)).foregroundStyle(Cam.text)
-                }
-                .opacity(done)
-            }
-            .padding(.bottom, 26)
-        }
-        .frame(width: Cam.w, height: Cam.h)
     }
 }

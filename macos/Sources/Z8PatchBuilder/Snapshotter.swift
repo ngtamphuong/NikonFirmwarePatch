@@ -87,6 +87,14 @@ enum Snapshotter {
             MainPageContent(model: model).frame(width: 900).background(Color.pageBackground)
         }
 
+        model.subjects = Set(SubjectID.allCases)
+        model.afOptions = Set(AFOption.allCases)
+        await shot("08-autofocus", width: 900) {
+            AutofocusSection(model: model).padding(30).frame(width: 900).background(Color.pageBackground)
+        }
+        model.subjects = []
+        model.afOptions = []
+
         await ready(model, FeatureID.allCases, focus: .rawPrecapture, stock: stock)
         model.showAdvanced = true
         model.codeSource = .source
@@ -151,7 +159,7 @@ enum Snapshotter {
         let times: [FeatureID: [Double]] = [
             .videoRecording: [1.0, 3.5, 4.9, 6.6, 9.4, 11.5, 12.9, 15.5, 17.0, 19.4, 21.7, 23.4],
             .logColour: [0.9, 3.5, 4.8, 7.0, 9.0, 11.2],
-            .stillPhotoTools: [1.0, 3.5, 4.6, 6.8, 8.8, 11.5, 14.1, 15.6, 16.8, 19.0, 21.0, 23.4],
+            .stillPhotoTools: [1.0, 3.5, 4.6, 6.8, 8.8, 11.5, 14.1, 15.6],
             .rawPrecapture: [1.8, 3.6, 5.5, 7.6, 9.0, 11.5],
         ]
         for f in FeatureID.allCases {

@@ -427,14 +427,14 @@
         "zh-Hant": "\u76f8\u7247\u5de5\u5177"
       },
       "summary": {
-        "en": "SDR HEIF, three more image areas, Uncropped RAW and pixel-shift merge",
-        "zh-Hans": "SDR HEIF\u3001\u4e09\u79cd\u65b0\u589e\u753b\u5e45\u3001RAW \u4e0d\u88c1\u5207\u4e0e\u50cf\u7d20\u4f4d\u79fb\u5408\u6210",
-        "zh-Hant": "SDR HEIF\u3001\u4e09\u7a2e\u65b0\u589e\u756b\u5e45\u3001RAW \u4e0d\u88c1\u526a\u8207\u50cf\u7d20\u4f4d\u79fb\u5408\u6210"
+        "en": "SDR HEIF, three more image areas and Uncropped RAW",
+        "zh-Hans": "SDR HEIF\u3001\u4e09\u79cd\u65b0\u589e\u753b\u5e45\u4e0e RAW \u4e0d\u88c1\u5207",
+        "zh-Hant": "SDR HEIF\u3001\u4e09\u7a2e\u65b0\u589e\u756b\u5e45\u8207 RAW \u4e0d\u88c1\u526a"
       },
       "intro": {
-        "en": "Shoot 10-bit HEIF in SDR or embed a Nikon ICC profile in Adobe RGB JPEGs. Add 4:3, 2.39:1 and 65:24 (XPan). Turn on Uncropped RAW to compose within a crop while keeping a full FX NEF. Merge complete pixel-shift sets into NEFX files in the camera.",
-        "zh-Hans": "\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u6444 10 \u4f4d HEIF\uff0c\u6216\u4e3a Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u753b\u5e45\u3002\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u540e\uff0c\u53ef\u6309\u6240\u9009\u753b\u5e45\u53d6\u666f\u5e76\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002\u673a\u5185\u8fd8\u53ef\u5c06\u5b8c\u6574\u7684\u50cf\u7d20\u4f4d\u79fb\u7ec4\u4fdd\u5b58\u4e3a NEFX\u3002",
-        "zh-Hant": "\u53ef\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u651d 10 \u4f4d\u5143 HEIF\uff0c\u6216\u70ba Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u756b\u5e45\u3002\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u5f8c\uff0c\u53ef\u6309\u6240\u9078\u756b\u5e45\u53d6\u666f\u4e26\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002\u6a5f\u5167\u9084\u53ef\u5c07\u5b8c\u6574\u7684\u50cf\u7d20\u4f4d\u79fb\u7d44\u5132\u5b58\u70ba NEFX\u3002"
+        "en": "Shoot 10-bit HEIF in SDR or embed a Nikon ICC profile in Adobe RGB JPEGs. Add 4:3, 2.39:1 and 65:24 (XPan). Turn on Uncropped RAW to compose within a crop while keeping a full FX NEF.",
+        "zh-Hans": "\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u6444 10 \u4f4d HEIF\uff0c\u6216\u4e3a Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u753b\u5e45\u3002\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u540e\uff0c\u53ef\u6309\u6240\u9009\u753b\u5e45\u53d6\u666f\u5e76\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002",
+        "zh-Hant": "\u53ef\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u651d 10 \u4f4d\u5143 HEIF\uff0c\u6216\u70ba Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u756b\u5e45\u3002\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u5f8c\uff0c\u53ef\u6309\u6240\u9078\u756b\u5e45\u53d6\u666f\u4e26\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002"
       },
       "includes": [
         {
@@ -458,39 +458,17 @@
           "zh-Hant": "RAW \u4e0d\u88c1\u526a\u9069\u7528\u65bc DX\u30011:1\u30014:3\u300116:9\u30012.39:1 \u53ca 65:24"
         },
         {
-          "en": "Pixel-shift merge: 4/8/16/32 frames \u2192 NEFX",
-          "zh-Hans": "\u50cf\u7d20\u53d8\u5316\u5408\u6210\uff1a4\uff0f8\uff0f16\uff0f32 \u5f20\u7ec4 \u2192 NEFX",
-          "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u5408\u6210\uff1a4\uff0f8\uff0f16\uff0f32 \u5f35\u7d44 \u2192 NEFX"
-        },
-        {
           "en": "In-camera retouch support for NEF processing, Trim, D-Lighting and image overlay",
           "zh-Hans": "\u673a\u5185\u6da6\u9970\u9002\u914d\uff0c\u5305\u62ec NEF \u5904\u7406\u3001\u88c1\u5207\u3001D-Lighting \u548c\u56fe\u50cf\u53e0\u52a0",
           "zh-Hant": "\u6a5f\u5167\u4fee\u98fe\u652f\u63f4 NEF \u8655\u7406\u3001\u88c1\u526a\u3001D-Lighting \u548c\u5f71\u50cf\u91cd\u758a"
         }
       ],
       "camera_entry": {
-        "en": "Tone mode \u203a SDR file format \u00b7 Image area \u203a Choose image area or Uncropped RAW \u00b7 Pixel shift shooting \u203a Pixel shift merge",
-        "zh-Hans": "\u8272\u8c03\u6a21\u5f0f \u203a SDR\u6587\u4ef6\u683c\u5f0f \u00b7 \u56fe\u50cf\u533a\u57df \u203a \u9009\u62e9\u56fe\u50cf\u533a\u57df\u6216 RAW \u4e0d\u88c1\u5207 \u00b7 \u50cf\u7d20\u53d8\u5316\u62cd\u6444 \u203a \u50cf\u7d20\u53d8\u5316\u5408\u6210",
-        "zh-Hant": "\u8272\u8abf\u6a21\u5f0f \u203a SDR \u6a94\u6848\u683c\u5f0f \u00b7 \u5f71\u50cf\u5340\u57df \u203a \u9078\u64c7\u5f71\u50cf\u5340\u57df\u6216 RAW \u4e0d\u88c1\u526a \u00b7 \u50cf\u7d20\u4f4d\u79fb\u62cd\u651d \u203a \u50cf\u7d20\u4f4d\u79fb\u5408\u6210"
+        "en": "Tone mode \u203a SDR file format \u00b7 Image area \u203a Choose image area or Uncropped RAW",
+        "zh-Hans": "\u8272\u8c03\u6a21\u5f0f \u203a SDR\u6587\u4ef6\u683c\u5f0f \u00b7 \u56fe\u50cf\u533a\u57df \u203a \u9009\u62e9\u56fe\u50cf\u533a\u57df\u6216 RAW \u4e0d\u88c1\u5207",
+        "zh-Hant": "\u8272\u8abf\u6a21\u5f0f \u203a SDR \u6a94\u6848\u683c\u5f0f \u00b7 \u5f71\u50cf\u5340\u57df \u203a \u9078\u64c7\u5f71\u50cf\u5340\u57df\u6216 RAW \u4e0d\u88c1\u526a"
       },
       "limits": [
-        {
-          "level": "caution",
-          "title": {
-            "en": "Pixel shift needs complete lossless NEF groups",
-            "zh-Hans": "\u50cf\u7d20\u4f4d\u79fb\u53ea\u63a5\u53d7\u5b8c\u6574\u7684\u65e0\u635f NEF \u7ec4",
-            "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u53ea\u63a5\u53d7\u5b8c\u6574\u7684\u7121\u640d NEF \u7d44"
-          },
-          "detail": {
-            "en": "FX/L 14-bit lossless only; HE/HE\u2605, DX, cropped, incomplete or duplicate groups and pre-capture NEFs cannot be merged. View the NEFX on a computer.",
-            "zh-Hans": "\u4ec5\u9650 FX/L 14 \u4f4d\u65e0\u635f\uff1bHE\uff0fHE\u2605\u3001DX\u3001\u88c1\u5207\u3001\u6b8b\u7f3a\u6216\u91cd\u590d\u7684\u7ec4\u4ee5\u53ca\u9884\u62cd NEF \u4e0d\u80fd\u5408\u6210\u3002NEFX \u9700\u5728\u7535\u8111\u4e0a\u67e5\u770b\u3002",
-            "zh-Hant": "\u50c5\u9650 FX/L 14-bit \u7121\u640d\uff1bHE\uff0fHE\u2605\u3001DX\u3001\u88c1\u5207\u3001\u4e0d\u5b8c\u6574\u6216\u91cd\u8907\u7684\u7d44\u4ee5\u53ca\u9810\u62cd NEF \u7121\u6cd5\u5408\u6210\u3002NEFX \u9700\u5728\u96fb\u8166\u4e0a\u6aa2\u8996\u3002"
-          },
-          "source": {
-            "path": "docs/known-issues.md",
-            "quote": "HE\uff0fHE\u2605\u3001DX\u3001\u6b8b\u7f3a\u6216\u91cd\u590d\u7ec4\u4e0d\u80fd\u5408\u6210"
-          }
-        },
         {
           "level": "caution",
           "title": {
@@ -712,14 +690,6 @@
             "zh-Hant": "\u76f8\u7247\u88c1\u5207\u6307\u5357"
           },
           "path": "docs/photo-crop.md"
-        },
-        {
-          "title": {
-            "en": "Pixel-shift guide",
-            "zh-Hans": "\u50cf\u7d20\u504f\u79fb\u6307\u5357",
-            "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u6307\u5357"
-          },
-          "path": "docs/pixelshift.md"
         }
       ],
       "guide": [
@@ -742,16 +712,6 @@
           "en": "Turn on Uncropped RAW. The companion image keeps the crop. The NEF retains the full FX frame beyond it.",
           "zh-Hans": "\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u3002\u914d\u5957\u7167\u7247\u4fdd\u7559\u6784\u56fe\uff0cNEF \u53ef\u6062\u590d\u753b\u6846\u5916\u7684 FX \u753b\u9762\u3002",
           "zh-Hant": "\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u3002\u914d\u5c0d\u7167\u7247\u4fdd\u7559\u69cb\u5716\uff0cNEF \u53ef\u6062\u5fa9\u756b\u6846\u5916\u7684 FX \u756b\u9762\u3002"
-        },
-        {
-          "en": "In Pixel shift shooting \u203a Pixel shift merge, OK ticks complete groups from either card; MENU or the back icon returns.",
-          "zh-Hans": "\u5728\u201c\u50cf\u7d20\u53d8\u5316\u62cd\u6444 \u203a \u50cf\u7d20\u53d8\u5316\u5408\u6210\u201d\u4e2d\u6309 OK \u52fe\u9009\u4e24\u5f20\u5361\u4e0a\u7684\u5b8c\u6574\u7ec4\uff0c\u6309 MENU \u6216\u8fd4\u56de\u56fe\u6807\u8fd4\u56de\u3002",
-          "zh-Hant": "\u5728\u300c\u50cf\u7d20\u4f4d\u79fb\u62cd\u651d \u203a \u50cf\u7d20\u4f4d\u79fb\u5408\u6210\u300d\u4e2d\u6309 OK \u52fe\u9078\u5169\u5f35\u8a18\u61b6\u5361\u4e0a\u7684\u5b8c\u6574\u7d44\uff0c\u6309 MENU \u6216\u8fd4\u56de\u5716\u793a\u8fd4\u56de\u3002"
-        },
-        {
-          "en": "Merging writes an NEFX in the camera: 8256\u00d75504 from 4 or 8 frames, 16512\u00d711008 from 16 or 32.",
-          "zh-Hans": "\u9009\u62e9\u5408\u6210\u540e\u5728\u673a\u5185\u751f\u6210 NEFX\uff1a4\uff0f8 \u5f20\u8f93\u51fa 8256\u00d75504\uff0c16\uff0f32 \u5f20\u8f93\u51fa 16512\u00d711008\u3002",
-          "zh-Hant": "\u9078\u64c7\u5408\u6210\u5f8c\u5728\u6a5f\u5167\u7522\u751f NEFX\uff1a4\uff0f8 \u5f35\u8f38\u51fa 8256\u00d75504\uff0c16\uff0f32 \u5f35\u8f38\u51fa 16512\u00d711008\u3002"
         }
       ]
     },

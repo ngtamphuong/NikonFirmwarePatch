@@ -17,7 +17,6 @@ SCREENSHOTS = {
     'docs/images/desqueeze-options.png',
     'docs/images/video-menu-values.png',
     'docs/images/prores-quality-value.png',
-    'docs/images/pixelshift-groups.png',
     'docs/images/nraw-quality-tiers.png',
     'docs/images/opengate-frame-rates.png',
     'docs/images/video-file-type-nraw32.png',
@@ -102,6 +101,18 @@ PUBLIC_LUT_SHA = "2862a0c6ee17f73d9e83fcee04a706413742b00d53bc538d224a6a70bb3f93
 WPF_ICONS = {
     "windows/Builder/Assets/Z8.ico": "2edb7284e9e3e0629ee26c4ac313fdadd7bf9e328cc5a52705a9b62890733846",
     "windows/Builder/Assets/Z8.png": "52223a652f0655141b4306c52734cdb8c0b56379a98fa3c9d0171feeeea90024"
+}
+
+# Third-party model and AF data, requested as repository assets; exact published files only.
+MODEL_FILES = {
+    "resources/models/PCNNP700.BIN": "f5b0800857bbe9aacd9e4ae0ff8da704c2f79c941d11779a7a06bc94450df556",
+    "resources/models/PCNNP740.BIN": "7601c2aa6877a81c729c79a21ca12973ab5905f1f440818b9fd9cb29e3d15d1b",
+    "resources/models/PCNNP744_V4.BIN": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a",
+    "resources/models/PCNNP750_CAL.BIN": "a5f1bb540d83d3dc44338e595feca75d4634e9330ff0986d0fc70d9d7f150d0c",
+    "resources/models/PCNNP754.BIN": "ebfdf5c2a568799c7ecc74f3bfd0fadc8c0f325c96d1368c0e90c8034b332682",
+    "resources/models/QDATA_ANI_V2.BIN": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d",
+    "resources/models/QDATA_VEH_V2.BIN": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e",
+    "resources/models/arena_v35.bin": "68f01f1cb9df467ce8a9a8d3dc25545c4d7c3fd85529c8fcf5ffb1fa07b0b86f",
 }
 
 def plain_png(data):
@@ -190,11 +201,14 @@ def main():
         blocked |= item.name in {'.DS_Store', '.env', 'credentials.json', 'secrets.json'}
         blocked |= item.name.startswith('.env.') and item.name != '.env.example'
         public_lut = path == PUBLIC_LUT and hashlib.sha256(content).hexdigest() == PUBLIC_LUT_SHA
-        if public_lut:
+        model = MODEL_FILES.get(path) == hashlib.sha256(content).hexdigest()
+        if path in MODEL_FILES and not model:
+            issues.append((path, 'model file differs from the reviewed download'))
+        if public_lut or model:
             blocked = False
         if blocked:
             issues.append((path, 'excluded input, private record, or runtime path'))
-        limit = 8 * 1024 * 1024 if public_lut else RECIPE_MAX_BYTES if path == RECIPE else MAX_BYTES
+        limit = 8 * 1024 * 1024 if public_lut or model else RECIPE_MAX_BYTES if path == RECIPE else MAX_BYTES
         if size > limit:
             issues.append((path, f'file exceeds the {limit // 1024} KiB source-resource limit'))
         screenshot = path in SCREENSHOTS and plain_png(content)
@@ -203,7 +217,7 @@ def main():
         app_icon = path in WPF_ICONS and hashlib.sha256(content).hexdigest() == WPF_ICONS[path]
         if path in WPF_ICONS and not app_icon:
             issues.append((path, 'Windows application icon differs from the reviewed resource'))
-        if not screenshot and not app_icon:
+        if not screenshot and not app_icon and not model:
             try:
                 content.decode('utf-8')
             except UnicodeDecodeError:

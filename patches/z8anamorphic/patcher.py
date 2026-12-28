@@ -1,5 +1,6 @@
 """AP4 port: integral geometry extension of the D10/Q3 framing module."""
 import hashlib, struct
+from patches.z8patch.translations import DESQUEEZE
 from patches.z8patch.image import Image, BASE, va, data_off, table_copy, branch
 from patches.z8prores.package import require
 def bl(a,t,link=True): return branch(a,t,link)
@@ -45,6 +46,7 @@ LABELS={0:'デスクイーズ表示',1:'Anamorphic desqueeze',2:'Desqueeze-Anzei
         15:'Podgląd anamorficzny',16:'Anamorfinen näyttö',17:'Anamorfisk visning',18:'Anamorfisk visning',
         19:'Anamorfické zobrazení',20:'Anamorfik görüntü',21:'Anamorf megjelenítés',22:'Αναμορφική προβολή',
         23:'Afișare anamorfică',24:'Анаморфний перегляд',32:'Анаморфен преглед',33:'Anamorfni prikaz'}
+LABELS.update(DESQUEEZE)
 JAPANESE_SLOTS=(0,25,26,28,29,30,31,35)
 FALLBACK='Anamorphic display'
 def tb(a,t,nz,rt,bit=0):

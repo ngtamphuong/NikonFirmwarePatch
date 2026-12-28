@@ -1,6 +1,7 @@
 """Build the reviewed SDR HEIF menu, still-capture and playback edits on factory C3.11."""
 import struct
 from . import drive_policy
+from patches.z8patch import translations
 from patches.z8patch.image import BASE, Image, branch, data_off, va
 from patches.z8prores.package import require
 
@@ -201,7 +202,7 @@ def template(eg):
     return t10[:0x38] + bytes(SDR_TRIPLE) + t10[0x3B:]
 
 def strings(old, context):
-    translations = []
+    rows = []
     for k in range(LANGUAGES):
         table = struct.unpack_from('<Q',old,0x311C5A0 + 8*k)[0] - BASE
         blob = struct.unpack_from('<Q',old,0x387AF58 + 8*k)[0] - BASE
@@ -212,18 +213,14 @@ def strings(old, context):
         g = button.index(GLYPH)
         prefix = button[:g + 1]                                   # glyph (after an RLM in Arabic), as the factory button
         assert prefix in (GLYPH, '‏' + GLYPH), (k, button)
-        if k == 8:
-            footer = prefix + '文件格式'
-        elif k == 9:
-            footer = prefix + '檔案格式'
-        else:
-            footer = prefix + ' File format'
-        title = 'SDR文件格式' if k == 8 else 'SDR檔案格式' if k == 9 else 'SDR file format'
+        # Chinese sets the glyph close to the text, as its factory button does.
+        footer = prefix + ('' if k in (8, 9) else ' ') + translations.text(k, translations.FILE_FORMAT)
+        title = translations.text(k, translations.SDR_FORMAT)
         options = ('JPEG', 'HEIF', title, footer)
         for s in options:
             assert set(s) <= chars, ('option characters missing', k, s)
-        translations.append(list(options))
-    require(context.add('sdr-heif', translations) == [JPEG_ID, HEIF_ID, TITLE_ID, FOOTER_ID], 'HEIF label allocation')
+        rows.append(list(options))
+    require(context.add('sdr-heif', rows) == [JPEG_ID, HEIF_ID, TITLE_ID, FOOTER_ID], 'HEIF label allocation')
 
 def table_copy(eg, ptr, change, limit=64):
     """Copy a transition table (32-byte records up to and including event 3BBh); change(e,a,g,t) edits one record."""

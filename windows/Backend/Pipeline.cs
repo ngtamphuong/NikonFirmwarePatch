@@ -6,17 +6,29 @@ using static Z8.Backend.Release;
 
 namespace Z8.Backend;
 
-public sealed record Request(string Input, int Mask, string Version, string Tag, string Destination)
+public sealed record Request(string Input, int Mask, string Version, string Tag, string Destination,
+    int SubjectMask = 0, int AfMask = 0)
 {
     public static readonly IReadOnlyList<string> Ids = Array.AsReadOnly(
         new[] { "video-recording", "log-colour", "still-photo-tools", "raw-precapture" });
     public string[] Features => Ids.Where((_, i) => (Mask & (1 << i)) != 0).ToArray();
+    public static readonly IReadOnlyList<string> SubjectIds = Array.AsReadOnly(
+        new[] { "people", "animals", "birds", "vehicles", "airplanes" });
+    public static readonly IReadOnlyList<string> AfIds = Array.AsReadOnly(new[] { "single-point", "tracking" });
+    public string[] Subjects => SubjectIds.Where((_, i) => (SubjectMask & (1 << i)) != 0).ToArray();
+    public string[] AfOptions => AfIds.Where((_, i) => (AfMask & (1 << i)) != 0).ToArray();
+    // Options that are off are left out for patch.py, which keeps Nikon's models and logic.
+    internal string[] BuildOptions => [..(SubjectMask != 0 ? new[] { "--subject-models" } : []), ..Subjects,
+        ..(AfMask != 0 ? new[] { "--af-options" } : []), ..AfOptions];
+    // Always stated for verify.py, so an unrequested model or option is an error too.
+    internal string[] VerifyOptions => ["--subject-models", ..Subjects, "--af-options", ..AfOptions];
     public string Identity => Version + "." + Tag;
     public string Filename => "Z_8_" + Version.Replace(".", "") + ".bin";
     internal void Validate()
     {
         Require(Mask is >=1 and <=15 && Regex.IsMatch(Version, @"\A[0-9]{2}\.[0-9]{2}\z")
             && Regex.IsMatch(Tag, @"\A[a-z][0-9]\z"), "Request");
+        Require(SubjectMask is >=0 and <=31 && AfMask is >=0 and <=3, "AF options");
         LocalPath(Input);
         Require(Path.GetFullPath(Destination) == Destination && Path.IsPathFullyQualified(Destination)
                 && Path.GetFileName(Destination).Length > 0, "Destination");
@@ -47,6 +59,7 @@ public sealed class Pipeline(Configuration configuration)
     readonly Tools tools = new(configuration);
     int busy;
     public Task<Release> SetupAsync(CancellationToken ct) => tools.CheckAsync(ct);
+    public ModelFiles LoadModelFiles() => ModelFiles.Load(configuration);
 
     public async Task<Inspection> InspectAsync(string path, CancellationToken ct, Action? checking = null)
     {
@@ -103,7 +116,7 @@ public sealed class Pipeline(Configuration configuration)
             configuration.BeforeLaunch?.Invoke(stage.Output);
             ct.ThrowIfCancellationRequested();
             Require(!Path.Exists(stage.Output), "Staging collision");
-            var built = await tools.Run("patch.py", [r.Input, ..selection, "--code-source", "prebuilt", "--output", stage.Output], ct, Started);
+            var built = await tools.Run("patch.py", [r.Input, ..selection, ..r.BuildOptions, "--code-source", "prebuilt", "--output", stage.Output], ct, Started);
             Match(built, "status", Built);
             Match(built, "output", stage.Binary);
             Match(built, "input_identity", Original);
@@ -112,7 +125,7 @@ public sealed class Pipeline(Configuration configuration)
             Require(Regex.IsMatch(hash, @"\A[0-9a-f]{64}\z"), "SHA-256");
             stage.Confirm(hash);
             Step(Phase.Verify);
-            var verified = await tools.Run("verify.py", [r.Input, stage.Binary, ..selection], ct, Started);
+            var verified = await tools.Run("verify.py", [r.Input, stage.Binary, ..selection, ..r.VerifyOptions], ct, Started);
             Verify(verified, r, hash);
             Step(Phase.Readback);
             var result = await Readback(stage.Output, r, hash, ct);
@@ -141,6 +154,10 @@ public sealed class Pipeline(Configuration configuration)
         var features = data.GetProperty("features").EnumerateArray().Select(f => f.GetString());
         // Comparing sorted sequences preserves multiplicity, unlike a set comparison.
         Require(features.Order(StringComparer.Ordinal).SequenceEqual(r.Features.Order(StringComparer.Ordinal)), "features");
+        void Same(string key, string[] expected) => Require(data.GetProperty(key).EnumerateArray().Select(f => f.GetString())
+            .Order(StringComparer.Ordinal).SequenceEqual(expected.Order(StringComparer.Ordinal)), key);
+        Same("subject_models", r.Subjects);
+        Same("af_options", r.AfOptions);
     }
     static void Verify(JsonElement data, Request r, string hash)
     {

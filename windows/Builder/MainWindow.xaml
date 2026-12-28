@@ -46,6 +46,8 @@
                         <ContentControl x:Name="GroupHeading" Margin="0,24,0,10" Focusable="False"/>
                         <UniformGrid x:Name="Cards" Columns="2" Margin="-7,-5,-7,0"/>
                         <ContentControl x:Name="SelectionSummary" Margin="4,4" Focusable="False"/>
+                        <ContentControl x:Name="AfHeading" Margin="0,20,0,11" Focusable="False"/>
+                        <Border x:Name="AfBox" Style="{StaticResource Panel}" Padding="17,16"/>
                         <ContentControl x:Name="ExportHeading" Margin="0,20,0,11" Focusable="False"/>
                         <Border x:Name="ExportBox" Style="{StaticResource Panel}" Padding="17,16"/>
                     </StackPanel>

@@ -52,6 +52,12 @@ struct ToolkitStatus: Sendable {
     var reviewedCompiler: String?
     var input = InputFacts(bytes: 99_051_117, sha256: "")
     var ok: Bool { problems.isEmpty }
+
+    func requiring(_ condition: Bool, _ problem: String) -> ToolkitStatus {
+        var copy = self
+        if ok && !condition { copy.problems.append(problem) }
+        return copy
+    }
 }
 
 enum Toolkit {
@@ -121,8 +127,9 @@ enum Toolkit {
         if let raw = try? Data(contentsOf: root.appendingPathComponent("resources/compiled.json")),
            let json = try? JSONSerialization.jsonObject(with: raw) as? [String: Any],
            let units = json["units"] as? [String: [String: Any]] {
-            let compilers = Set(units.values.compactMap { $0["compiler"] as? String })
-            status.reviewedCompiler = compilers.count == 1 ? compilers.first : nil
+            // A unit added later may name a newer compiler; the reviewed one is what most units were built with.
+            let counts = Dictionary(units.values.compactMap { $0["compiler"] as? String }.map { ($0, 1) }, uniquingKeysWith: +)
+            status.reviewedCompiler = counts.max { ($0.value, $1.key) < ($1.value, $0.key) }?.key
         }
         var parsed: ParsedCatalog?
         do {

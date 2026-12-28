@@ -1,8 +1,9 @@
 """Independent structural checks, using fixed firmware facts and group semantics.
 
-No composer, assembler, linker or resource-generator imports.
+No composer, assembler, linker or resource-generator imports; translations.py is a table of texts.
 """
 import struct
+from . import translations
 STRING_TABLES = 0x40A7C000   # shared language offset tables (E2: moved up from 0x40A70000)
 STRING_TABLES_PHOTO = 0x40A88000   # with still-photo-tools (12-09 photo-resize labels: 48 KiB more text)
 
@@ -157,7 +158,7 @@ def verify_contract(old,new,features):
         need(new[0xEB62EC:0xEB62F0]==old[0xEB62EC:0xEB62F0],'photo-only bank preservation')
     # 36 offset arrays: native text offsets are byte-for-byte retained, added IDs
     # are present exactly for their selected modules. String IDs stay fixed across masks.
-    ranges=[(3137,3142,framing),(3142,3147,photo),(3147,3153,quality),
+    ranges=[(3137,3142,framing),(3142,3147,False),(3147,3153,quality),
             (3153,3161,framing),(3161,3217,quality),(3217,3225,log),(3225,3234,framing),(3234,3238,photo),(3238,3250,photo),(3250,3251,photo),(3251,3263,photo)]
     selected = (framing, log, photo, raw, raw)
     verify_about(old, new, selected)
@@ -177,12 +178,13 @@ def verify_contract(old,new,features):
                 need(0x40A50000<=a<=b<=tables,'added string bounds')
                 need(bool(b-a)==enabled,'selected string presence')
                 new[a-base:b-base].decode('utf-16le')
-        title = {8:'关于NFP', 9:'關於NFP'}.get(language, 'About NFP')
-        words = {8: ('视频','Log','照片','RAW ','预拍'), 9: ('短片','Log','相片','RAW ','預拍')}
-        if language in words:
-            texts = [title, ''] + [word if on else '' for word,on in zip(words[language],selected)]
+        row = translations.MENU[translations.slot(language)]
+        title, (video, still, pre) = row[translations.ABOUT], row[translations.GROUPS]
+        if language in (8, 9):
+            head, tail = pre.split(' ')
+            texts = [title, ''] + [word if on else '' for word,on in zip((video,'Log',still,head+' ',tail),selected)]
         else:
-            groups = '  '.join(word for word,on in zip(('Video','Log','Photo','RAW Pre'),selected[:4]) if on)
+            groups = '  '.join(word for word,on in zip((video,'Log',still,pre),selected[:4]) if on)
             texts = [title, groups, '', '', '', '', '']
         for ident, expected in enumerate(texts, 3263):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
@@ -196,14 +198,20 @@ def verify_contract(old,new,features):
             fps = [new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le') for i in (0x722,0x979,3280,3281)]
             need(fps == [fps[1].replace('30',n) for n in ('15','30','60','120')] and offsets[3280] > offsets[3279]
                  and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3282] <= tables, 'recall release-mode strings')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.6',
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.7',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')
-        if photo and language in (8,9):
-            expected = ('RAW不裁切', 'RAW不裁剪')[language-8]
-            need(new[blob+offsets[3250]-base:blob+offsets[3251]-base] == expected.encode('utf-16le'),
-                 'Uncropped RAW menu label')
+        added = {}
+        if raw: added[3279] = row[translations.HIGH_SPEED]
+        if photo: added.update({3236:row[translations.SDR_FORMAT], 3250:row[translations.UNCROPPED]})
+        if log and language in translations.LOG_SETTINGS: added[3218] = translations.LOG_SETTINGS[language]
+        if framing and language in translations.DESQUEEZE: added[3153] = translations.DESQUEEZE[language]
+        shown = lambda i: new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le')
+        for ident, expected in added.items():
+            need(shown(ident) == expected, 'menu text in every language')
+        if photo:
+            need(shown(3237).lstrip('\u200f\uea1b ') == row[translations.FILE_FORMAT], 'File format button in every language')
     need(new[0xa3f7c0:0xa3f7d0] == old[0xa3f7c0:0xa3f7d0], 'Unexpected language write targets')
     for addr in (0x407c6864,0x407c8f78,0x407c9004,0x40c9fbb8,0x40c9fc68,0x40ca14b4,0x40e82634):
         pos=addr-base
@@ -244,7 +252,11 @@ def verify_contract(old,new,features):
             need(read(new,'<I',0x40B80000-base+44*row+20)[0]==icon,'still menu icon')
         need(read(new,'<H',0x40B84000-base+0x140)[0]==0x100,'still icon descriptors')
         need(read(new,'<H',0x4BD79D0+32)[0]==7,'crop menu row count')
-        need(new[0x409ED000-base:0x409F0000-base]==bytes(0x3000),'pixel shift initial worker state')
+    # Pixel shift merge was removed in v0.5.7: its code area stays empty and the stock page keeps its six rows.
+    need(not any(new[0x40990000-base:0x409F0000-base]),'removed pixel shift merge code area')
+    page=0x4B13000+0xA028CF7C0-0xA02808000
+    need(new[page:page+80]==old[page:page+80],'stock Pixel shift shooting page')
+    need(new[0x43DFAE20-base:0x43DFAF28-base+48]==old[0x43DFAE20-base:0x43DFAF28-base+48],'stock Pixel shift shooting rows')
     if log:need(end>=0x40B50000 and not any(new[0x40B0E000-base:0x40B0F100-base]),'Log private state initialized')
     if quality:need(new[0x40A40000-base]==0,'star force initially clear')
     if framing:need(not any(new[0x4097F000-base:0x40980000-base]),'AP state initialized')

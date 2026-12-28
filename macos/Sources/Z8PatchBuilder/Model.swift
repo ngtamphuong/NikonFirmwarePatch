@@ -55,6 +55,12 @@ final class BuilderModel {
     var input: InputState = .empty
     var selected: Set<FeatureID> = []
     var focused: FeatureID? = .videoRecording
+
+    // Subject detection and AF; what is off keeps Nikon's models and logic.
+    var modelFiles = ModelFiles()
+    var subjects: Set<SubjectID> = []
+    var afOptions = Set(AFOption.allCases)   // on unless turned off
+
     var version: String { didSet { if version != oldValue { refreshOutputName() } } }
     var tag: String { didSet { if tag != oldValue { refreshOutputName() } } }
     var outputParent: URL? { didSet { refreshOutputName() } }
@@ -116,16 +122,22 @@ final class BuilderModel {
     func inspectToolkit() {
         let layout = layout
         Task.detached(priority: .userInitiated) {
-            let (status, parsed) = Toolkit.inspect(layout)
+            let (inspected, parsed) = Toolkit.inspect(layout)
+            let files = layout.flatMap { ModelFiles.load($0.toolkit) }
+            let status = inspected.requiring(files != nil, "subject-detection files missing or unreadable")
             await MainActor.run {
                 if let parsed { Catalog.install(parsed, tag: status.tag, commit: status.commit) }
                 self.toolkit = status
                 self.toolkitInspected = true
+                if let files { self.modelFiles = files }
             }
         }
     }
 
     // MARK: Derived state
+
+    var orderedSubjects: [SubjectID] { SubjectID.allCases.filter { subjects.contains($0) } }
+    var orderedAF: [AFOption] { AFOption.allCases.filter { afOptions.contains($0) } }
 
     var orderedSelection: [FeatureID] { FeatureID.allCases.filter { selected.contains($0) } }
 
@@ -133,7 +145,7 @@ final class BuilderModel {
 
     /// Opened firmware and selected groups live only in this run (a relaunch starts empty).
     var hasSessionChoices: Bool {
-        if case .empty = input { return !selected.isEmpty }
+        if case .empty = input { return !selected.isEmpty || !subjects.isEmpty || afOptions.count != AFOption.allCases.count }
         return true
     }
 
@@ -143,7 +155,7 @@ final class BuilderModel {
     }
 
     /// The README example identity of this release.
-    static let defaultVersion = "04.13"
+    static let defaultVersion = "04.14"
 
     var versionValid: Bool { version.range(of: #"^[0-9]{2}\.[0-9]{2}$"#, options: .regularExpression) != nil }
     var tagValid: Bool { tag.range(of: #"^[a-z][0-9]$"#, options: .regularExpression) != nil }
@@ -154,7 +166,12 @@ final class BuilderModel {
     var identityReusedForOtherSelection: Bool {
         guard versionValid, tagValid, !selected.isEmpty,
               let earlier = (defaults.dictionary(forKey: "identityHistory") as? [String: String])?[identity] else { return false }
-        return earlier != orderedSelection.map(\.rawValue).joined(separator: "+")
+        return earlier != Self.historyKey(orderedSelection, orderedSubjects, orderedAF)
+    }
+
+    /// Builds without subject or AF options keep the key earlier releases stored.
+    static func historyKey(_ features: [FeatureID], _ subjects: [SubjectID], _ options: [AFOption]) -> String {
+        (features.map(\.rawValue) + subjects.map(\.rawValue) + options.map(\.rawValue)).joined(separator: "+")
     }
 
     var outputFileName: String {
@@ -162,7 +179,7 @@ final class BuilderModel {
     }
 
     private var baseFolderName: String {
-        let parts = orderedSelection.map(\.short)
+        let parts = orderedSelection.map(\.short) + (subjects.isEmpty && afOptions.isEmpty ? [] : ["af"])
         return "Z8-\(versionValid ? version : "NN.NN").\(tag)" + (parts.isEmpty ? "" : "-" + parts.joined(separator: "+"))
     }
 
@@ -207,6 +224,19 @@ final class BuilderModel {
 
     func selectAll() { selected = Set(FeatureID.allCases); refreshOutputName() }
     func clearSelection() { selected.removeAll(); refreshOutputName() }
+
+    func selectAllAF() { subjects = Set(SubjectID.allCases); afOptions = Set(AFOption.allCases); refreshOutputName() }
+    func clearAF() { subjects.removeAll(); afOptions.removeAll(); refreshOutputName() }
+
+    func set(_ id: SubjectID, _ on: Bool) {
+        if on { subjects.insert(id) } else { subjects.remove(id) }
+        refreshOutputName()
+    }
+
+    func set(_ id: AFOption, _ on: Bool) {
+        if on { afOptions.insert(id) } else { afOptions.remove(id) }
+        refreshOutputName()
+    }
 
     func chooseOutput(_ url: URL) {
         outputParent = url
@@ -293,7 +323,8 @@ final class BuilderModel {
         stage = .running
         let request = BuildRequest(input: info.url, features: orderedSelection, version: version, tag: tag,
                                    outputFolder: folder, codeSource: codeSource,
-                                   compiler: compiler.trimmingCharacters(in: .whitespaces), expected: toolkit.input)
+                                   compiler: compiler.trimmingCharacters(in: .whitespaces), expected: toolkit.input,
+                                   subjects: orderedSubjects, afOptions: orderedAF)
         let runner = ToolRunner(layout: layout)
         self.runner = runner
         let sink = MainSink(self)
@@ -336,7 +367,7 @@ final class BuilderModel {
         defaults.set(BuilderModel.defaultVersion, forKey: "lastVersionDefault")
         defaults.set(tag, forKey: "lastTag")
         var history = (defaults.dictionary(forKey: "identityHistory") as? [String: String]) ?? [:]
-        history[identity] = outcome.features.map(\.rawValue).joined(separator: "+")
+        history[identity] = Self.historyKey(outcome.features, outcome.subjects, outcome.afOptions)
         defaults.set(history, forKey: "identityHistory")
         refreshOutputName()
         runner = nil
@@ -395,6 +426,8 @@ final class BuilderModel {
     func resetForSnapshots() {
         input = .empty
         selected = []
+        subjects = []
+        afOptions = []
         focused = .videoRecording
         version = BuilderModel.defaultVersion
         tag = "p0"

@@ -21,7 +21,7 @@
 
 改动界面文字后运行 `python3 -B macos/scripts/sync_strings.py`：它用编译器抽出代码里的字符串，加入新条目，标出已删除的条目。补齐译文后运行 `tests/validate_gui_catalog.py`。功能介绍、已知限制和操作演示的说明随工具包发布，放在 `resources/gui-catalog.json`，每段都有 `en`、`zh-Hans`、`zh-Hant` 三项。
 
-繁體中文采用台湾用语；相机菜单名按原厂 C 3.11 的繁體中文菜单和补丁写进该语言的名称（如「短片品質(N-RAW)」「變形鏡頭拉伸顯示」「像素位移合成」）。增加语言时，在 `Lang` 增加一项，在两个目录里补译文，再加一个带 `InfoPlist.strings` 的 `.lproj`。
+繁體中文采用台湾用语；相机菜单名按原厂 C 3.11 的繁體中文菜单和补丁写进该语言的名称（如「短片品質(N-RAW)」「變形鏡頭拉伸顯示」）。增加语言时，在 `Lang` 增加一项，在两个目录里补译文，再加一个带 `InfoPlist.strings` 的 `.lproj`。
 
 ## 从源码构建
 

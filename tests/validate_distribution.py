@@ -6,7 +6,7 @@ from unittest.mock import patch
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from patches.z8patch.compiled import load
-from tools.check_release import CODE_FILES,MANIFEST,check_lut,check_release
+from tools.check_release import CODE_FILES,MANIFEST,MODEL_FILES,check_lut,check_release
 
 def need(ok,message):
     if not ok:raise RuntimeError(message)
@@ -57,7 +57,7 @@ def main():
             write(members+[(prefix+'/Z_8_0311.bin',b'excluded')]);reject('extra firmware',lambda:check_release(bad))
             write(members[:-1]);reject('missing member',lambda:check_release(bad))
             write(members+[members[0]]);reject('duplicate member',lambda:check_release(bad))
-            for code in CODE_FILES:
+            for code in (*CODE_FILES,*MODEL_FILES):
                 altered=[(e,bytes([raw[0]^1])+raw[1:] if e.filename==prefix+'/'+code else raw) for e,raw in members]
                 write(altered);reject('damaged '+code,lambda:check_release(bad))
                 # A self-consistent archive manifest must not redefine reviewed machine code.

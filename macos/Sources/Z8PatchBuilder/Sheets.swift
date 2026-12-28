@@ -58,6 +58,9 @@ struct RiskConfirmView: View {
             VStack(alignment: .leading, spacing: 8) {
                 SummaryLine(label: lang.t("Groups"),
                             value: model.orderedSelection.map { Catalog.feature($0).name(lang) }.joined(separator: lang.t(LocalizedStringResource(", ", comment: "Separator between feature group names"))))
+                if !model.subjects.isEmpty || !model.afOptions.isEmpty {
+                    SummaryLine(label: lang.t("AF"), value: afSummary(model.orderedSubjects, model.orderedAF, lang))
+                }
                 SummaryLine(label: lang.t("Identity"), value: "\(model.version).\(model.tag) · \(model.outputFileName)", mono: true)
                 SummaryLine(label: lang.t("Export to"), value: model.outputFolder.map(abbreviatedPath) ?? "—", mono: true)
                 SheetDisclosure(isExpanded: $model.showSelectedLimits) {
@@ -393,6 +396,9 @@ struct ResultView: View {
                         SummaryLine(label: lang.t("Identity"), value: r.identity, mono: true)
                         SummaryLine(label: lang.t("Groups"),
                                     value: r.features.map { Catalog.feature($0).name(lang) }.joined(separator: lang.t(LocalizedStringResource(", ", comment: "Separator between feature group names"))))
+                        if !r.subjects.isEmpty || !r.afOptions.isEmpty {
+                            SummaryLine(label: lang.t("AF"), value: afSummary(r.subjects, r.afOptions, lang))
+                        }
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text(verbatim: "SHA-256").foregroundStyle(.secondary).frame(width: 74, alignment: .leading)
                             Text(String(r.sha256.prefix(32)) + "\n" + String(r.sha256.dropFirst(32)))
@@ -437,4 +443,10 @@ struct ResultView: View {
         }
         .padding(24)
     }
+}
+
+/// Replaced subject models and AF options, for the confirmation and result summaries.
+func afSummary(_ subjects: [SubjectID], _ options: [AFOption], _ lang: Lang) -> String {
+    (subjects.map { lang.t($0.name) } + options.map { lang.t($0.name) })
+        .joined(separator: lang.t(LocalizedStringResource(", ", comment: "Separator between feature group names")))
 }

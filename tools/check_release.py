@@ -20,7 +20,6 @@ SOURCE_FILES=(
     'docs/log-colour.md',
     'docs/opengate-nraw.md',
     'docs/photo-crop.md',
-    'docs/pixelshift.md',
     'docs/prores.md',
     'docs/raw-precapture.md',
     'docs/release-mode-banks.md',
@@ -184,36 +183,8 @@ SOURCE_FILES=(
     'patches/z8patch/linker.py',
     'patches/z8patch/photo_shared.py',
     'patches/z8patch/shared.py',
+    'patches/z8patch/translations.py',
     'patches/z8patch/src/shared.S',
-    'patches/z8pixelshift/__init__.py',
-    'patches/z8pixelshift/patcher.py',
-    'patches/z8pixelshift/src/af_unit.c',
-    'patches/z8pixelshift/src/af_window.c',
-    'patches/z8pixelshift/src/af_window.h',
-    'patches/z8pixelshift/src/afrow.c',
-    'patches/z8pixelshift/src/afrow.h',
-    'patches/z8pixelshift/src/afrow_fma_a64.c',
-    'patches/z8pixelshift/src/browser.c',
-    'patches/z8pixelshift/src/browser.h',
-    'patches/z8pixelshift/src/browser_fw.inc',
-    'patches/z8pixelshift/src/crc32_slice8.inc',
-    'patches/z8pixelshift/src/firmware.c',
-    'patches/z8pixelshift/src/group.c',
-    'patches/z8pixelshift/src/group.h',
-    'patches/z8pixelshift/src/io_pipe.c',
-    'patches/z8pixelshift/src/io_pipe.h',
-    'patches/z8pixelshift/src/job.c',
-    'patches/z8pixelshift/src/job.h',
-    'patches/z8pixelshift/src/nef.c',
-    'patches/z8pixelshift/src/nef.h',
-    'patches/z8pixelshift/src/nefx.c',
-    'patches/z8pixelshift/src/nefx.h',
-    'patches/z8pixelshift/src/ps8.c',
-    'patches/z8pixelshift/src/psm.c',
-    'patches/z8pixelshift/src/psm.h',
-    'patches/z8pixelshift/src/thumbnail.c',
-    'patches/z8pixelshift/src/thumbnail.h',
-    'patches/z8pixelshift/src/ui_strings.h',
     'patches/z8precapture/__init__.py',
     'patches/z8precapture/menu/sites.py',
     'patches/z8precapture/menu/hooks.S',
@@ -259,6 +230,46 @@ SOURCE_FILES=(
     'patches/z8relbank/patcher.py',
     'patches/z8rsf/__init__.py',
     'patches/z8rsf/patcher.py',
+    'docs/subject-detection.md',
+    'resources/subject-models.json',
+    'resources/af-layer.json',
+    'resources/models/EXCEPTIONS.md',
+    'resources/models/LICENSE',
+    'resources/models/NOTICE-single-point.txt',
+    'resources/models/NOTICE.md',
+    'resources/models/PCNNP700.BIN',
+    'resources/models/PCNNP740.BIN',
+    'resources/models/PCNNP744_V4.BIN',
+    'resources/models/PCNNP750_CAL.BIN',
+    'resources/models/PCNNP754.BIN',
+    'resources/models/QDATA_ANI_V2.BIN',
+    'resources/models/QDATA_VEH_V2.BIN',
+    'resources/models/README.md',
+    'resources/models/af0447-spans-lite.json',
+    'resources/models/arena_v35.bin',
+    'resources/models/patches-lite.json',
+    'tests/validate_subject_models.py',
+    'tests/validate_af_options.py',
+    'tools/pin_af_layer.py',
+    'patches/z8subject/__init__.py',
+    'patches/z8subject/patcher.py',
+    'patches/z8spaf/__init__.py',
+    'patches/z8spaf/patcher.py',
+    'patches/z8track/__init__.py',
+    'patches/z8track/patcher.py',
+    'patches/z8track/track.c',
+    'patches/z8track/upstream/README.md',
+    'patches/z8track/upstream/z8_af_b1_abi.h',
+    'patches/z8track/upstream/z8_ai_hub_abi.h',
+    'patches/z8track/upstream/z8_ai_res_guard.h',
+    'patches/z8track/upstream/z8_bird_af.h',
+    'patches/z8track/upstream/z8_faceprio_abi.h',
+    'patches/z8track/upstream/z8_hook_b1_af_roi.c',
+    'patches/z8track/upstream/z8_l2_ring_trace_abi.h',
+    'patches/z8track/upstream/z8_subject_policy_abi.h',
+    'patches/z8track/upstream/z8_subject_policy_v2.c',
+    'patches/z8track/upstream/z8_subject_policy_v2_abi.h',
+    'patches/z8track/upstream/z8_subject_select_abi.h',
 )
 # Tracked but kept out of the ZIP: repository configuration, figures and screenshots, colour-report data
 # and plotting, the F LUT, earlier validation pages, publisher-only tools and the macOS app source (the app
@@ -267,6 +278,7 @@ REPOSITORY_FILES=(
     'tests/validate_desktop.py',
     'windows/.gitignore',
     'windows/Backend/Backend.csproj',
+    'windows/Backend/ModelFiles.cs',
     'windows/Backend/Pipeline.cs',
     'windows/Backend/Release.cs',
     'windows/Backend/Staging.cs',
@@ -281,6 +293,7 @@ REPOSITORY_FILES=(
     'windows/Builder/Assets/Z8.ico',
     'windows/Builder/Assets/Z8.png',
     'windows/Builder/Assets/design.json',
+    'windows/Builder/Autofocus.cs',
     'windows/Builder/Builder.csproj',
     'windows/Builder/CameraFrame.cs',
     'windows/Builder/Catalog.cs',
@@ -393,7 +406,6 @@ REPOSITORY_FILES=(
     'docs/images/nraw-quality-tiers.png',
     'docs/images/opengate-frame-rates.png',
     'docs/images/photo-menu-values.png',
-    'docs/images/pixelshift-groups.png',
     'docs/images/prores-quality-options.png',
     'docs/images/prores-quality-value.png',
     'docs/images/sdr-heif-format.png',
@@ -422,6 +434,7 @@ REPOSITORY_FILES=(
     'macos/Resources/zh-Hant.lproj/InfoPlist.strings',
     'macos/Sources/Z8PatchBuilder/About.swift',
     'macos/Sources/Z8PatchBuilder/App.swift',
+    'macos/Sources/Z8PatchBuilder/Autofocus.swift',
     'macos/Sources/Z8PatchBuilder/Catalog.swift',
     'macos/Sources/Z8PatchBuilder/GuidePlayer.swift',
     'macos/Sources/Z8PatchBuilder/GuideScenes.swift',
@@ -452,11 +465,11 @@ REPOSITORY_FILES=(
     'tools/plot_log_response.py',
     'tools/replay_log_controls.py',
 )
-CODE_FILES=('resources/precapture.bin', 'resources/pixelshift.bin', 'resources/pixelshift-af.bin', 'resources/opengate.bin', 'resources/anamorphic.bin', 'resources/h265.bin', 'resources/log.bin', 'resources/quality.bin', 'resources/shared.bin', 'resources/heif-format.bin', 'resources/heif-capture.bin', 'resources/heif-srgb.bin', 'resources/heif-retouch.bin', 'resources/area-sizes.bin', 'resources/area-formula.bin',
+CODE_FILES=('resources/precapture.bin', 'resources/opengate.bin', 'resources/anamorphic.bin', 'resources/h265.bin', 'resources/log.bin', 'resources/quality.bin', 'resources/shared.bin', 'resources/heif-format.bin', 'resources/heif-capture.bin', 'resources/heif-srgb.bin', 'resources/heif-retouch.bin', 'resources/area-sizes.bin', 'resources/area-formula.bin',
             'resources/area-quick.bin', 'resources/area-thumbnail.bin', 'resources/heif-drive.bin', 'resources/heif-movie.bin',
             'resources/heif-icc.bin', 'resources/precapture-menu.bin', 'resources/framing-fixes.bin', 'resources/area-rawfx.bin',
             'resources/area-marks.bin', 'resources/about.bin', 'resources/area-overlay.bin',
-            'resources/area-retouch.bin', 'resources/area-hlg-develop.bin', 'resources/area-c120.bin')
+            'resources/area-retouch.bin', 'resources/area-hlg-develop.bin', 'resources/area-c120.bin', 'resources/track.bin')
 MANIFEST='release-manifest.json'
 # Separate post-production download: the F LUT with its identity, numerical checks, guide and license,
 # flattened into one folder (archive name -> checkout path). It carries no firmware code.
@@ -464,19 +477,21 @@ LUT_FILES={'RWG_Log3G10_F_v1_65.cube':'luts/RWG_Log3G10_F_v1_65.cube','RWG_Log3G
            'verification.json':'luts/verification.json','README.md':'luts/README.md','LICENSE':'LICENSE','NOTICE.md':'NOTICE.md'}
 LUT_SUFFIX='-F-LUT'
 TAG=r'v[0-9]+\.[0-9]+\.[0-9]+(?:-(?:rc\.[1-9][0-9]*|r[1-9][0-9]*))?'
+# Third-party model and AF data with their own licences; the engine pins each by SHA-256.
+MODEL_FILES=tuple(n for n in SOURCE_FILES if n.startswith('resources/models/') and n.lower().endswith('.bin'))
 def need(ok,message):
     if not ok:raise ValueError(message)
 def digest(data):return hashlib.sha256(data).hexdigest()
 
 def check_release(path,expected_commit=None):
-    need(path.stat().st_size<=8*1024*1024,'Toolkit archive exceeds size limit')
+    need(path.stat().st_size<=16*1024*1024,'Toolkit archive exceeds size limit')
     with zipfile.ZipFile(path) as archive:
         entries=archive.infolist();names=[e.filename for e in entries]
         need(names and len(names)==len(set(names)),'Duplicate or missing ZIP members')
         prefix=names[0].split('/')[0]
         need(re.fullmatch('NikonFirmwarePatch-'+TAG,prefix),'Unexpected toolkit folder')
         need(set(names)=={prefix+'/'+n for n in (*SOURCE_FILES,*CODE_FILES,MANIFEST)},'Release member allowlist mismatch')
-        need(sum(e.file_size for e in entries)<=16*1024*1024,'Expanded toolkit exceeds size limit')
+        need(sum(e.file_size for e in entries)<=32*1024*1024,'Expanded toolkit exceeds size limit')
         need(all((e.external_attr>>16)&0o170000==0o100000 for e in entries),'Non-regular ZIP member')
         files={n:archive.read(prefix+'/'+n) for n in (*SOURCE_FILES,*CODE_FILES)}
         record=json.loads(archive.read(prefix+'/'+MANIFEST))
@@ -494,7 +509,12 @@ def check_release(path,expected_commit=None):
     for name,unit in units.items():
         raw=files[unit['resource']]
         need(len(raw)==unit['bytes'] and digest(raw)==unit['sha256'],'Unreviewed machine code: '+name)
-    return dict(status='PASS',tag=record['tag'],source_commit=record['source_commit'],source_files=len(SOURCE_FILES),binary_files=list(CODE_FILES),code_bytes=sum(len(files[n]) for n in CODE_FILES),archive_sha256=digest(path.read_bytes()),firmware_included=False,scope='Archive members, source identity and pinned patch bytes')
+    pins={r['file']:(r['file_bytes'],r['file_sha256']) for r in json.loads(files['resources/subject-models.json'])['models']}
+    pins.update({n:(p['bytes'],p['sha256']) for n,p in json.loads(files['resources/af-layer.json'])['single_point_files'].items()})
+    need({'resources/models/'+n for n in pins}>=set(MODEL_FILES),'Model file without a pin')
+    for name,(size,sha) in pins.items():
+        raw=files['resources/models/'+name];need(len(raw)==size and digest(raw)==sha,'Unreviewed model file: '+name)
+    return dict(status='PASS',tag=record['tag'],source_commit=record['source_commit'],source_files=len(SOURCE_FILES),model_files=len(pins),binary_files=list(CODE_FILES),code_bytes=sum(len(files[n]) for n in CODE_FILES),archive_sha256=digest(path.read_bytes()),firmware_included=False,scope='Archive members, source identity and pinned patch bytes')
 
 def check_lut(path):
     """The F LUT download: exact members, each byte-equal to this checkout, and the LUT matching its identity."""

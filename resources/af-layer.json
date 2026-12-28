@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "single_point_source": "https://github.com/South-Bridge/z8-single-point-subject-detection",
+  "single_point_version": "v36-lite",
+  "single_point_files": {
+    "af0447-spans-lite.json": {
+      "bytes": 134402,
+      "sha256": "3fceb7fc1a269e9db3600f9a32e6d40a6708c49e217b009e102854e9db6fe2ad"
+    },
+    "patches-lite.json": {
+      "bytes": 5536,
+      "sha256": "8d2f4fc7f28b73adab0efa9810eb4ee204a51a6dd08ec3d78715505ef1997fe5"
+    },
+    "arena_v35.bin": {
+      "bytes": 7600,
+      "sha256": "68f01f1cb9df467ce8a9a8d3dc25545c4d7c3fd85529c8fcf5ffb1fa07b0b86f"
+    }
+  },
+  "detect": {
+    "single-point": "0xc9f688",
+    "tracking": "0xe8aec0"
+  },
+  "moved_hook": "0xdde78c",
+  "options": {
+    "single-point": [
+      {
+        "offset": "0x84000",
+        "bytes": 7600,
+        "purpose": "single-point AF: detection code",
+        "old_sha256": "551016307590fba33c9ba600b131f82386f9c324a77eb2c0b992fe0ac80bf5ec",
+        "new_sha256": "68f01f1cb9df467ce8a9a8d3dc25545c4d7c3fd85529c8fcf5ffb1fa07b0b86f"
+      },
+      {
+        "offset": "0x2252c4",
+        "bytes": 4,
+        "purpose": "single-point AF: entry_S2_dualbox_E",
+        "old_sha256": "ea162ab7600badd6e4a1d69d36688ee5fd67f0e52bc84aba76e6bcef1f064575",
+        "new_sha256": "29f07a0b7c8ca32e1dae8c3ecbda510c2a16e7d9f37cce847f92f4978b03b3d9"
+      },
+      {
+        "offset": "0x2cc044",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_4042C044",
+        "old_sha256": "06f69404316aab2f01d46feb87378c5fd7a866ea690c7ea19e0025e21f34b977",
+        "new_sha256": "6da4d03f3be7755e97e2525a3c1dea9f642aea712a74cd73b8add3cc61699bd4"
+      },
+      {
+        "offset": "0xc564b4",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40DB64B4",
+        "old_sha256": "6fb23db13fc8e39d1a88b2612a48536f4c87b4f52a74166fac3cf9e568f31c14",
+        "new_sha256": "bfb00882e8112e7682bda9dc119cf8860fd9c05dc96488ac752c19da502eaf87"
+      },
+      {
+        "offset": "0xc9c6b8",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40DFC6B8",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xc9f688",
+        "bytes": 4,
+        "purpose": "single-point AF: entry_S1_producer",
+        "old_sha256": "de99a3c38b7fa0f7295b8f3c46a186bcd9b78c036c474057ac0792f5e8123ae4",
+        "new_sha256": "e7b73be45f319390272d10e4bb915bd9f75e27757f96a0f86c7304fbf0fcebb8"
+      },
+      {
+        "offset": "0xcccc14",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40E2CC14",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xccf7e4",
+        "bytes": 4,
+        "purpose": "single-point AF: naturalize_40e2f7e4",
+        "old_sha256": "4ccf135fe6b964b9c89de493c41b5989d59fc7b1e9a485383dcc6974b4f75e7d",
+        "new_sha256": "38067763e4fed74daa4f6cdc926944281c5fd7195002a052e78023e476d522e9"
+      },
+      {
+        "offset": "0xcde698",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40E3E698",
+        "old_sha256": "ad57c88d606c963c97e1fba7fde5e741d0771d77cdaa8a7e141b31a55d4cb2b5",
+        "new_sha256": "0543438e7747fd879f0b4e86fb8587375acbdaa3247ace73957bd44eb98ca030"
+      },
+      {
+        "offset": "0xdb8ddc",
+        "bytes": 4,
+        "purpose": "single-point AF: Effective type ordinary mode gate reads per-domain runtime masks",
+        "old_sha256": "31b79fb10dd76847db7f5cb88fc4566a5bdfd7132b9544c047979fc8d26f8cba",
+        "new_sha256": "5040e404d4b0a074098a36bf3cd08ba30530c09872188fddf8a80948cae56d4e"
+      },
+      {
+        "offset": "0xdb8de8",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F18DE8",
+        "old_sha256": "b5bfa923be5cdaf67b9b828ebb02e550af13d9c8326033b4dca837faaa5a1556",
+        "new_sha256": "3b87564f1d3a6043ece39c747931f947e4a3f381241cf519004575db59cffd00"
+      },
+      {
+        "offset": "0xdccb70",
+        "bytes": 4,
+        "purpose": "single-point AF: cond_branch_40f2cb70",
+        "old_sha256": "9491edda0a66278c13f2d1b5c57b474469c65c358cf4c32dc7f31002b1b1e9a1",
+        "new_sha256": "31dd85f790a40ba7b7e8fe3ce8c3f612ab255f70e546cdc4a763fda8a55d894f"
+      },
+      {
+        "offset": "0xdccc68",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2CC68",
+        "old_sha256": "06f69404316aab2f01d46feb87378c5fd7a866ea690c7ea19e0025e21f34b977",
+        "new_sha256": "6da4d03f3be7755e97e2525a3c1dea9f642aea712a74cd73b8add3cc61699bd4"
+      },
+      {
+        "offset": "0xdcd450",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2D450",
+        "old_sha256": "27bc58bb01493a9617bdc0201dccc51dae7f2a4e9ef4c280ffb3da995c5a7af6",
+        "new_sha256": "4a4086ed392cb43df9e595b1167190abed5a138debaa5cf5733152a6e3cf7cde"
+      },
+      {
+        "offset": "0xdcd7cc",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2D7CC",
+        "old_sha256": "40d4d925dc7b0569778f646415b6c9ba490286b561fedec73340df341e4227c9",
+        "new_sha256": "03def015ac417ac632c8561a7af479aa85fba8ad153566af3b172fcce30e0403"
+      },
+      {
+        "offset": "0xdced7c",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2ED7C",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xdd911c",
+        "bytes": 41680,
+        "purpose": "single-point AF: Equivalent AF cache dispatcher compaction and new AF/UI support in reclaimed suffix",
+        "old_sha256": "eabfc5ec5825c6078a1a9d2c6fb9f582162ca3af2ed7046bf112da7a9e99ccc6",
+        "new_sha256": "6c2744cb253da26e3b2c41bebe031720dc45166992494d5cd9670d83cd0f07c0"
+      },
+      {
+        "offset": "0xe7bc7c",
+        "bytes": 4,
+        "purpose": "single-point AF: Downstream type-consumer mode filter permits single1/dynamic2",
+        "old_sha256": "5c3efd577e7ade92e27cd9f9d40904f5f2f8f4853b6af52e6e3fc8abf015083c",
+        "new_sha256": "f9527fa279616f031619db9478fed1472fe6e9b190489b41cca47039709f9359"
+      },
+      {
+        "offset": "0xecfee4",
+        "bytes": 4,
+        "purpose": "single-point AF: logical_imm_4102fee4",
+        "old_sha256": "b279b9dcd0e275183f0d6ea9d97b819431bd593a317caec7857026a724d0d540",
+        "new_sha256": "9adf9cd81f3b498f5f88fa6701d5df3e5702878127dc7dbeb6578d71f4813dcc"
+      },
+      {
+        "offset": "0x311a9c0",
+        "bytes": 64,
+        "purpose": "single-point AF: New native checkbox pages/group metadata/localized title and migrated AF table in deduplicated UI array",
+        "old_sha256": "844faea1cc49d1134dc04985ac8e49a88a2f1528dcd4ed3718206abf877f409b",
+        "new_sha256": "383828975bd7a59e0b691fe498efdc3f3956026078fd5b50fb3244681160b976"
+      },
+      {
+        "offset": "0x4d36070",
+        "bytes": 8,
+        "purpose": "single-point AF: Raw dynamic subtype record adds existing effective-type refresh association",
+        "old_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "new_sha256": "359592340e677c393f8d4c5c40eb6d4b6cfd6270923f06aca575d82e47633352"
+      },
+      {
+        "offset": "0x4d694b0",
+        "bytes": 11584,
+        "purpose": "single-point AF: Retarget39 AF jump tables; migrated5-entry extent becomes private runtime config",
+        "old_sha256": "35004f923683fcb59eda1fe6e94d87e82102dfbc6eaa8129c52eaa97f697bb8d",
+        "new_sha256": "6fb7e06bc5ee6cd0da486270089d5cfa09d9e68bada056f2525c28ae8e2fc088"
+      }
+    ],
+    "single-point-open-gate": [
+      {
+        "offset": "0x84000",
+        "bytes": 7600,
+        "purpose": "single-point AF: detection code",
+        "old_sha256": "551016307590fba33c9ba600b131f82386f9c324a77eb2c0b992fe0ac80bf5ec",
+        "new_sha256": "68f01f1cb9df467ce8a9a8d3dc25545c4d7c3fd85529c8fcf5ffb1fa07b0b86f"
+      },
+      {
+        "offset": "0x2252c4",
+        "bytes": 4,
+        "purpose": "single-point AF: entry_S2_dualbox_E",
+        "old_sha256": "ea162ab7600badd6e4a1d69d36688ee5fd67f0e52bc84aba76e6bcef1f064575",
+        "new_sha256": "29f07a0b7c8ca32e1dae8c3ecbda510c2a16e7d9f37cce847f92f4978b03b3d9"
+      },
+      {
+        "offset": "0x2cc044",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_4042C044",
+        "old_sha256": "06f69404316aab2f01d46feb87378c5fd7a866ea690c7ea19e0025e21f34b977",
+        "new_sha256": "6da4d03f3be7755e97e2525a3c1dea9f642aea712a74cd73b8add3cc61699bd4"
+      },
+      {
+        "offset": "0x790000",
+        "bytes": 40,
+        "purpose": "single-point AF: open-gate still capture hook, moved with the AF code",
+        "old_sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb",
+        "new_sha256": "a78cd13c69f5b27b5bc8469dca88d6ac461486ea82f352bcd85665d13e3d0956"
+      },
+      {
+        "offset": "0xc564b4",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40DB64B4",
+        "old_sha256": "6fb23db13fc8e39d1a88b2612a48536f4c87b4f52a74166fac3cf9e568f31c14",
+        "new_sha256": "bfb00882e8112e7682bda9dc119cf8860fd9c05dc96488ac752c19da502eaf87"
+      },
+      {
+        "offset": "0xc9c6b8",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40DFC6B8",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xc9f688",
+        "bytes": 4,
+        "purpose": "single-point AF: entry_S1_producer",
+        "old_sha256": "de99a3c38b7fa0f7295b8f3c46a186bcd9b78c036c474057ac0792f5e8123ae4",
+        "new_sha256": "e7b73be45f319390272d10e4bb915bd9f75e27757f96a0f86c7304fbf0fcebb8"
+      },
+      {
+        "offset": "0xcccc14",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40E2CC14",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xccf7e4",
+        "bytes": 4,
+        "purpose": "single-point AF: naturalize_40e2f7e4",
+        "old_sha256": "4ccf135fe6b964b9c89de493c41b5989d59fc7b1e9a485383dcc6974b4f75e7d",
+        "new_sha256": "38067763e4fed74daa4f6cdc926944281c5fd7195002a052e78023e476d522e9"
+      },
+      {
+        "offset": "0xcde698",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40E3E698",
+        "old_sha256": "ad57c88d606c963c97e1fba7fde5e741d0771d77cdaa8a7e141b31a55d4cb2b5",
+        "new_sha256": "0543438e7747fd879f0b4e86fb8587375acbdaa3247ace73957bd44eb98ca030"
+      },
+      {
+        "offset": "0xdb8ddc",
+        "bytes": 4,
+        "purpose": "single-point AF: Effective type ordinary mode gate reads per-domain runtime masks",
+        "old_sha256": "31b79fb10dd76847db7f5cb88fc4566a5bdfd7132b9544c047979fc8d26f8cba",
+        "new_sha256": "5040e404d4b0a074098a36bf3cd08ba30530c09872188fddf8a80948cae56d4e"
+      },
+      {
+        "offset": "0xdb8de8",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F18DE8",
+        "old_sha256": "b5bfa923be5cdaf67b9b828ebb02e550af13d9c8326033b4dca837faaa5a1556",
+        "new_sha256": "3b87564f1d3a6043ece39c747931f947e4a3f381241cf519004575db59cffd00"
+      },
+      {
+        "offset": "0xdccb70",
+        "bytes": 4,
+        "purpose": "single-point AF: cond_branch_40f2cb70",
+        "old_sha256": "9491edda0a66278c13f2d1b5c57b474469c65c358cf4c32dc7f31002b1b1e9a1",
+        "new_sha256": "31dd85f790a40ba7b7e8fe3ce8c3f612ab255f70e546cdc4a763fda8a55d894f"
+      },
+      {
+        "offset": "0xdccc68",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2CC68",
+        "old_sha256": "06f69404316aab2f01d46feb87378c5fd7a866ea690c7ea19e0025e21f34b977",
+        "new_sha256": "6da4d03f3be7755e97e2525a3c1dea9f642aea712a74cd73b8add3cc61699bd4"
+      },
+      {
+        "offset": "0xdcd450",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2D450",
+        "old_sha256": "27bc58bb01493a9617bdc0201dccc51dae7f2a4e9ef4c280ffb3da995c5a7af6",
+        "new_sha256": "4a4086ed392cb43df9e595b1167190abed5a138debaa5cf5733152a6e3cf7cde"
+      },
+      {
+        "offset": "0xdcd7cc",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2D7CC",
+        "old_sha256": "40d4d925dc7b0569778f646415b6c9ba490286b561fedec73340df341e4227c9",
+        "new_sha256": "03def015ac417ac632c8561a7af479aa85fba8ad153566af3b172fcce30e0403"
+      },
+      {
+        "offset": "0xdced7c",
+        "bytes": 4,
+        "purpose": "single-point AF: mask_40F2ED7C",
+        "old_sha256": "b76ef9eb0e32070e65574ad9751cee8ec8cffb36aac5091480d08ca247a386e8",
+        "new_sha256": "bbf16d7781b43e53254208b4aa8f81b3dc163148ad0fd2ef7dcab62b01be6d6b"
+      },
+      {
+        "offset": "0xdd911c",
+        "bytes": 41680,
+        "purpose": "single-point AF: Equivalent AF cache dispatcher compaction and new AF/UI support in reclaimed suffix",
+        "old_sha256": "eabfc5ec5825c6078a1a9d2c6fb9f582162ca3af2ed7046bf112da7a9e99ccc6",
+        "new_sha256": "db593676dcb15bd400e2727cdfaedede6a6201728623872dfe6ba3457b72ef53"
+      },
+      {
+        "offset": "0xe7bc7c",
+        "bytes": 4,
+        "purpose": "single-point AF: Downstream type-consumer mode filter permits single1/dynamic2",
+        "old_sha256": "5c3efd577e7ade92e27cd9f9d40904f5f2f8f4853b6af52e6e3fc8abf015083c",
+        "new_sha256": "f9527fa279616f031619db9478fed1472fe6e9b190489b41cca47039709f9359"
+      },
+      {
+        "offset": "0xecfee4",
+        "bytes": 4,
+        "purpose": "single-point AF: logical_imm_4102fee4",
+        "old_sha256": "b279b9dcd0e275183f0d6ea9d97b819431bd593a317caec7857026a724d0d540",
+        "new_sha256": "9adf9cd81f3b498f5f88fa6701d5df3e5702878127dc7dbeb6578d71f4813dcc"
+      },
+      {
+        "offset": "0x311a9c0",
+        "bytes": 64,
+        "purpose": "single-point AF: New native checkbox pages/group metadata/localized title and migrated AF table in deduplicated UI array",
+        "old_sha256": "844faea1cc49d1134dc04985ac8e49a88a2f1528dcd4ed3718206abf877f409b",
+        "new_sha256": "383828975bd7a59e0b691fe498efdc3f3956026078fd5b50fb3244681160b976"
+      },
+      {
+        "offset": "0x4d36070",
+        "bytes": 8,
+        "purpose": "single-point AF: Raw dynamic subtype record adds existing effective-type refresh association",
+        "old_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "new_sha256": "359592340e677c393f8d4c5c40eb6d4b6cfd6270923f06aca575d82e47633352"
+      },
+      {
+        "offset": "0x4d694b0",
+        "bytes": 11584,
+        "purpose": "single-point AF: Retarget39 AF jump tables; migrated5-entry extent becomes private runtime config",
+        "old_sha256": "35004f923683fcb59eda1fe6e94d87e82102dfbc6eaa8129c52eaa97f697bb8d",
+        "new_sha256": "6fb7e06bc5ee6cd0da486270089d5cfa09d9e68bada056f2525c28ae8e2fc088"
+      }
+    ],
+    "tracking": [
+      {
+        "offset": "0x770000",
+        "bytes": 83092,
+        "purpose": "subject tracking: code",
+        "old_sha256": "64ef24fb827e5226ca6f11a4280501c960f4369fafe9547f5329f13f4e0582c3",
+        "new_sha256": "7923a54f87a5531659d61a5d67dcee1d14c455a603bce24849142cd66621ddc0"
+      },
+      {
+        "offset": "0xc9f990",
+        "bytes": 4,
+        "purpose": "subject tracking: AF record after the copy",
+        "old_sha256": "22dc4cb081b3b144c4ffbccc64b5af455bce559042172b70481a07e12c47d03e",
+        "new_sha256": "5f7e0a0a152cce6a791ebca6b62ea5209e6653c73e21dc997a80f11575a8effc"
+      },
+      {
+        "offset": "0xe8aec0",
+        "bytes": 4,
+        "purpose": "subject tracking: choice of subject and part",
+        "old_sha256": "6258bfaac262973b835d15d4ba17a51e8937387515c225bd153a2e9bf3e4f8d1",
+        "new_sha256": "f3343cfe4e2f1d1c7135e7e77b98d1774bc04c5d8041111060f81a64ffddebff"
+      },
+      {
+        "offset": "0xf8dcdc",
+        "bytes": 4,
+        "purpose": "subject tracking: AF target size and position",
+        "old_sha256": "327f42325c3f03b8c44c22126f29432edaf37c55197d42f8b5692143b562c973",
+        "new_sha256": "9d1e9a52d2b5fa2e6ab0841d24dbef27930f2e452b8b6bf4a0be5e1e6aee8d73"
+      }
+    ]
+  }
+}

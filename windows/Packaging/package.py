@@ -26,7 +26,7 @@ if downloads.name != binding['file'] or sha256(downloads.read_bytes()).hexdigest
     raise ValueError('Toolkit archive mismatch')
 with ZipFile(downloads) as z:
     members=[m for m in z.namelist() if not m.endswith('/')]
-    assert len(members)==binding["files"]+1 and sum(m.endswith('.bin') for m in members)==binding['units']
+    assert len(members)==binding["files"]+1 and sum(m.count('/')==2 and m.endswith('.bin') for m in members)==binding['units']
     for m in members:
         prefix,rel=m.split('/',1)
         assert prefix=='NikonFirmwarePatch-'+binding['tag']

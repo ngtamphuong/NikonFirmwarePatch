@@ -56,7 +56,7 @@ def decode(raw):
     return b
 
 
-def verify_pair(original, candidate, features=None, *, expected_version=None, expected_tag=None):
+def verify_pair(original, candidate, features=None, *, expected_version=None, expected_tag=None, subject_models=None, af_options=None):
     # Trusted published data only: do not accept a candidate's own manifest as its specification.
     requested_features = features is not None
     source = json.loads((HERE / 'resources/input.json').read_text())
@@ -103,6 +103,25 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         need(sha(old[start:start+size])==e['old_sha256'],'Input patch bytes differ')
         need(start not in expected,'Duplicate reviewed patch start')
         expected[start]=e
+    # AF options: pinned bytes on top of the feature groups. Single-point AF moves one open-gate hook.
+    layer=json.loads((HERE/'resources/af-layer.json').read_text())
+    need(layer['schema']==1,'Unsupported AF layer catalog')
+    found_af=[]
+    for name in ('single-point','tracking'):
+        at=int(layer['detect'][name],16)
+        if old[at:at+4]!=new[at:at+4]:found_af.append(name)
+    need(af_options is None or sorted(af_options)==sorted(found_af),'AF options differ from the request')
+    moved=int(layer['moved_hook'],16)
+    af_rows=[]
+    for name in found_af:
+        variant=name if name!='single-point' or moved not in expected else 'single-point-open-gate'
+        af_rows+=layer['options'][variant]
+    if 'single-point' in found_af:expected.pop(moved,None)
+    for e in af_rows:
+        start=int(e['offset'],16)
+        need(sha(old[start:start+e['bytes']])==e['old_sha256'],'Input AF bytes differ')
+        need(sha(new[start:start+e['bytes']])==e['new_sha256'],'Output differs from the pinned AF option bytes')
+        spans.append((start,start+e['bytes']))
     for start, e in expected.items():
         size = e['bytes']
         need(sha(new[start:start+size]) == e['new_sha256'], 'Output differs from reviewed feature patch bytes')
@@ -111,6 +130,24 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     about = 'Build ' + tag_text
     need(new[0xa420be:0xa420da] == about.encode('utf-16le'), 'About NFP build identity mismatch')
     spans += [(0xa420be,0xa420da),(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
+    # Subject-detection networks: each one is Nikon's or the one pinned replacement, and all
+    # networks of a subject change together.
+    pinned=json.loads((HERE/'resources/subject-models.json').read_text())
+    need(pinned['schema']==1,'Unsupported subject model catalog')
+    state={}
+    for row in pinned['models']:
+        lo=int(row['address'],16)-0x40160000
+        hi=lo+row['bytes']
+        need(sha(old[lo:hi])==row['stock_sha256'],'Input network differs')
+        if old[lo:hi]==new[lo:hi]:
+            state.setdefault(row['subject'],set()).add(False)
+            continue
+        need(sha(new[lo:hi])==row['body_sha256'],'Unknown subject-detection network: '+row['name'])
+        state.setdefault(row['subject'],set()).add(True)
+        spans.append((lo,hi))
+    need(all(len(s)==1 for s in state.values()),'Only part of the networks of a subject replaced')
+    found=[s for s in pinned['subjects'] if state[s]=={True}]
+    need(subject_models is None or sorted(subject_models)==sorted(found),'Subject-detection models differ from the request')
     end = 0
     for lo,hi in sorted(spans):
         need(end <= lo and old[end:lo] == new[end:lo], 'Overlapping edits or change outside declared windows')
@@ -119,7 +156,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     from patches.z8patch.contract import verify_contract
     contract=verify_contract(old,new,features)
     return dict(status='PASS',composition_contract=contract, input_sha256=sha(original), output_sha256=sha(candidate),
-                output_identity=identity.decode(), features=sorted(features), patch_matches_reviewed_profile=True,
+                output_identity=identity.decode(), features=sorted(features), subject_models=found, af_options=found_af, patch_matches_reviewed_profile=True,
                 official_input_verified=True, requested_identity_checked=expected_version is not None,
                 requested_features_checked=requested_features,
                 all_non_patch_EG_bytes_preserved=True, other_modules_preserved=True,
@@ -131,13 +168,16 @@ def main():
     ap.add_argument('original',type=Path)
     ap.add_argument('candidate',type=Path)
     ap.add_argument('--features', nargs='+', choices=('video-recording','log-colour','still-photo-tools','raw-precapture'), help='Expected new features; otherwise detect changed entry hooks')
+    ap.add_argument('--subject-models', nargs='*', choices=('people','animals','birds','vehicles','airplanes'), help='Expected replaced models, empty for none; otherwise report what is found')
+    ap.add_argument('--af-options', nargs='*', choices=('single-point','tracking'), help='Expected AF options, empty for none; otherwise report what is found')
     ap.add_argument('--version', help='Expected output version NN.NN; otherwise check identity consistency only')
     ap.add_argument('--tag', help='Expected output tag; requires --version; default p0 when --version is set')
     a = ap.parse_args()
     # Bound file reads before decoding.
     need(a.original.stat().st_size == a.candidate.stat().st_size == 99051117, 'Wrong file lengths')
     print(json.dumps(verify_pair(a.original.read_bytes(),a.candidate.read_bytes(),a.features,
-                                expected_version=a.version, expected_tag=a.tag),indent=2))
+                                expected_version=a.version, expected_tag=a.tag,
+                                subject_models=a.subject_models, af_options=a.af_options),indent=2))
 
 
 if __name__ == '__main__':

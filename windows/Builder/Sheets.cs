@@ -93,6 +93,7 @@ public partial class MainWindow
         SheetContent.Children.Add(Box(risks,"Soft",13,16).Space(0,17));
         SheetContent.Children.Add(Summary(T("Original firmware"),State.PathName,true));
         SheetContent.Children.Add(Summary(T("Groups"),State.Names));
+        if(State.AfText.Length>0) SheetContent.Children.Add(Summary(T("AF"),State.AfText));
         SheetContent.Children.Add(Summary(T("Identity"),State.Identity+"  ·  "+State.Filename,true));
         SheetContent.Children.Add(Summary(T("Export to"),State.Destination,true));
         var limits=Stack();
