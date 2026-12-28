@@ -27,10 +27,10 @@ v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调�
 
 - 从 C 档也可以调用单张拍摄、低速连拍和高速连拍；原厂固件在相机处于 C15 至 C120 时不更改释放模式。
 - 是否切换在按下按钮时决定，按钮生效期间不变。多重曝光或 HDR 合成开启，或间隔拍摄等定时拍摄进行中时，不切换释放模式，其他已勾选的功能照常调用。直接选择 C 档时，原厂会关闭多重曝光和 HDR 合成；重新调用不更改这两项设定。
-- 按钮生效期间在菜单中改选 C 档，下次按下时才起作用。
+- 打开菜单或 i 菜单、进入待机或关机时，调用结束，恢复原来的释放模式。连拍期间松开按钮，本次连拍仍按调用的模式继续。
 - 换回其他固件后，保存的 C 档不起作用，释放模式保持不变，该菜单显示“单张拍摄”。
 
-基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。在 Z8 上测试过 C 档之间的调用；从 C 档调用单张、低速和高速连拍目前只在模拟器中测试。
+基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。已在 Z8 上测试：各档之间的调用、C 档与单张／低速／高速连拍互相调用、RAW 与 RAW＋JPEG 文件、多重曝光／HDR 合成／间隔拍摄时不切换、“保存当前设定”，以及菜单设定的保存与载入。
 
 ### 机内单张处理
 
@@ -88,10 +88,10 @@ Since v0.5.5, Release mode in Recall shooting functions and Recall shooting func
 
 - Single frame, Continuous L and Continuous H can also be recalled from a C mode; stock firmware leaves the release mode alone while the camera is in C15 to C120.
 - The decision is taken when the button is pressed and holds while it is active. If multiple exposure or HDR overlay is on, or interval timer or similar timed shooting is running, the release mode does not change; the other ticked functions are still recalled. Selecting a C mode directly makes the stock firmware turn multiple exposure and HDR overlay off; a recall leaves these settings alone.
-- A C mode chosen in the menu while the button is active takes effect at the next press.
+- Opening a menu or the i menu, standby and switching the camera off end the recall and return to the previous release mode. If the button is released during a burst, that burst continues in the recalled mode.
 - On other firmware a stored C mode has no effect: the release mode stays as it is, and the menu shows Single frame.
 
-Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Switching between C modes was tested on a Z8; recalling Single frame, Continuous L and H from a C mode is tested in an emulator only.
+Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Tested on a Z8: recalls between C modes and in both directions between C modes and Single frame, Continuous L and H; RAW and RAW+JPEG files; no change during multiple exposure, HDR overlay and interval timer shooting; Save current settings; saving and loading menu settings.
 
 ### Processing one image on the camera
 
