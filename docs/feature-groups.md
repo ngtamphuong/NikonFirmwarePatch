@@ -13,7 +13,7 @@ Build 行显示输出版本和后缀。为避免中文等字体缺字，后缀 j
 | `video-recording` | N-RAW 12位 3:2（8.3K 30／25／24p，4.1K 120p 至 24p）、N-RAW 四档画质、反挤压显示、ProRes 四档与 HQ 星标、H.265 五档码率 | 视频文件类型、画面尺寸／帧频、视频品质、变形镜头还原显示 |
 | `log-colour` | N-Log、S-Log3、Log3G10 选择及相关显示与标签 | Log 设定 |
 | `still-photo-tools` | RAW 不裁切、SDR HEIF、4:3／2.39:1／65:24 照片裁切、像素位移合成 | 色调模式 › SDR文件格式、图像区域 › 选择图像区域或 RAW 不裁切、像素变化合成 |
-| `raw-precapture` | C15／C30／C60／C120 RAW 预拍，HE／HE★，C60 固定 DX/L，C120 固定 FX 视角 S；释放模式随照片拍摄菜单库切换 | 释放模式、图像品质、RAW录制 |
+| `raw-precapture` | C15／C30／C60／C120 RAW 预拍，HE／HE★，C60 固定 DX/L，C120 固定 FX 视角 S；释放模式、预拍选项和连拍速度随照片拍摄菜单库切换 | 释放模式、图像品质、RAW录制 |
 
 每组都可以单独从原厂 C 3.11 构建，也可一次选择多组，共 15 种非空组合。构建选项决定安装哪些功能，机内菜单决定每项功能如何使用。先选好所需的组，再从原厂包一次构建完整固件；不要在已经修改的固件上继续叠加。
 
@@ -44,7 +44,7 @@ Build shows the output version and tag. For font coverage the page displays j an
 | `video-recording` | N-RAW 12-bit 3:2 (8.3K 30/25/24p, 4.1K 120p to 24p), four N-RAW tiers, anamorphic desqueeze, four ProRes grades with an HQ star, five H.265 bitrates | Video file type, Frame size/frame rate, Video quality, Anamorphic desqueeze |
 | `log-colour` | N-Log, S-Log3 and Log3G10 with matching display and labels | Log settings |
 | `still-photo-tools` | Uncropped RAW, SDR HEIF, 4:3 / 2.39:1 / 65:24 still crops, pixel-shift merge | Tone mode › SDR file format, Image area › Choose image area or Uncropped RAW, Pixel shift merge |
-| `raw-precapture` | C15/C30/C60/C120 RAW pre-capture (HE/HE★, C60 DX/L, C120 FX field of view at S); release mode per photo shooting menu bank | Release mode, Image quality, RAW recording |
+| `raw-precapture` | C15/C30/C60/C120 RAW pre-capture (HE/HE★, C60 DX/L, C120 FX field of view at S); release mode, pre-release capture options and continuous frame rates per photo shooting menu bank | Release mode, Image quality, RAW recording |
 
 Each group builds on its own from the original C 3.11 image, and several groups can be combined in one build: 15 nonempty combinations. Build options decide which features are installed; camera menus decide how each one is used. Choose the groups first and build the complete firmware once from the original package; do not layer patches onto modified firmware.
 

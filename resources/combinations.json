@@ -1101,10 +1101,10 @@
     },
     {
       "offset": "0x89f800",
-      "bytes": 1420,
+      "bytes": 1944,
       "purpose": "release-mode banks: code",
-      "old_sha256": "9f0380200fef214623d19cbc73a44bb1e57a1d0c1451135c5c0124bd20544d1e",
-      "new_sha256": "119fe5c5c5961dde061a026ab36d5db7ed4e24ea5c6c3a6e2ed1718d55c09c50"
+      "old_sha256": "46be13d2dc57d15a3505198ac0dcc7da2f1ec2f739e73f9789e9cb5bebfa34ab",
+      "new_sha256": "9ce3297a820c282d68d7623e61155db478e8b875330e636da5f28fb4e6f26dfc"
     },
     {
       "offset": "0x8f0000",
@@ -1139,7 +1139,7 @@
       "bytes": 190,
       "purpose": "About NFP project and patch credits",
       "old_sha256": "07ec9bf950252d0254d4d778698c2e4173f36dbc3f57f51f34d1b85a07c2eab0",
-      "new_sha256": "5559b90cc3e26f247f70e72af7ffb67cb4378b9674cebbc182c4d69104a80b9b"
+      "new_sha256": "37a4d643c6168c27075d33702f574981de7424abb1661011a5b48c57124dc474"
     },
     {
       "offset": "0xa420da",
@@ -1405,14 +1405,14 @@
       "bytes": 4,
       "purpose": "release-mode banks: Load menu settings: every bank's release mode becomes Single frame",
       "old_sha256": "ab106835a1623dd1cd7db678c7c61a0c12fada6dea7fa4921fe5bfc8553cf311",
-      "new_sha256": "b417d72743cc4cd9c42e99e8cda77e9f6c39fab2c7eb85faf97db05b83228f21"
+      "new_sha256": "b96359fa1066679832fa97d5886ea593eebeacb07ae71969e779df6a3631dd87"
     },
     {
       "offset": "0xf774b0",
       "bytes": 4,
       "purpose": "release-mode banks: Reset photo shooting menu: the bank's release mode becomes Single frame",
       "old_sha256": "0d4058d6366e2020f0cef21d66e7e6160fbd79fa1b22b2a80e46b7a0ad4b3527",
-      "new_sha256": "465ed8651de575e54633faf9686d929dc0019961fc72c869d8a1195eca0cdbd3"
+      "new_sha256": "5159464ed5bfb17b67dc05e1502d8a3d81031391deb15174e62a7279345e9222"
     },
     {
       "offset": "0xf7d4d8",
@@ -1426,7 +1426,7 @@
       "bytes": 4,
       "purpose": "release-mode banks: Copy bank into the selected bank: restore the copied release mode",
       "old_sha256": "77a2cd5f98b7a4fecee7463432babe0ff6c89e20f7b83c04bafc461016942d33",
-      "new_sha256": "14e3780aebba81ebdd11140987388192b22c5832c679f6520fb8ccea622f6c9c"
+      "new_sha256": "3aa5b327aa9acefcf6cba6d1a1ad547814b737c9d48ab2f3abe43b27366c445c"
     },
     {
       "offset": "0xf871f8",

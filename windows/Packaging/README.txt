@@ -1,5 +1,5 @@
 Z8 补丁构建器  /  Z8 修補建置器  /  Z8 Patch Builder
-Windows x64 · NikonFirmwarePatch v0.5.3
+Windows x64 · NikonFirmwarePatch v0.5.4
 
 简体中文
 完整解压 ZIP，双击 Z8.Builder.exe。程序已包含 Python 和补丁工具包。

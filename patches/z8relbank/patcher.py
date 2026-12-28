@@ -1,15 +1,27 @@
-"""Release mode per photo shooting menu bank: S, CL, CH, C15, C30, C60, C120 and self-timer follow the bank.
+"""Release mode, pre-release capture options and continuous frame rates per photo shooting menu bank.
+
+S, CL, CH, C15, C30, C60, C120 and self-timer, the pre-release and post-release burst, and the Continuous L and
+Continuous H frame rates follow the bank.
 
 Stock C3.11 keeps the release mode (DS 06000108h: 0 S, 1 continuous, 4 self-timer; DS 0600010Ah: 0 CL, 1 CH, 3 C30,
 4 C120, 5 C60, 6 C15) outside the menu banks: its settings group (group 1) has no bank storage, so it cannot simply be
 added to the bank list 0xA0299E888.  With Extended menu banks (0200054Bh) On, this module stores the release mode of
-each bank in five spare saved bytes and restores it when the bank is selected.  Extended menu banks Off: stock
+each bank in spare saved bytes and restores it when the bank is selected.  Extended menu banks Off: stock
 behaviour, and the release mode returns to its own "global" value, as the stock extended items (exposure mode, shutter
-speed, aperture) do.  No strings, no menu rows; about 1 KiB of code in the last 2 KiB of the pre-capture cave.
+speed, aperture) do.  No strings, no menu rows; the code is in the last 2 KiB of the pre-capture cave.
 
 Storage: padding of settings group 1Eh (storage 0xA03D70A14, saved with the group, not banked, defaults 0):
 A..C at 0xA03D732B1..B3 (after the u8 setting 1E53h), D at 0xA03D732B9 and the global value at 0xA03D732BA (after the
 u8 setting 1E55h).  Byte = 0x80 | mode << 4 | kind; 0 = never stored (the release mode is left as it is).
+
+Four more settings are handled the same way ("options"): 02001C11h pre-release burst (0..3), 02001C12h post-release
+burst (0..3), 06001721h Continuous L (frames per second - 1, 0..9) and 060017BDh Continuous H (9..19).  They are
+Custom settings bank items (list 0xA0299EFF8), and the stock dispatcher 410EA70C has no rule for any of them, so
+they have no dependents.  A photo bank switch changes their live values, which the selected Custom settings bank
+saves as usual when it is left; selecting a Custom settings bank loads its own values, which the selected photo
+bank then keeps.  Storage: three bytes per slot (A..D, global) in the same group's padding after the u8 settings
+1E94h, 96h, 98h, 9Ah and 9Ch: 0xA03D736E5 + 8 * slot, little endian, bit 20 = stored, then 5 bits each in the order
+above (bits 15, 10, 5, 0).  0 = never stored: the live values are kept (also after updating from v0.5.3).
 
 Six one-word hooks (each checked against the stock word):
   H1  410DD4D8  bl 41012CF0 in the photo-bank rule 410DD1EC (both callers: the rule dispatcher stub 410E958C and
@@ -30,12 +42,15 @@ Six one-word hooks (each checked against the stock word):
                 list 0x44183208, so resetting any bank also turns Extended menu banks Off, without its rule; the hook
                 therefore reads it before the reset.  After the reset the bank's byte is Single frame.  If Extended
                 menu banks was On, the live release mode (now shared by all banks) is set to Single frame through the
-                stock single-setting setter 410D61D0 (queue + the 06000108h rule + commit, under the settings lock
+                stock multi-setting setter 410D6514 (queue + the 06000108h rule + commit, under the settings lock
                 that the stock reset has released by then); when another bank was selected, its live release mode is
-                stored in it first.
+                stored in it first.  The options are treated alike, with the stock defaults (pre-release burst off,
+                post-release burst Max, 5 and 20 fps).  All five settings go in one call: each call posts one
+                notification, and the stock notification queue 0xA04804DC0 holds five.
   H5  410D7434  bl 410DF358 (w1 = 0), reset type 2 of the dispatcher 410D7374: Load menu settings from the card
                 (NCSET012.bin on either card; both callers of the dispatcher reach it).  The file has no release modes, so
                 after a successful load the bytes of banks A..D are set to Single frame (the global value is kept).
+                The file does have the options, so every slot takes the values just loaded.
                 With Extended menu banks On before or after the load (the file contains that setting) and the live
                 release mode not Single frame, the live release mode is set
                 to Single frame through 410D61D0; the dispatcher holds the settings lock 0xA047E55C8 here, so the hook
@@ -62,6 +77,7 @@ RULE_MODE = 0x410E3408                  # 06000108h rule body (value, list): val
 RULE_KIND = 0x410EA108                  # 0600010Ah rule (id, value, list): C-mode resets, kind 2 case, 3902h mirror
 BANK_RULE, EXT_RULE, COPY_BANK = 0x410DD1EC, 0x410DD84C, 0x410DDA64
 RESET_BANK = 0x410D79B0                 # Reset photo shooting menu (w0 = bank 0..3)
+SET_MANY = 0x410D6514                   # (ids, values, count): the same for a list, one commit and one notification
 SET_ONE = 0x410D61D0                    # (id, value): set one setting through the engine (lock, rule, commit)
 SINGLE = 0x80                           # stored byte for Single frame (mode 0, kind 0)
 LOAD_FILE = 0x410DF358                  # (card, 0 = load / 1 = check) Load menu settings; returns success in bit 0
@@ -75,6 +91,15 @@ SLOT_AC, SLOT_D_GAP = 0xA03D732B1, 5     # slot k at SLOT_AC + k, + 5 from k = 3
 GLOBAL = 4
 MODES = (0, 1, 4)                       # S, continuous, self-timer
 KIND_MAX = 6
+OPTIONS = (                             # (id, lowest, highest stored value, stock default)
+    (0x02001C11, 0, 3, 0),              # pre-release burst: off, 0.3, 0.5, 1 s
+    (0x02001C12, 0, 3, 3),              # post-release burst: 1, 2, 3 s, Max
+    (0x06001721, 0, 9, 4),              # Continuous L: 1..10 fps
+    (0x060017BD, 9, 19, 19),            # Continuous H: 10..20 fps
+)
+OPT_BITS = 5
+OPT_STORED = OPT_BITS * len(OPTIONS)    # bit number of the "stored" flag
+OPT_SLOTS = 0xA03D736E5                 # slot k at OPT_SLOTS + 8k, three bytes
 
 SITES = {                               # VA: (stock target, link, entry label, purpose)
     0x410DD4D8: (BATCH_GET, True, 'rb_switch', 'bank select: save the left bank\'s release mode, restore the new bank\'s'),
@@ -90,6 +115,14 @@ def _branch(at, to, link):
     delta = to - at
     require(delta % 4 == 0 and -(1 << 27) <= delta < (1 << 27), 'release-mode banks: branch out of range')
     return struct.pack('<I', (0x94000000 if link else 0x14000000) | ((delta // 4) & 0x3FFFFFF))
+
+
+def packed(values):
+    """The stored form of the options, as rb_opt_save writes it."""
+    word = 1
+    for value in values:
+        word = word << OPT_BITS | value
+    return word
 
 
 # Forms the shared encoder lacks.
@@ -233,6 +266,10 @@ def code():
     b.mov_wr(0, 20)
     b.bl('rb_slot')
     b.strb_w(21, 9)
+    b.mov_wr(0, 19)
+    b.bl('rb_opt_load')
+    b.mov_wr(0, 20)
+    b.bl('rb_opt_store')
     b.label('copy_call')
     b.mov_wr(0, 19)
     b.mov_wr(1, 20)
@@ -282,21 +319,20 @@ def code():
     b.bl('rb_slot')
     b.mov_w(10, SINGLE)
     b.strb_w(10, 9)
-    b.cbz_w(21, 'reset_out')            # Extended menu banks was Off: the live release mode is not the bank's
-    _mov_w32(b, 0, ID_MODE)
-    b.mov_x(1, ZR)
-    b.bl('rb_get')
-    b.cbz_w(0, 'reset_out')             # already Single frame
-    _mov_w32(b, 0, ID_MODE)
-    b.mov_w(1, 0)
-    b.bl(SET_ONE)
+    _mov_w32(b, 10, packed(o[3] for o in OPTIONS))
+    b.bl('rb_opt_store')                # w0 = bank
+    b.cbz_w(21, 'reset_out')            # Extended menu banks was Off: the live settings are not the bank's
+    b.adr(0, 'rb_ids')                  # live: Single frame and the option defaults, in one call
+    b.adr(1, 'rb_defaults')
+    b.mov_w(2, 1 + len(OPTIONS))
+    b.bl(SET_MANY)
     b.label('reset_out')
     b.mov_wr(0, 20)
     _epilogue(b, 2, size)
 
     # ---- rb_load (H5): w0 = card, w1 = 0; called by the reset dispatcher under the settings lock ----
     b.label('rb_load')
-    size = _prologue(b, 1)
+    size = _prologue(b, 2)
     b.mov_wr(19, 0)
     b.bl('rb_ext_on')                   # before the load: the file can turn Extended menu banks Off
     b.mov_wr(20, 0)
@@ -306,11 +342,19 @@ def code():
     b.mov_wr(19, 20)                    # Extended menu banks before the load
     b.mov_wr(20, 0)
     b.tbz_w(20, 0, 'load_out')
-    for bank in range(4):
-        b.mov_w(0, bank)
-        b.bl('rb_slot')                 # x9 only
-        b.mov_w(10, SINGLE)
-        b.strb_w(10, 9)
+    b.mov_w(21, GLOBAL)
+    b.label('load_slot')                # global, D, C, B, A
+    b.mov_wr(0, 21)
+    b.mov_x(1, ZR)
+    b.bl('rb_opt_save')                 # the options the file has just set
+    b.subs_wi(21, 21, 1)
+    b.b_cond('lt', 'load_live')
+    b.mov_wr(0, 21)
+    b.bl('rb_slot')                     # x9 only
+    b.mov_w(10, SINGLE)
+    b.strb_w(10, 9)
+    b.b('load_slot')
+    b.label('load_live')
     b.bl('rb_ext_on')
     _orr_w(b, 0, 0, 19)
     b.cbz_w(0, 'load_out')              # Off before and after the load
@@ -327,10 +371,130 @@ def code():
     b.bl(LOCK)
     b.label('load_out')
     b.mov_wr(0, 20)
-    _epilogue(b, 1, size)
+    _epilogue(b, 2, size)
 
-    # ---- rb_save(w0 = slot 0..4, x1 = list or 0): slot <- current release mode (0 if not storable) ----
-    b.label('rb_save')
+    # ---- rb_save(w0 = slot 0..4, x1 = list or 0), rb_apply(w0, x1 = list, x2 = out[] or 0): mode, then options ----
+    for name in ('save', 'apply'):
+        b.label('rb_' + name)
+        size = _prologue(b, 1)
+        b.mov_wr(19, 0)
+        b.mov_x(20, 1)
+        b.bl('rb_mode_' + name)
+        b.mov_wr(0, 19)
+        b.mov_x(1, 20)
+        b.bl('rb_opt_' + name)
+        _epilogue(b, 1, size)
+
+    # ---- rb_opt_save(w0 = slot 0..4, x1 = list or 0): slot <- current options (0 if one is out of range) ----
+    b.label('rb_opt_save')
+    size = _prologue(b, 3)
+    b.mov_wr(19, 0)
+    b.mov_x(20, 1)
+    b.cmp_wi(19, GLOBAL)
+    b.b_cond('hi', 'os_out')
+    b.adr(21, 'rb_opt_ids')
+    b.mov_w(22, 0)                      # option number
+    b.mov_w(23, 1)                      # becomes the "stored" flag
+    b.label('os_loop')
+    b.ldr_w_idx(0, 21, 22)
+    b.mov_x(1, 20)
+    b.bl('rb_get')
+    b.mov_wr(1, 0)
+    b.bl('rb_opt_valid')
+    b.b_cond('hi', 'os_bad')
+    _orr_w(b, 23, 1, 23, OPT_BITS)
+    b.add_xi(22, 22, 1)
+    b.cmp_wi(22, len(OPTIONS))
+    b.b_cond('ne', 'os_loop')
+    b.b('os_store')
+    b.label('os_bad')
+    b.mov_w(23, 0)
+    b.label('os_store')
+    b.mov_wr(0, 19)
+    b.mov_wr(10, 23)
+    b.bl('rb_opt_store')
+    b.label('os_out')
+    _epilogue(b, 3, size)
+
+    # ---- rb_opt_apply(w0 = slot 0..4, x1 = list): queue the slot's options where they differ ----
+    b.label('rb_opt_apply')
+    size = _prologue(b, 3)
+    b.mov_x(20, 1)
+    b.cmp_wi(0, GLOBAL)
+    b.b_cond('hi', 'oa_out')
+    b.bl('rb_opt_load')
+    b.mov_wr(23, 10)
+    b.tbz_w(23, OPT_STORED, 'oa_out')
+    b.adr(21, 'rb_opt_ids')
+    b.mov_w(22, 0)
+    b.label('oa_loop')
+    _ubfx_w(b, 19, 23, OPT_STORED - OPT_BITS, OPT_BITS)
+    b.lsl_wi(23, 23, OPT_BITS)
+    b.mov_wr(1, 19)
+    b.bl('rb_opt_valid')
+    b.b_cond('hi', 'oa_next')
+    b.ldr_w_idx(0, 21, 22)
+    b.mov_x(1, 20)
+    b.bl('rb_get')
+    b.cmp_w(0, 19)
+    b.b_cond('eq', 'oa_next')
+    b.ldr_w_idx(0, 21, 22)
+    b.mov_wr(1, 19)
+    b.mov_x(2, 20)
+    b.bl(QUEUE)
+    b.label('oa_next')
+    b.add_xi(22, 22, 1)
+    b.cmp_wi(22, len(OPTIONS))
+    b.b_cond('ne', 'oa_loop')
+    b.label('oa_out')
+    _epilogue(b, 3, size)
+
+    # ---- rb_opt_valid(w1 = value, x22 = option number): flags "hi" when out of range; changes x9, x10, x11 ----
+    b.label('rb_opt_valid')
+    b.adr(9, 'rb_ranges')
+    b.add_x(9, 9, 22, 1)
+    b.ldrb_w(10, 9)
+    b.ldrb_w(11, 9, 1)                  # highest - lowest
+    b.sub_w(10, 1, 10)
+    b.cmp_w(10, 11)
+    b.ret()
+
+    # ---- rb_opt_store / rb_opt_load(w0 = slot 0..4): the slot's three bytes <- / -> w10; change x9..x11 only ----
+    b.label('rb_opt_store')
+    b.mov_x64(9, OPT_SLOTS)
+    b.add_x(9, 9, 0, 3)
+    b.strb_w(10, 9)
+    _ubfx_w(b, 11, 10, 8, 8)
+    b.strb_w(11, 9, 1)
+    _ubfx_w(b, 11, 10, 16, 8)
+    b.strb_w(11, 9, 2)
+    b.ret()
+    b.label('rb_opt_load')
+    b.mov_x64(9, OPT_SLOTS)
+    b.add_x(9, 9, 0, 3)
+    b.ldrb_w(10, 9)
+    b.ldrb_w(11, 9, 1)
+    _orr_w(b, 10, 10, 11, 8)
+    b.ldrb_w(11, 9, 2)
+    _orr_w(b, 10, 10, 11, 16)
+    b.ret()
+
+    # ---- tables: setting IDs and reset values (release mode first), then lowest and highest - lowest as bytes ----
+    b.label('rb_ids')
+    b.raw(ID_MODE)
+    b.label('rb_opt_ids')
+    for ident, _, _, _ in OPTIONS:
+        b.raw(ident)
+    b.label('rb_defaults')
+    for value in (0, *(o[3] for o in OPTIONS)):
+        b.raw(value)
+    b.label('rb_ranges')
+    limits = b''.join(bytes((lo, hi - lo)) for _, lo, hi, _ in OPTIONS)
+    for word in struct.unpack(f'<{len(limits) // 4}I', limits):
+        b.raw(word)
+
+    # ---- rb_mode_save(w0 = slot 0..4, x1 = list or 0): slot <- current release mode (0 if not storable) ----
+    b.label('rb_mode_save')
     size = _prologue(b, 2)
     b.mov_wr(19, 0)
     b.mov_x(20, 1)
@@ -362,8 +526,8 @@ def code():
     b.label('save_out')
     _epilogue(b, 2, size)
 
-    # ---- rb_apply(w0 = slot 0..4, x1 = list, x2 = out[] or 0): queue the slot's release mode where it differs ----
-    b.label('rb_apply')
+    # ---- rb_mode_apply(w0 = slot 0..4, x1 = list, x2 = out[] or 0): queue the slot's release mode where it differs ----
+    b.label('rb_mode_apply')
     size = _prologue(b, 3)
     b.mov_x(20, 1)
     b.mov_x(23, 2)

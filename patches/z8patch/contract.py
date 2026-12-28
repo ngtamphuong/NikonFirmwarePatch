@@ -192,7 +192,7 @@ def verify_contract(old,new,features):
              and blob+offsets[3277]==0x40ba20da and blob+offsets[3278]==0x40ba212c, 'About shared text bounds')
         need(new[blob+offsets[3277]-base:blob+offsets[3278]-base].decode('utf-16le') ==
              'github.com/XinmiaoZhao/NikonFirmwarePatch', 'About repository address')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.3',
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.4',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')

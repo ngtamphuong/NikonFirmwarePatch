@@ -11,7 +11,7 @@ foreach ($dir in $Work,$Evidence) {
 }
 $stockRef=(Get-Content "$PSScriptRoot\..\Integration\reference-values.json" -Raw | ConvertFrom-Json).stock
 if((Get-FileHash -LiteralPath $Stock).Hash -ne $stockRef.sha256){throw 'Input mismatch'}
-$archive=Get-Item -LiteralPath "$Build\NikonFirmwarePatch-v0.5.3-Windows-x64.zip"
+$archive=Get-Item -LiteralPath "$Build\NikonFirmwarePatch-v0.5.4-Windows-x64.zip"
 $inventory=Get-Content -LiteralPath "$Build\inventory.json" -Raw | ConvertFrom-Json
 $env:CANDIDATE_SHA=(Get-FileHash -LiteralPath $archive.FullName).Hash.ToLowerInvariant()
 if($env:CANDIDATE_SHA -ne $inventory.sha256){throw 'Archive mismatch'}

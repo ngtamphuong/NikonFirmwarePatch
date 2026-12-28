@@ -297,10 +297,10 @@
     "将 Z_8_0311.bin 拖到这里",
     "將 Z_8_0311.bin 拖到這裡"
   ],
-  "Enter NN.NN, e.g. 04.10. Give different selections different versions so they are distinguishable on the camera.": [
-    "Enter NN.NN, e.g. 04.10. Give different selections different versions so they are distinguishable on the camera.",
-    "填写 NN.NN，例如 04.10。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
-    "輸入 NN.NN，例如 04.10。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+  "Enter NN.NN, e.g. 04.11. Give different selections different versions so they are distinguishable on the camera.": [
+    "Enter NN.NN, e.g. 04.11. Give different selections different versions so they are distinguishable on the camera.",
+    "填写 NN.NN，例如 04.11。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
+    "輸入 NN.NN，例如 04.11。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
   ],
   "Enter the version and internal tag": [
     "Enter the version and internal tag",
@@ -838,10 +838,10 @@
     "应为一个小写字母加一位数字，例如 p0",
     "應為一個小寫字母加一位數字，例如 p0"
   ],
-  "Use two digits, a dot and two digits, e.g. 04.10": [
-    "Use two digits, a dot and two digits, e.g. 04.10",
-    "应为两位数字、点、两位数字，例如 04.10",
-    "應為兩位數字、點、兩位數字，例如 04.10"
+  "Use two digits, a dot and two digits, e.g. 04.11": [
+    "Use two digits, a dot and two digits, e.g. 04.11",
+    "应为两位数字、点、两位数字，例如 04.11",
+    "應為兩位數字、點、兩位數字，例如 04.11"
   ],
   "Uses the reviewed prebuilt units in the toolkit; no compiler needed.": [
     "Uses the reviewed prebuilt units in the toolkit; no compiler needed.",
