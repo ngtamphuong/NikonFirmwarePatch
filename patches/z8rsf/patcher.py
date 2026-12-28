@@ -22,9 +22,9 @@ the three timed-shooting state machines of the capture service (40FC8C58h).  A r
 running series, so while one of them is on or running the C mode is not recalled and the release mode stays as it was.
 
 Menu: the stock Release mode page lists Continuous high-speed >, Continuous low-speed > and Single frame.  A fourth row,
-"High-speed frame capture + >" (Nikon's name for these modes, from the stock help text C36h), opens a page of its own with
-15, 30, 60 and 120 fps, built like the stock Continuous high-speed page (states 24Fh and 309h).  The two pages use the
-states 1B1h and 9Eh, stock placeholders that only a hidden "Disable" row could open, as the other new menu pages do.
+"Extended high-speed >" (in other languages Nikon's name for these modes, from the stock help text C36h), opens a page
+of its own with 15, 30, 60 and 120 fps, built like the stock Continuous high-speed page (states 24Fh and 309h).  The
+two pages use the states 1B1h and 9Eh, stock placeholders that only a hidden "Disable" row could open, as the other new menu pages do.
 """
 import struct
 from patches.z8opengate.a64x import Block
@@ -55,14 +55,19 @@ SITES = {                                       # VA: (stock word, entry label, 
     0x405131A4: (0x5282CAD5, 'rsf_icon', 'Recall shooting functions page: release mode icon'),
     0x40515FD8: (0x321F03E9, 'rsf_cursor', 'Release mode pages: row of the stored value'),
 }
-# Stock has the burst icon with 15 and 30, not with 60 or 120, so all four C modes show it without a number.
+# The burst icons with 15, 30, 60 and 120 are those of the stock live view (64x32; most menu icons are 72x36).
 ICON_S, ICON_BURST = 0x1656, 0x17E2
 TITLE, FPS_60, FPS_120 = 3279, 3280, 3281       # added strings, see labels()
 FPS_15, FPS_30 = 0x722, 0x979                   # stock strings
-# The rows of the new pages: (stored value, string, item ID).  The item ID selects a global "greyed out" byte.  The two
-# families of pages are never open together and these rows are never greyed out, so they share the IDs.  3251h belongs
+# The rows of the new pages: (stored value, string, icon, item ID).  The item ID selects a global "greyed out" byte.
+# The two families of pages are never open together and these rows are never greyed out, so they share the IDs.  3251h belongs
 # to the stock page of state 1B1h, which no longer exists; the others are used nowhere in stock.
-EXTRA = ((14, FPS_15, 0x3B87), (11, FPS_30, 0x3B8D), (13, FPS_60, 0x3B93), (12, FPS_120, 0x3251))
+EXTRA = (
+    (14, FPS_15, 0xA5A, 0x3B87),
+    (11, FPS_30, 0xA53, 0x3B8D),
+    (13, FPS_60, 0x172A, 0x3B93),
+    (12, FPS_120, 0xA54, 0x3251),
+)
 GROUP_ITEM, GROUP_ROW = 0x378F, 3               # the new row of the Release mode page, after Single frame
 STATES = 79690944                               # EG offset of the menu state records (96 bytes)
 OPENS = (0x286, 0x28B, 0x29F, 0x2AE)            # right, OK, right (repeat) and tap
@@ -76,10 +81,11 @@ FAMILIES = (
     ('body controls (state 24Eh)', 0xA028BC620, 0x24F, 0x1B1),
     ('lens and grip controls (state 308h)', 0xA028CC390, 0x309, 0x9E),
 )
-# "High-speed frame capture +" as the stock help text C36h of each language calls it; its line breaks removed.
+# English: the name chosen for the menu.  Others: "High-speed frame capture +" as the stock help text C36h of the
+# language calls it, without the line breaks.
 _JA = 'ハイスピードフレームキャプチャー＋'
 NAMES = {
-    0: _JA, 1: 'High-speed frame capture +', 2: 'Bildausschnitterfassung schnell +',
+    0: _JA, 1: 'Extended high-speed', 2: 'Bildausschnitterfassung schnell +',
     3: 'Prise de vue haute vitesse +', 4: 'Captura fotograma alta velocidad +',
     5: 'Acquis. fotogramma alta velocità +', 6: 'Komp.bildtagning med hög hast. +', 7: 'Snelle beeldopname +',
     8: '高速画面捕捉+', 9: '高速畫面捕捉 +', 10: '하이스피드 프레임캡쳐 +', 11: 'Высокоскоростной захват кадра +',
@@ -200,13 +206,42 @@ def code(rows_at):
 
     # ---- 405131A4h: w0 = stored value, not 1 or 2; w21 = icon ----
     b.label('rsf_icon')
-    b.sub_wi(8, 0, FIRST)
-    b.mov_w(21, ICON_BURST)
-    b.cmp_wi(8, KINDS)
-    b.b_cond('lo', 'icon_done')
+    for value, _, icon, _ in EXTRA:
+        b.mov_w(21, icon)
+        b.cmp_wi(0, value)
+        b.b_cond('eq', 'icon_done')
     b.mov_w(21, ICON_S)
     b.label('icon_done')
     b.b(0x405131B8)
+
+    # ---- Refresh callback of the Release mode page: the stock one (icons of the first two rows), then the icon of the
+    # new row in the same way: the selected frame rate, or the plain burst icon when no C mode is stored ----
+    b.label('rsf_refresh')
+    b.raw(0xA9BF7BF3)                           # stp x19,x30,[sp,#-0x10]!
+    b.raw(0xAA0003F3)                           # mov x19,x0
+    b.bl(0x40516028)
+    b.raw(0x91006261)                           # add x1,x19,#0x18
+    b.mov_w(0, GROUP_ITEM)
+    b.bl(0x4039E810)                            # row of the item
+    b._rel(lambda pc: 0xB4000000 | (b.labels['refresh_done'] - pc) // 4 << 5)      # cbz x0
+    b.mov_w(1, 0x4BA7)
+    b.bl(0x403F19F0)                            # its icon
+    b._rel(lambda pc: 0xB4000000 | (b.labels['refresh_done'] - pc) // 4 << 5)      # cbz x0
+    b.raw(0xAA0003F3)                           # mov x19,x0
+    b.mov_w(0, ID_MODE & 0xFFFF)
+    b.movk_w16(0, ID_MODE >> 16)
+    b.bl(0x403EC398)
+    for value, _, icon, _ in EXTRA:
+        b.mov_w(1, icon)
+        b.cmp_wi(0, value)
+        b.b_cond('eq', 'refresh_set')
+    b.mov_w(1, ICON_BURST)
+    b.label('refresh_set')
+    b.raw(0xAA1303E0)                           # mov x0,x19
+    b.bl(0x403F645C)
+    b.label('refresh_done')
+    b.raw(0xA8C17BF3)                           # ldp x19,x30,[sp],#0x10
+    b.raw(0xD65F03C0)
 
     # ---- 40515FD8h: w0 = stored value, x8 = page record; x9 = row.  The new pages come here through the stock page
     # entry too: their rows are 15, 30, 60, 120 fps, and 15 fps when no C mode is stored ----
@@ -265,7 +300,7 @@ def labels(eg):
                 'recall release modes: stock frame rate strings')
         name = NAMES[language]
         plain, stock = (t.translate({ord(c): None for c in ' \n-'}) for t in (name, text(language, 0xC36)))
-        require(plain in stock, f'recall release modes: stock name in language {language}')
+        require(language == 1 or plain in stock, f'recall release modes: stock name in language {language}')
         out.append([name, fps.replace('30', '60'), fps.replace('30', '120')])
     return out
 
@@ -303,14 +338,13 @@ def edits(eg, strings):
         return at
 
     records = []
-    # The four frame rate rows, shared by both families: the stock 20 fps row without its icon
+    # The four frame rate rows, shared by both families: copies of the stock 20 fps row
     stock = page_of(FAMILIES[0][2])[2]
     fps_row = list(struct.unpack_from('<11I', eg, stock[2] - BASE))
     require(fps_row[0] == 0x721 and fps_row[4] == 0x101001, 'recall release modes: stock 20 fps row')
-    fps_row[4], fps_row[5] = 0x101000, 0        # as the stock rows without an icon ("Subject detection off")
     rows = b''
-    for _, label, item in EXTRA:
-        fps_row[0], fps_row[6] = label, item
+    for _, label, icon, item in EXTRA:
+        fps_row[0], fps_row[5], fps_row[6] = label, icon, item
         rows += struct.pack('<11I', *fps_row)
     rows_at = place(rows)
     raw, entry = code(rows_at)
@@ -346,7 +380,12 @@ def edits(eg, strings):
         listed = struct.unpack_from('<12Q', eg, STATES + 96 * (sample - 1))
         require(listed[10] == page, 'recall release modes: stock Release mode state')
         # Entry callback of the Release mode page: 40515FBCh, which sets the cursor from the stored value (rsf_cursor)
-        entry_at = struct.unpack_from('<Q', eg, _data_off(listed[5]))[0]
+        list_callbacks = struct.unpack_from('<5Q', eg, _data_off(listed[5]))
+        entry_at = list_callbacks[0]
+        require(eg[list_callbacks[4] - BASE:list_callbacks[4] - BASE + 4] == _branch(list_callbacks[4], 0x40516028),
+                'recall release modes: stock Release mode refresh')
+        records.append((_data_off(listed[5]) + 32, struct.pack('<Q', list_callbacks[4]),
+                        struct.pack('<Q', entry['rsf_refresh']), 'Release mode page refresh, ' + name))
         callbacks_at = place(struct.pack('<5Q', entry_at, leave, common, valid, refresh))
         # The placeholder state
         old_callbacks, old_page, old = page_of(state)

@@ -1,16 +1,16 @@
 # 更新日志 / Changelog
 
-## v0.5.6 — C15 至 C120 收进“高速画面捕捉+” / C15 to C120 under High-speed frame capture +
+## v0.5.6 — C15 至 C120 收进“高速画面捕捉+” / C15 to C120 under Extended high-speed
 
 以下为相对 v0.5.5 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的 7 种组合除“关于NFP”中的工具版本外与 v0.5.5 相同。示例固件版本为 04.13。
 
-- **“重新调用拍摄功能”和“重新调用拍摄功能(保持)”的释放模式中，C15、C30、C60 和 C120 收进一项“高速画面捕捉+”。** 打开后选择 15、30、60 或 120 fps，与“高速连拍”和“低速连拍”的操作一致。名称取自相机原有文字，36 种语言均有。已保存的设定不变。尚未在相机上测试。见[RAW 预拍指南](docs/raw-precapture.md)。
+- **“重新调用拍摄功能”和“重新调用拍摄功能(保持)”的释放模式中，C15、C30、C60 和 C120 收进一项“高速画面捕捉+”。** 打开后选择 15、30、60 或 120 fps，与“高速连拍”和“低速连拍”的操作一致。选项、该菜单项和上一级页面使用实时取景中带数字的连拍图标。名称取自相机原有文字；英文为“Extended high-speed”。已保存的设定不变。尚未在相机上测试。见[RAW 预拍指南](docs/raw-precapture.md)。
 
 ### English
 
 Changes since v0.5.5, limited to the RAW pre-capture group; the seven selections without `raw-precapture` match v0.5.5 apart from the toolkit version on About NFP. The example firmware version is 04.13.
 
-- **C15, C30, C60 and C120 share one entry, High-speed frame capture +, in the Release mode list of Recall shooting functions and Recall shooting functions (hold).** It opens a list of 15, 30, 60 and 120 fps, as Continuous high-speed and Continuous low-speed do. The name comes from the camera's own text, in all 36 languages. Saved settings stay the same. Not yet tested on a camera. See [the RAW pre-capture guide](docs/raw-precapture.md#english).
+- **C15, C30, C60 and C120 share one entry, Extended high-speed, in the Release mode list of Recall shooting functions and Recall shooting functions (hold).** It opens a list of 15, 30, 60 and 120 fps, as Continuous high-speed and Continuous low-speed do. The options, the entry and the page above it show the burst icons with 15, 30, 60 and 120 from live view. Languages other than English use Nikon's own name for these modes. Saved settings stay the same. Not yet tested on a camera. See [the RAW pre-capture guide](docs/raw-precapture.md#english).
 
 ## [v0.5.5](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.5) — 重新调用拍摄功能可选 C15 至 C120 / C15 to C120 in Recall shooting functions
 

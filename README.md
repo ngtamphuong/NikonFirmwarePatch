@@ -90,7 +90,7 @@ python patch.py Z_8_0311.bin --features video-recording --version 04.13 --tag p0
 # 全选四组，版本号用于标识本次输出。
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 04.13 --tag p0 --output build/all
 # v0.5.6 四组全选、版本 04.13、tag p0：build/all/Z_8_0413.bin 的 SHA-256
-# 3cc510bef742a736cd1f5e3864fee99ce29fa359ee51c198e77cd16fcf065f89
+# e5ebf53ed28eae1d0ebccc8936fb98482b798be17a3f6c60d00c3c114f29ee72
 
 # 交互选择四组；预编译工具包默认不调用编译器。
 python patch.py Z_8_0311.bin --interactive --version 04.13 --tag p0 --output build/chosen
@@ -134,7 +134,7 @@ python verify.py Z_8_0311.bin build/all/Z_8_0413.bin --features video-recording 
 
 ## English
 
-This offline toolkit builds experimental patches for the original Nikon Z8 C 3.11 firmware. Select any of four feature groups or combine them in one build. In version **v0.5.6**, C15, C30, C60 and C120 share one entry in the Release mode list of Recall shooting functions, High-speed frame capture +, which opens the frame rates. v0.5.5 added these four modes (see [the guide](docs/raw-precapture.md#english)). In v0.5.4, with Extended menu banks On, the pre-release capture options and the Continuous L/H frame rates also follow the photo shooting menu bank, and Pixel shift merge moved into Pixel shift shooting. v0.5.3 merged upstream [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67), which does this for the release mode (see [the guide](docs/release-mode-banks.md)). v0.5.2 added C60 and C120 RAW pre-capture, Uncropped RAW, About NFP and a Windows builder. It also improves NEF recording and retouching. See the [changelog](CHANGELOG.md). v0.5.0 added N-RAW 4.1K 3:2 up to 120p, SDR HEIF and three still crop ratios. [Download the toolkit and checksums](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2).
+This offline toolkit builds experimental patches for the original Nikon Z8 C 3.11 firmware. Select any of four feature groups or combine them in one build. In version **v0.5.6**, C15, C30, C60 and C120 share one entry in the Release mode list of Recall shooting functions, Extended high-speed, which opens the frame rates. v0.5.5 added these four modes (see [the guide](docs/raw-precapture.md#english)). In v0.5.4, with Extended menu banks On, the pre-release capture options and the Continuous L/H frame rates also follow the photo shooting menu bank, and Pixel shift merge moved into Pixel shift shooting. v0.5.3 merged upstream [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67), which does this for the release mode (see [the guide](docs/release-mode-banks.md)). v0.5.2 added C60 and C120 RAW pre-capture, Uncropped RAW, About NFP and a Windows builder. It also improves NEF recording and retouching. See the [changelog](CHANGELOG.md). v0.5.0 added N-RAW 4.1K 3:2 up to 120p, SDR HEIF and three still crop ratios. [Download the toolkit and checksums](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2).
 
 **Risk of use.** Building or installing experimental firmware can cause data loss, card corruption or camera malfunction. Offline checks cannot guarantee safe operation on a camera. Avoid using experimental firmware for irreplaceable work. See the warranty and liability terms in [LICENSE](LICENSE) and [NOTICE](NOTICE.md).
 
@@ -206,7 +206,7 @@ python patch.py Z_8_0311.bin --features video-recording --version 04.13 --tag p0
 # Build all four groups; the version identifies the output.
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 04.13 --tag p0 --output build/all
 # SHA-256 of build/all/Z_8_0413.bin with v0.5.6, all four groups, version 04.13 and tag p0
-# 3cc510bef742a736cd1f5e3864fee99ce29fa359ee51c198e77cd16fcf065f89
+# e5ebf53ed28eae1d0ebccc8936fb98482b798be17a3f6c60d00c3c114f29ee72
 
 # Choose groups interactively; prebuilt mode runs without a compiler.
 python patch.py Z_8_0311.bin --interactive --version 04.13 --tag p0 --output build/chosen

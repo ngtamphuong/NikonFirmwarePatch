@@ -220,6 +220,9 @@ def verify_contract(old,new,features):
         need((new[at:at+4]!=old[at:at+4])==raw,'recall release-mode hook ownership')
     for page in (0xA028BC620,0xA028CC390):
         need(read(new,'<H',0x4B13000+page-0xA02808000+32)[0]==(4 if raw else 3),'recall release-mode page rows')
+    for callback in (0xA028EB1B8,0xA028ED878):
+        at = 0x4B13000+callback-0xA02808000
+        need((new[at:at+8]!=old[at:at+8])==raw,'recall release-mode page refresh')
     need(not any(new[0x409FE000-base:0x409FF000-base]),'pre-capture private page initialized')
     for va in (0x40EC8D24,0x40EC8D28,0x406C2304,0x410B7C64):
         at = va-base
