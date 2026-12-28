@@ -14,7 +14,7 @@ When distributing covered code, retain applicable copyright, license and warrant
 
 We recommend listing the upstream author, version, date and main changes in a README, release note or About page. For screenshots, illustrations and animations, credit the source in the caption or asset list and identify any edits. These examples supplement the applicable license for each work.
 
-> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.2，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
+> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.3，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
 >
 > Image adapted from [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) by Xinmiao Zhao and contributors. Original file and license 〈link〉. Changes by 〈name〉, 〈date〉, 〈description〉.
 
@@ -52,7 +52,7 @@ We thank the following contributors, **in no particular order**:
 
 - [@Mei-MingLe (日月)](https://github.com/Mei-MingLe) for research ideas and analysis.
 - [@heavensabove (pai)](https://github.com/heavensabove) for the foundational pixel-shift merge work and base code.
-- [@Born2Ski](https://github.com/Born2Ski), co-author of the C60 RAW pre-capture and NEF recording improvements in v0.5.2, for [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61). This includes the NEF layout, correction metadata, RAW-only burst grouping and aligned writes. 感谢 Born2Ski 对 C60 RAW 预拍、机内 NEF 处理和连拍写入的贡献。
+- [@Born2Ski](https://github.com/Born2Ski), co-author of the C60 RAW pre-capture and NEF recording improvements in v0.5.2, for [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61). This includes the NEF layout, correction metadata, RAW-only burst grouping and aligned writes. In v0.5.3, release mode per photo shooting menu bank ([PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67)). 感谢 Born2Ski 对 C60 RAW 预拍、机内 NEF 处理和连拍写入的贡献。
 - [@y-g-jiang (Jiang Yaogeng)](https://github.com/y-g-jiang) and “地上相机AAA” for research ideas, suggestions and technical discussions that helped refine the approach.
 - [@YouKakou (时雨)](https://github.com/YouKakou) for foundational exploration of Log3G10 colour. 感谢其对 Log3G10 色彩的基础探索。
 - [@ShiSheng233 (锂化溴)](https://github.com/ShiSheng233) for open-gate ideas and the implementation framework, and for sharing the related reference implementation.

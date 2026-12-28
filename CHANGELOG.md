@@ -1,5 +1,39 @@
 # 更新日志 / Changelog
 
+## [v0.5.3](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.3) — 释放模式随照片拍摄菜单库切换 / Release mode per photo shooting menu bank
+
+以下为相对 v0.5.2 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的 7 种组合除“关于NFP”中的工具版本外与 v0.5.2 相同。本版本合并上游 [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67)（[@Born2Ski](https://github.com/Born2Ski)），针对[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 1 项。示例固件版本为 04.10。
+
+### 新增
+
+- **释放模式随照片拍摄菜单库切换。** “扩展菜单库”开启时，单张、低速／高速连拍、C15、C30、C60、C120 和自拍保存在每个照片拍摄菜单库（A–D）中，选择菜单库时恢复。关闭时行为同原厂，并恢复开启前的释放模式。“管理菜单库 › 复制”一并复制。低速／高速连拍速度和预拍选项仍跟随自定义设定库。没有菜单项和新字符串。作者已在 Z8 上测试菜单库切换、扩展菜单库开／关、复制和关机后保持（固件 03.12.r2，模块字节与本版本相同）。见[释放模式随菜单库切换](docs/release-mode-banks.md)。
+
+### 合并时的修改
+
+- 按 v0.5.2 的 `patches/` 目录结构移植。v0.5.2 起所有组合的复制边界都是 0x40BA3000，PR 中修改仅 RAW 组合复制边界的部分不再需要。
+- 发布包的源码清单补入 `patches/z8relbank`。
+
+### 未包含
+
+- [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（重新调用拍摄功能中的 C15–C120）暂不合并：其 8 个菜单项编号与 RAW 不裁切、N-RAW 4.1K 3:2 和“调整尺寸”冲突；经该功能进入 C 档时不会执行原厂对两项照片拍摄菜单设定的复位；保存的值在原厂固件中会使子页光标越界；且尚未在机身上测试。
+
+### English
+
+Changes since v0.5.2, limited to the RAW pre-capture group; the seven selections without `raw-precapture` match v0.5.2 apart from the toolkit version on About NFP. This release merges upstream [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67) by [@Born2Ski](https://github.com/Born2Ski), item 1 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41). The example firmware version is 04.10.
+
+**Added**
+
+- Release mode per photo shooting menu bank. With Extended menu banks On, Single frame, Continuous L/H, C15, C30, C60, C120 and self-timer are stored in each photo shooting menu bank (A–D) and restored when it is selected. Off behaves as stock and restores the release mode used before it was turned On. Manage menu banks › Copy copies it too. Continuous L/H frame rates and the pre-release capture options still follow the Custom settings bank. No menu rows or strings. The author tested bank switching, Extended menu banks On/Off, Copy and retention after power-off on a Z8 (firmware 03.12.r2, the same module bytes as this release). See [Release mode per photo shooting menu bank](docs/release-mode-banks.md).
+
+**Changed while merging**
+
+- Ported to the v0.5.2 `patches/` layout. Since v0.5.2 every selection copies up to 0x40BA3000, so the PR's RAW-only copy-boundary change is dropped.
+- The release source list now includes `patches/z8relbank`.
+
+**Not included**
+
+- [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) (C15–C120 in Recall shooting functions) is held back: its eight menu item IDs collide with Uncropped RAW, N-RAW 4.1K 3:2 and Retouch › Resize; entering a C mode through it skips the stock reset of two photo shooting menu settings; stock firmware would put the sub-page cursor out of range for the stored value; and it has not been tested on a camera.
+
 ## [v0.5.2](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2) — RAW 预拍与照片工具 / RAW pre-capture and still-photo tools
 
 以下为相对 v0.5.1 的变化。[@Born2Ski](https://github.com/Born2Ski) 是 C60 RAW 预拍及以下改进的共同作者。维护者从 [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61) 整合了预拍 NEF 的六个子 IFD、机内处理所需的快门模式标记、畸变和暗角校正信息、仅 RAW 连拍分组及对齐写入。
