@@ -10,7 +10,7 @@
 
 使用 `--features raw-precapture` 时，若“照片拍摄菜单”中的**扩展菜单库**为“开启”，释放模式（单张拍摄、低速连拍、高速连拍、C15、C30、C60、C120 和自拍）会保存在每个照片拍摄菜单库（A–D）中，选择该菜单库时恢复。例如：菜单库 A = C30，菜单库 B = 高速连拍，菜单库 C = 单张拍摄。v0.5.4 起，预拍选项（预拍连拍和释放后连拍）以及低速连拍和高速连拍的拍摄速度也以同样方式随菜单库切换。对应[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 1 项。
 
-**状态：PR #67 的作者已在 Z8 机身上测试（固件 03.12.r2，不含后来加入的重设和载入钩子）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持也已确认正常。v0.5.3（04.10）在另一台 Z8 上测试：菜单库切换、“重设照片拍摄菜单”、从存储卡载入菜单设定以及关机后保持均正常。尚未在机身上测试：载入的文件将扩展菜单库从“开启”变为“关闭”的情况。v0.5.4 新增的预拍选项和连拍速度只在模拟器中测试过，尚未在机身上测试。**
+**状态：PR #67 的作者已在 Z8 机身上测试（固件 03.12.r2，不含后来加入的重设和载入钩子）：扩展菜单库开启，菜单库 A = C30、B = 高速连拍、C = 单张拍摄，在菜单库之间切换时恢复各自的释放模式。扩展菜单库开／关、“复制”以及关机后保持也已确认正常。v0.5.3（04.10）在另一台 Z8 上测试：菜单库切换、“重设照片拍摄菜单”、从存储卡载入菜单设定以及关机后保持均正常。尚未在机身上测试：载入的文件将扩展菜单库从“开启”变为“关闭”的情况。v0.5.4（04.11）新增的预拍选项和连拍速度随菜单库切换已在 Z8 机身上测试，工作正常。**
 
 ### 行为
 
@@ -49,7 +49,7 @@
 
 Installed with `--features raw-precapture`. With **Extended menu banks** On in the Photo shooting menu, the release mode (Single frame, Continuous L, Continuous H, C15, C30, C60, C120 and self-timer) is stored in each photo shooting menu bank (A–D) and restored when that bank is selected. Example: bank A = C30, bank B = Continuous H, bank C = Single frame. Since v0.5.4 the Pre-Release Capture options (pre-release and post-release burst) and the Continuous L and Continuous H frame rates follow the bank in the same way. Item 1 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41).
 
-**Status: tested on a Z8 by the author of PR #67 (firmware 03.12.r2, without the Reset and Load hooks added later): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off were also confirmed working. v0.5.3 (04.10) was tested on another Z8: switching banks, Reset photo shooting menu, loading menu settings from a card and retention after power-off all work. Not yet tested on a camera: loading a file that turns Extended menu banks from On to Off. The pre-release options and frame rates added in v0.5.4 have been tested in an emulator only, not on a camera.**
+**Status: tested on a Z8 by the author of PR #67 (firmware 03.12.r2, without the Reset and Load hooks added later): with Extended menu banks On, bank A = C30, B = Continuous H, C = Single frame; switching between the banks restores each bank's release mode. Extended menu banks On/Off, Copy and retention after power-off were also confirmed working. v0.5.3 (04.10) was tested on another Z8: switching banks, Reset photo shooting menu, loading menu settings from a card and retention after power-off all work. Not yet tested on a camera: loading a file that turns Extended menu banks from On to Off. The pre-release options and frame rates per bank added in v0.5.4 (04.11) were tested on a Z8 and work.**
 
 ### Behaviour
 
