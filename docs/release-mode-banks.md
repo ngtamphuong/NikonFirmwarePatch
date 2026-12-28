@@ -37,7 +37,7 @@
 | 0x410D71E0 | `bl 0x410DDA64`（复制菜单库） | 复制源菜单库的释放模式字节 |
 | 0x410DDE5C | `bl 0x41012CF0`（复制到当前菜单库时的 C 档检查） | 恢复复制得到的释放模式 |
 
-- 代码：`z8relbank/patcher.py`，用 `z8prores.a64.Block` 汇编为 0x409FF800 处的 1,044 字节，没有编译单元（`resources/compiled.json` 不变）。仅选 `raw-precapture` 时，代码复制边界由 0x409FA000 变为 0x40A00000，以覆盖整个预拍代码区（`z8patch/contract.py` 相应调整，并检查四处钩子仅在选择 `raw-precapture` 时存在）。`resources/combinations.json` 中包含 `raw-precapture` 的 8 种配置各增加 5 行，仅选 `raw-precapture` 的配置另有复制边界一行改变，其余不变。
+- 代码：`patches/z8relbank/patcher.py`，用 `patches.z8prores.a64.Block` 汇编为 0x409FF800 处的 1,044 字节，没有编译单元（`resources/compiled.json` 不变）。v0.5.2 起所有组合的代码复制边界都是 0x40BA3000，已覆盖整个预拍代码区，因此复制边界不变。`patches/z8patch/contract.py` 检查四处钩子仅在选择 `raw-precapture` 时存在。`resources/combinations.json` 中包含 `raw-precapture` 的 8 种配置各增加 5 行，其余不变。
 
 ## English
 
@@ -72,4 +72,4 @@ Installed with `--features raw-precapture`. With **Extended menu banks** On in t
 | 0x410D71E0 | `bl 0x410DDA64` (copy bank) | copies the source bank's release-mode byte |
 | 0x410DDE5C | `bl 0x41012CF0` (C-mode check when copying into the selected bank) | restores the copied release mode |
 
-- Code: `z8relbank/patcher.py`, 1,044 bytes at 0x409FF800 assembled with `z8prores.a64.Block`; no compiled unit (`resources/compiled.json` is unchanged). For the RAW-only selection the text copy boundary moves from 0x409FA000 to 0x40A00000 so that the whole pre-capture cave is copied (`z8patch/contract.py` follows, and checks that the four hooks are present exactly when `raw-precapture` is selected). In `resources/combinations.json` each of the 8 profiles with `raw-precapture` gains 5 rows, and the RAW-only profile's copy-boundary row changes; nothing else changes.
+- Code: `patches/z8relbank/patcher.py`, 1,044 bytes at 0x409FF800 assembled with `patches.z8prores.a64.Block`; no compiled unit (`resources/compiled.json` is unchanged). Since v0.5.2 every selection copies up to 0x40BA3000, which already covers the whole pre-capture cave, so the copy boundary is unchanged. `patches/z8patch/contract.py` checks that the four hooks are present exactly when `raw-precapture` is selected. In `resources/combinations.json` each of the 8 profiles with `raw-precapture` gains 5 rows; nothing else changes.
