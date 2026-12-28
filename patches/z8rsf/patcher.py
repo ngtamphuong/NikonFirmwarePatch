@@ -11,10 +11,11 @@ Single frame.
 
 Button press: the capture service task (40FB9460h) calls 40ECF018h, which publishes event 4000012Ch (recall active) and
 takes a snapshot, event 40000139h: the release mode at the press was C15..C120.  With the snapshot set, stock leaves the
-release mode alone.  About 130 evaluators then call the two rules
+release mode alone, so S, CL and CH are not recalled from a C mode either.  About 130 evaluators then call the two rules
   40ED4744h  effective release mode 2200h,       40ED490Ch  effective continuous kind 2126h
 each with its own copy of the inputs.  The decision about a stored C mode is therefore also taken once, at the snapshot
 (rsf_press): ALLOWED = 1 and snapshot = 0, or ALLOWED = 0 and snapshot = 1, for the whole time the button is active.
+S, CL and CH from a C mode are recalled on the same conditions, with ALLOWED = 0; from S, CL and CH they stay stock.
 
 Stock turns multiple exposure (0700050Eh) and HDR overlay (07000685h) off when a C mode is selected (410E3268h) and stops
 the three timed-shooting state machines of the capture service (40FC8C58h).  A recall must not change settings or end a
@@ -23,6 +24,7 @@ running series, so while one of them is on or running the C mode is not recalled
 import struct
 from patches.z8opengate.a64x import Block
 from patches.z8prores.package import require
+from patches.z8rsf import icons
 
 BASE = 0x40160000
 DATA_OFF, DATA_VA = 0x4B13000, 0xA02808000
@@ -41,20 +43,20 @@ FIRST, KINDS = 11, 4                            # stored values 11..14 = kind 3.
 
 SAVE_TABLE_TAIL = 0x440F71EC                    # Save current settings: kind 3..6 -> stored value (stock 0)
 SITES = {                                       # VA: (stock word, entry label, purpose)
-    0x40ECF098: (0x710006DF, 'rsf_press', 'button press: allow a stored C mode or keep the release mode'),
+    0x40ECF098: (0x710006DF, 'rsf_press', 'button press: recall to or from a C mode, or keep the release mode'),
     0x40ED4754: (0x7100195F, 'rsf_mode', 'effective release mode of a recalled C mode'),
     0x40ED4924: (0x710004DF, 'rsf_kind', 'effective continuous kind of a recalled C mode'),
     0x405131A4: (0x5282CAD5, 'rsf_icon', 'Recall shooting functions page: release mode icon'),
     0x40515FD8: (0x321F03E9, 'rsf_cursor', 'Release mode page: row of the stored value'),
     0x405178F4: (0x4B090108, 'rsf_ok', 'Release mode page: stored value of the row'),
 }
-ICON_S, ICON_C15, ICON_C30, ICON_PRE = 0x1656, 0x147E, 0x17E3, 0x160C
+ICON_S, ICON_C15, ICON_C30 = 0x1656, 0x147E, 0x17E3
 # Rows 0..2 stay Continuous H, Continuous L, Single frame (40516028h updates the first two by position).
 EXTRA = (                                       # (stored value, stock string, icon, item ID)
     (14, 0x0943, ICON_C15, 0x378F),
     (11, 0x0724, ICON_C30, 0x3B87),
-    (13, 0x081C, ICON_PRE, 0x3B8D),
-    (12, 0x0725, ICON_PRE, 0x3B93),
+    (13, 0x081C, icons.BURST_60, 0x3B8D),
+    (12, 0x0725, icons.BURST_120, 0x3B93),
 )
 # The item ID selects a global "greyed out" byte.  The two pages are never open together and their new rows are never
 # greyed out, so they share the four IDs (stock has one such pair, 2AC3h); no more than these are free everywhere.
@@ -99,10 +101,14 @@ def code():
     get(ID_FUNCTIONS)
     b.tbz_w(0, 11, 'press_done')
     get(ID_MODE)
-    b.sub_wi(0, 0, FIRST)
-    b.cmp_wi(0, KINDS)
-    b.b_cond('hs', 'press_done')
-    b.mov_w(22, 1)                              # a C mode: not recalled, unless nothing below is on
+    b.sub_wi(8, 0, FIRST)
+    b.cmp_wi(8, KINDS)
+    b.b_cond('lo', 'press_check')
+    b.cbz_w(22, 'press_done')                   # S, CL, CH from S, CL, CH: stock
+    b.cmp_wi(0, 2)
+    b.b_cond('hi', 'press_done')
+    b.label('press_check')
+    b.mov_w(22, 1)                              # to or from a C mode: not recalled, unless nothing below is on
     for ident in BLOCKERS:
         get(ident)
         b.cbnz_w(0, 'press_done')
@@ -118,7 +124,10 @@ def code():
         b.cmp_wi(8, 3)
         b.b_cond('lo', 'press_done')
     b.mov_w(22, 0)
-    b.mov_w(8, 1)
+    get(ID_MODE)
+    b.sub_wi(8, 0, FIRST)
+    b.cmp_wi(8, KINDS)
+    b.cset_w(8, 'lo')
     b.str_w(8, 21, 0)
     b.label('press_done')
     b.mov_wr(1, 22)
@@ -234,4 +243,8 @@ def edits(eg):
         'Save current settings: C30, C120, C60 and C15')
     for va, (word, entry, why) in SITES.items():
         add(va - BASE, struct.pack('<I', word), _branch(va, labels[entry]), why)
+    data, sites = icons.module(eg)
+    add(icons.AT - BASE, bytes(len(data)), data, 'icons of C60 and C120')
+    for va, (word, entry) in sites.items():
+        add(va - BASE, struct.pack('<I', word), _branch(va, entry), 'icon accessor: burst 60 and burst 120')
     return out

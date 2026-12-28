@@ -258,6 +258,7 @@ SOURCE_FILES=(
     'patches/z8relbank/__init__.py',
     'patches/z8relbank/patcher.py',
     'patches/z8rsf/__init__.py',
+    'patches/z8rsf/icons.py',
     'patches/z8rsf/patcher.py',
 )
 # Tracked but kept out of the ZIP: repository configuration, figures and screenshots, colour-report data

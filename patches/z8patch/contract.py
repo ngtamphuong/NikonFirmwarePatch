@@ -211,7 +211,7 @@ def verify_contract(old,new,features):
     for va in (0x410DD4D8,0x410E95A8,0x410D71E0,0x410DDE5C,0x410D74B0,0x410D7434):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==raw,'release-mode bank hook ownership')
-    for va in (0x40ECF098,0x40ED4754,0x40ED4924,0x405131A4,0x40515FD8,0x405178F4,0x440F71EC):
+    for va in (0x40ECF098,0x40ED4754,0x40ED4924,0x405131A4,0x40515FD8,0x405178F4,0x440F71EC,0x4032DC84,0x4032DD68):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==raw,'recall release-mode hook ownership')
     for page in (0xA028BC620,0xA028CC390):

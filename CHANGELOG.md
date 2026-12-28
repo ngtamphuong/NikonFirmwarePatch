@@ -4,13 +4,15 @@
 
 以下为相对 v0.5.4 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的 7 种组合除“关于NFP”中的工具版本外与 v0.5.4 相同。示例固件版本为 04.12。
 
-- **“重新调用拍摄功能”和“重新调用拍摄功能(保持)”的释放模式可选 C15、C30、C60 和 C120。** “保存当前设定”也会保存当前的 C 档。对应[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 2 项，基于 [@jamesphotography](https://github.com/jamesphotography) 的 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) 改写：多重曝光、HDR 合成开启或定时拍摄进行中时不切换；是否切换只在按下按钮时决定一次；保存的值在其他固件中不起作用；改用未被占用的菜单项编号。只在模拟器中测试，尚未在相机上测试。见[RAW 预拍指南](docs/raw-precapture.md)。
+- **“重新调用拍摄功能”和“重新调用拍摄功能(保持)”的释放模式可选 C15、C30、C60 和 C120。** “保存当前设定”也会保存当前的 C 档。对应[问题 #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41)第 2 项，基于 [@jamesphotography](https://github.com/jamesphotography) 的 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) 改写：多重曝光、HDR 合成开启或定时拍摄进行中时不切换；是否切换只在按下按钮时决定一次；保存的值在其他固件中不起作用；改用未被占用的菜单项编号；C60 和 C120 有自己的连拍图标。C 档之间的调用已在 Z8 上测试，其余只在模拟器中测试。见[RAW 预拍指南](docs/raw-precapture.md)。
+- **从 C 档可以调用单张拍摄、低速连拍和高速连拍。** 原厂固件在相机处于 C15 至 C120 时不更改释放模式。
 
 ### English
 
 Changes since v0.5.4, limited to the RAW pre-capture group; the seven selections without `raw-precapture` match v0.5.4 apart from the toolkit version on About NFP. The example firmware version is 04.12.
 
-- **C15, C30, C60 and C120 as the release mode of Recall shooting functions and Recall shooting functions (hold).** Save current settings also stores the current C mode. Item 2 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41), reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography): the release mode does not change while multiple exposure or HDR overlay is on or timed shooting is running; the decision is taken once, at the button press; the stored values have no effect on other firmware; the menu items use free IDs. Tested in an emulator only, not yet on a camera. See [the RAW pre-capture guide](docs/raw-precapture.md#english).
+- **C15, C30, C60 and C120 as the release mode of Recall shooting functions and Recall shooting functions (hold).** Save current settings also stores the current C mode. Item 2 of [issue #41](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/41), reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography): the release mode does not change while multiple exposure or HDR overlay is on or timed shooting is running; the decision is taken once, at the button press; the stored values have no effect on other firmware; the menu items use free IDs; C60 and C120 have their own burst icons. Switching between C modes was tested on a Z8, the rest in an emulator only. See [the RAW pre-capture guide](docs/raw-precapture.md#english).
+- **Single frame, Continuous L and Continuous H can be recalled from a C mode.** Stock firmware leaves the release mode alone while the camera is in C15 to C120.
 
 ## [v0.5.4](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.4) — 预拍选项和连拍速度随照片拍摄菜单库切换 / Pre-release options and frame rates per photo shooting menu bank
 

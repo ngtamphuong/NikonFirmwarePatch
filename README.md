@@ -90,7 +90,7 @@ python patch.py Z_8_0311.bin --features video-recording --version 04.12 --tag p0
 # 全选四组，版本号用于标识本次输出。
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 04.12 --tag p0 --output build/all
 # v0.5.5 四组全选、版本 04.12、tag p0：build/all/Z_8_0412.bin 的 SHA-256
-# fdae75c3d48bdedd3171fd5061a6acf5a5abc25df139988ac0036accb5f46f5c
+# 2ebbed79cdb46ee36cdc5bb1edc2ea43d00ae6e711b30631ae23b2410ffd3c14
 
 # 交互选择四组；预编译工具包默认不调用编译器。
 python patch.py Z_8_0311.bin --interactive --version 04.12 --tag p0 --output build/chosen
@@ -206,7 +206,7 @@ python patch.py Z_8_0311.bin --features video-recording --version 04.12 --tag p0
 # Build all four groups; the version identifies the output.
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 04.12 --tag p0 --output build/all
 # SHA-256 of build/all/Z_8_0412.bin with v0.5.5, all four groups, version 04.12 and tag p0
-# fdae75c3d48bdedd3171fd5061a6acf5a5abc25df139988ac0036accb5f46f5c
+# 2ebbed79cdb46ee36cdc5bb1edc2ea43d00ae6e711b30631ae23b2410ffd3c14
 
 # Choose groups interactively; prebuilt mode runs without a compiler.
 python patch.py Z_8_0311.bin --interactive --version 04.12 --tag p0 --output build/chosen
