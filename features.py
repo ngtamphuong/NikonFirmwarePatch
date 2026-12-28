@@ -135,8 +135,6 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         rb=rb_edits(eg)
         for e in rb:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
         from patches.z8rsf.patcher import edits as rsf_edits, CODE_AT as RSF_AT
-        from patches.z8rsf.icons import AT as RSF_ICONS_AT
-        require(0x409F0000+len(code)<=RSF_ICONS_AT,'Pre-capture code reaches the recall release-mode icons')
         require(RAW_MENU_AT+len(code_menu)<=RSF_AT,'RAW menu code reaches the recall release-mode code')
         rsf=rsf_edits(eg)
         for e in rsf:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])

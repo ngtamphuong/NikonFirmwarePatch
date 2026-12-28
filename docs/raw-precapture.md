@@ -30,7 +30,7 @@ v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调�
 - 按钮生效期间在菜单中改选 C 档，下次按下时才起作用。
 - 换回其他固件后，保存的 C 档不起作用，释放模式保持不变，该菜单显示“单张拍摄”。
 
-基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。在 Z8 上测试过 C 档之间的调用；从 C 档调用单张、低速和高速连拍以及 C60／C120 图标目前只在模拟器中测试。
+基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。在 Z8 上测试过 C 档之间的调用；从 C 档调用单张、低速和高速连拍目前只在模拟器中测试。
 
 ### 机内单张处理
 
@@ -91,7 +91,7 @@ Since v0.5.5, Release mode in Recall shooting functions and Recall shooting func
 - A C mode chosen in the menu while the button is active takes effect at the next press.
 - On other firmware a stored C mode has no effect: the release mode stays as it is, and the menu shows Single frame.
 
-Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Switching between C modes was tested on a Z8; recalling Single frame, Continuous L and H from a C mode, and the C60/C120 icons, are tested in an emulator only.
+Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Switching between C modes was tested on a Z8; recalling Single frame, Continuous L and H from a C mode is tested in an emulator only.
 
 ### Processing one image on the camera
 

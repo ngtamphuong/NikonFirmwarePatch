@@ -24,7 +24,6 @@ running series, so while one of them is on or running the C mode is not recalled
 import struct
 from patches.z8opengate.a64x import Block
 from patches.z8prores.package import require
-from patches.z8rsf import icons
 
 BASE = 0x40160000
 DATA_OFF, DATA_VA = 0x4B13000, 0xA02808000
@@ -50,13 +49,14 @@ SITES = {                                       # VA: (stock word, entry label, 
     0x40515FD8: (0x321F03E9, 'rsf_cursor', 'Release mode page: row of the stored value'),
     0x405178F4: (0x4B090108, 'rsf_ok', 'Release mode page: stored value of the row'),
 }
-ICON_S, ICON_C15, ICON_C30 = 0x1656, 0x147E, 0x17E3
+# Stock has the burst icon with 15 and 30, not with 60 or 120, so all four C modes show it without a number.
+ICON_S, ICON_BURST = 0x1656, 0x17E2
 # Rows 0..2 stay Continuous H, Continuous L, Single frame (40516028h updates the first two by position).
 EXTRA = (                                       # (stored value, stock string, icon, item ID)
-    (14, 0x0943, ICON_C15, 0x378F),
-    (11, 0x0724, ICON_C30, 0x3B87),
-    (13, 0x081C, icons.BURST_60, 0x3B8D),
-    (12, 0x0725, icons.BURST_120, 0x3B93),
+    (14, 0x0943, ICON_BURST, 0x378F),
+    (11, 0x0724, ICON_BURST, 0x3B87),
+    (13, 0x081C, ICON_BURST, 0x3B8D),
+    (12, 0x0725, ICON_BURST, 0x3B93),
 )
 # The item ID selects a global "greyed out" byte.  The two pages are never open together and their new rows are never
 # greyed out, so they share the four IDs (stock has one such pair, 2AC3h); no more than these are free everywhere.
@@ -243,8 +243,4 @@ def edits(eg):
         'Save current settings: C30, C120, C60 and C15')
     for va, (word, entry, why) in SITES.items():
         add(va - BASE, struct.pack('<I', word), _branch(va, labels[entry]), why)
-    data, sites = icons.module(eg)
-    add(icons.AT - BASE, bytes(len(data)), data, 'icons of C60 and C120')
-    for va, (word, entry) in sites.items():
-        add(va - BASE, struct.pack('<I', word), _branch(va, entry), 'icon accessor: burst 60 and burst 120')
     return out
