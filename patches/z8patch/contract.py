@@ -223,6 +223,9 @@ def verify_contract(old,new,features):
     for callback in (0xA028EB1B8,0xA028ED878):
         at = 0x4B13000+callback-0xA02808000
         need((new[at:at+8]!=old[at:at+8])==raw,'recall release-mode page refresh')
+    for at,size in ((0x42B0A5E0,24),(0x42B0A600,40),(0x40516090,4),(0x40516100,4),(0x405131AC,4),(0x405131B4,4)):
+        need((new[at-0x40160000:at-0x40160000+size]!=old[at-0x40160000:at-0x40160000+size])==raw,
+             'recall release-mode speed icons')
     need(not any(new[0x409FE000-base:0x409FF000-base]),'pre-capture private page initialized')
     for va in (0x40EC8D24,0x40EC8D28,0x406C2304,0x410B7C64):
         at = va-base

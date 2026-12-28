@@ -57,6 +57,14 @@ SITES = {                                       # VA: (stock word, entry label, 
 }
 # The burst icons with 15, 30, 60 and 120 are those of the stock live view (64x32; most menu icons are 72x36).
 ICON_S, ICON_BURST = 0x1656, 0x17E2
+# Continuous high-speed and Continuous low-speed get the icons of that size too: stock 72x36 icon -> 64x32 icon.
+SPEED_ICONS = {
+    0xDB7: 0x85B, 0xDB8: 0x85C, 0xDB9: 0x85D, 0xDBA: 0x85E, 0xDBB: 0x85F, 0xDBC: 0x14BA, 0xDBE: 0x14BB, 0xDB5: 0x14BC,
+    0x10BF: 0x14BD, 0x147E: 0xA5A, 0x127E: 0xA6E,       # 1, 2, 3, 4, 5, 6, 8, 10, 12, 15 and 20 fps
+}
+SPEED_PAGES = ((0x24F, 4), (0x250, 8), (0x309, 4), (0x30A, 8))      # state, rows: high and low speed of both families
+SPEED_TABLES = ((0x42B0A5E0, 6), (0x42B0A600, 10))      # icon by stored speed, read by Recall shooting functions only
+SPEED_DEFAULTS = ((0x40516090, 1, 0x127E), (0x40516100, 1, 0xDBB), (0x405131AC, 21, 0x127E), (0x405131B4, 21, 0xDBB))
 TITLE, FPS_60, FPS_120 = 3279, 3280, 3281       # added strings, see labels()
 FPS_15, FPS_30 = 0x722, 0x979                   # stock strings
 # The rows of the new pages: (stored value, string, icon, item ID).  The item ID selects a global "greyed out" byte.
@@ -421,6 +429,22 @@ def edits(eg, strings):
         pointers = place(struct.pack('<4Q', *tables, table))
         records.append((_data_off(page) + 16, struct.pack('<QQH', listing[2], listing[3], 3),
                         struct.pack('<QQH', list_rows, pointers, 4), 'Release mode page, ' + name))
+    # Icons of Continuous high-speed and low-speed: their pages, the rows that open them and the main page
+    for state, count in SPEED_PAGES:
+        page = page_of(state)[2]
+        require(page[4] & 0xFFFF == count, 'recall release modes: stock speed page')
+        for i in range(count):
+            at = page[2] - BASE + 44 * i + 20
+            icon, = struct.unpack_from('<I', eg, at)
+            records.append((at, struct.pack('<I', icon), struct.pack('<I', SPEED_ICONS[icon]),
+                            f'state {state:X}h icon of row {i}'))
+    for va, count in SPEED_TABLES:
+        icons = struct.unpack_from(f'<{count}I', eg, va - BASE)
+        records.append((va - BASE, struct.pack(f'<{count}I', *icons),
+                        struct.pack(f'<{count}I', *[SPEED_ICONS[i] for i in icons]), 'icons by speed'))
+    for va, register, icon in SPEED_DEFAULTS:
+        records.append((va - BASE, *[struct.pack('<I', 0x52800000 | i << 5 | register)
+                                     for i in (icon, SPEED_ICONS[icon])], 'icon of an unknown speed'))
     require(DATA_AT + len(data) <= DATA_END, 'recall release modes: pages exceed their area')
     add(CODE_AT - BASE, bytes(len(raw)), raw, 'code')
     add(DATA_AT - BASE, bytes(len(data)), bytes(data), 'menu pages')
