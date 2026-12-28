@@ -132,10 +132,13 @@ final class UnitTests: XCTestCase {
 
     @MainActor func testSelectAllAndClearAF() {
         let model = BuilderModel(layout: nil)
-        XCTAssertEqual(model.orderedAF, AFOption.allCases, "The AF options start on")
-        XCTAssertTrue(model.subjects.isEmpty)
+        XCTAssertEqual(model.orderedSelection, FeatureID.allCases, "Everything starts on")
+        XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
+        XCTAssertEqual(model.orderedAF, AFOption.allCases)
         XCTAssertFalse(model.hasSessionChoices)
         model.selected = [.videoRecording]
+        XCTAssertTrue(model.hasSessionChoices)
+        model.clearAF()
         model.selectAllAF()
         XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
         XCTAssertEqual(model.orderedAF, AFOption.allCases)

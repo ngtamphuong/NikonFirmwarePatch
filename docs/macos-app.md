@@ -30,12 +30,12 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
 <img src="images/macos-app-main-zh.png" width="820" alt="主窗口：已添加原厂固件，四组功能全选，右侧检查器显示视频录制" />
 
 1. **添加原厂固件。** 把 `Z_8_0311.bin` 拖进窗口，或点“选择文件…”。应用先核对文件长度和 SHA-256，再运行工具包的兼容检查。只接受完整的原厂 Z8 C 3.11；C 3.12、下载不完整或已经打过补丁的文件会被拒绝。取得方式见 [README](../README.md)。
-2. **选择功能。** 左侧四张功能卡片可以单独勾选，也可以任意组合，也可以全选。点按卡片，右侧检查器显示所选功能的：
+2. **选择功能。** 四组功能默认全部选中，取消不需要的即可，可任意组合。点按卡片，右侧检查器显示所选功能的：
    - 功能介绍；
    - 相机中的入口；
    - 操作演示动画；
    - 已知限制。
-3. **选择侦测模型与 AF 选项（可选）。** 在“拍摄对象侦测与 AF”中打开需要的选项。所需文件已包含在应用内。见[说明](subject-detection.md)。
+3. **选择侦测模型与 AF 选项（可选）。** “拍摄对象侦测与 AF”中的选项默认全部开启，关闭不需要的即可。所需文件已包含在应用内。见[说明](subject-detection.md)。
 4. **填写导出设置。**
    - 版本号格式为 NN.NN（如 04.14），内部标记为一个小写字母加一位数字（如 p0），两者组成相机中显示的固件身份 `04.14.p0`。
    - 不同的功能组合请使用不同的版本号，以便在相机菜单中区分。若这台 Mac 曾用同一身份构建过另一组功能，应用会提示换号。
@@ -106,12 +106,12 @@ With the same input, groups and identity, the `.bin` is byte-identical to the co
 <img src="images/macos-app-main-en.png" width="820" alt="Main window with the original firmware added, all four groups selected and Video Recording in the inspector" />
 
 1. **Add the original firmware.** Drop `Z_8_0311.bin` on the window or click Choose File…. The app checks the length and SHA-256, then runs the toolkit's compatibility check. Only the complete original Z8 C 3.11 is accepted; C 3.12, incomplete downloads and patched files are refused. See the [README](../README.md#english) for where to get it.
-2. **Choose feature groups.** Tick any of the four cards on the left, in any combination, or select all. Selecting a card shows its details in the inspector on the right:
+2. **Choose feature groups.** All four start selected; clear the ones you do not want. Any combination works. Selecting a card shows its details in the inspector on the right:
    - description;
    - camera controls;
    - operation guide animation;
    - known limits.
-3. **Choose detection models and AF options (optional).** Turn on what you want under Subject Detection and AF. The files they need are included in the app. See [the guide](subject-detection.md#english).
+3. **Choose detection models and AF options (optional).** Everything under Subject Detection and AF starts on; turn off what you do not want. The files they need are included in the app. See [the guide](subject-detection.md#english).
 4. **Fill in the export settings.**
    - The version uses the format NN.NN (for example 04.14). The internal tag is one lowercase letter and one digit (for example p0). Together they form the identity shown on the camera, `04.14.p0`.
    - Give different selections different versions so they can be told apart in the camera menu. If this Mac has already built a different selection with the same identity, the app suggests another version.

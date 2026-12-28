@@ -132,10 +132,6 @@ struct AutofocusSection: View {
                 .padding(18)
             }
             .card()
-            if !model.afOptions.isEmpty {
-                Label(lang.t("The AF options have only been checked offline, not on a camera."), systemImage: "exclamationmark.triangle.fill")
-                    .font(.callout).foregroundStyle(.orange)
-            }
         }
     }
 }

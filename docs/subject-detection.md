@@ -4,7 +4,7 @@
 
 ## 简体中文
 
-v0.5.7 增加的可选项，与四组功能分开选择。在应用中，两个 AF 选项默认开启，模型默认关闭。全部关闭时，侦测模型和 AF 逻辑与原厂相同。**这些选项只做过离线检查，尚未在相机上测试。**
+v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测模型和 AF 选项默认全部开启。全部关闭时，侦测模型和 AF 逻辑与原厂相同。这些选项已在一台 Z8 上试用：侦测框可小到只框住对象的眼睛，单点 AF 的侦测工作正常；鸟类的效果不如人物。
 
 ### 替换侦测模型
 
@@ -50,7 +50,7 @@ python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-t
 
 ## English
 
-These options are new in v0.5.7 and are chosen separately from the four feature groups. In the apps, the two AF options start on and the models start off. With everything off, the detection models and the AF logic are Nikon's. **They have only been checked offline, not on a camera.**
+These options are new in v0.5.7 and are chosen separately from the four feature groups. In the apps, all the models and AF options start on. With everything off, the detection models and the AF logic are Nikon's. They have been tried on one Z8: the detection box can be as small as a subject's eye, and detection in Single-point AF works well. Birds do not work as well as people.
 
 ### Replacement detection models
 

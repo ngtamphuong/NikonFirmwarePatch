@@ -11,15 +11,15 @@ internal sealed class Session
 {
     readonly Dictionary<string,(int Mask,int Subjects,int Af)> history = new();
     public Input File { get; set; }
-    public int Mask { get; private set; }
+    public int Mask { get; private set; } = 15;   // everything is on unless turned off
     public int Focus { get; private set; }
     public Release? Kit { get; set; }
 
     // Subject detection and AF; what is off keeps Nikon's models and logic.
     public static readonly string[] SubjectNames = ["People", "Animals", "Birds", "Vehicles", "Airplanes"];
     public static readonly string[] AfNames = ["Subject detection in Single-point AF", "Steadier subject tracking"];
-    public int SubjectMask { get; private set; }
-    public int AfMask { get; private set; } = (1 << AfNames.Length) - 1;   // on unless turned off
+    public int SubjectMask { get; private set; } = (1 << SubjectNames.Length) - 1;
+    public int AfMask { get; private set; } = (1 << AfNames.Length) - 1;
     public ModelFiles? Models { get; set; }
     public bool HasSubject(int i) => (SubjectMask & (1 << i)) != 0;
     public bool HasAf(int i) => (AfMask & (1 << i)) != 0;

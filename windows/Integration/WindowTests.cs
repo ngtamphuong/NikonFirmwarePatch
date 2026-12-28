@@ -134,7 +134,7 @@ internal static partial class Program
         limit=null;
         w.StartCheck(InputPath);
         await Until(()=>w.State.File==Input.Valid && !w.CheckingSetup,"recovery");
-        Assert(w.State.ToolkitOk && w.State.Facts?.Valid==true && !w.Build.IsEnabled,"same window recovers, still requires groups and folder");
+        Assert(w.State.ToolkitOk && w.State.Facts?.Valid==true && !w.Build.IsEnabled,"same window recovers, still requires a folder");
         w.Close();
     }
 

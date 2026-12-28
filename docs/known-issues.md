@@ -6,7 +6,7 @@
 
 ## 拍摄对象侦测与 AF
 
-- **v0.5.7 的侦测模型和 AF 选项尚未在相机上测试。** 上游也未在相机上验证单点 AF 与跟踪调整同时使用。
+- **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
 - **不含 Bird AF Boost。** 不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
@@ -77,7 +77,7 @@ Applies to the current four-group release, v0.5.7, built from official Nikon Z8 
 
 ### Subject detection and AF
 
-- **The detection models and AF options of v0.5.7 have not been tested on a camera.** Upstream has not validated single-point AF together with the tracking adjustments on a camera either.
+- **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
 - **Bird AF Boost is not included.** `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture

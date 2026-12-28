@@ -1,8 +1,8 @@
 # 更新日志 / Changelog
 
-## v0.5.7 — 拍摄对象侦测模型与 AF 选项 / Subject-detection models and AF options
+## [v0.5.7](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.7) — 拍摄对象侦测模型与 AF 选项 / Subject-detection models and AF options
 
-以下为相对 v0.5.6 的变化。除移除像素变化合成、菜单文字和“关于NFP”中的工具版本外，四组功能与 v0.5.6 相同。示例固件版本为 04.14。**新增选项只做过离线检查，尚未在相机上测试。**
+以下为相对 v0.5.6 的变化。除移除像素变化合成、菜单文字和“关于NFP”中的工具版本外，四组功能与 v0.5.6 相同。示例固件版本为 04.14。**侦测模型、单点 AF 侦测和跟踪调整已在一台 Z8 上测试可用；鸟类的效果不如人物。**
 
 - **移除像素变化合成。** 照片工具不再提供机内合成，“像素变化拍摄”菜单恢复原厂内容。Nikon 原有的像素变化拍摄功能不受影响，拍摄的 NEF 组可在电脑上用 NX Studio 合成。需要机内合成时请使用 v0.5.6。
 - **可分别替换人物、动物、鸟类、交通工具和飞机的侦测模型。** 未选择的对象使用原厂模型。动物和交通工具同时替换照片模式下 AF 工作时使用的 QDATA 模型，两者都写入固件。模型文件已随工具和应用提供。
@@ -10,11 +10,11 @@
 - **更稳定的对象跟踪。** 来自 z8-extended。“鸟类”和“关闭”使用原厂逻辑。
 - **相机菜单文字已译为全部菜单语言。** 此前“SDR文件格式”“文件格式”“RAW不裁切”和“关于NFP”在中文以外的语言中显示英文；泰语、印地语和阿拉伯语的“Log设定”和“变形镜头还原显示”也是如此。“Extended high-speed”现在在每种语言中都按此名翻译，不再使用原厂“高速画面捕捉+”的名称。译文沿用相机原有用词，未经母语者审阅。
 - 本版不含 z8-extended 的 Bird AF Boost（`BIRDFIND`、`BIRDEXAM`）。
-- macOS 与 Windows 界面增加“拍摄对象侦测与 AF”一节。见[说明](docs/subject-detection.md)。
+- macOS 与 Windows 界面增加“拍摄对象侦测与 AF”一节，四组功能、侦测模型和 AF 选项默认全部选中。见[说明](docs/subject-detection.md)。
 
 ### English
 
-Changes since v0.5.6. The four feature groups match v0.5.6 apart from the removal of Pixel shift merge, menu texts and the toolkit version on About NFP. The example firmware version is 04.14. **The new options have only been checked offline, not on a camera.**
+Changes since v0.5.6. The four feature groups match v0.5.6 apart from the removal of Pixel shift merge, menu texts and the toolkit version on About NFP. The example firmware version is 04.14. **The detection models, Single-point AF detection and tracking adjustments work on a Z8; birds do not work as well as people.**
 
 - **Pixel shift merge is removed.** Still-photo tools no longer merges in the camera, and the Pixel shift shooting menu is Nikon's again. Nikon's own pixel shift shooting is unaffected; merge its NEF groups on a computer with NX Studio. For merging in the camera, use v0.5.6.
 - **The detection models for People, Animals, Birds, Vehicles and Airplanes can be replaced one by one.** A subject that is not chosen keeps Nikon's model. Animals and Vehicles also replace the QDATA networks used in photo mode while AF is active; both are written into the firmware. The model files come with the tool and the apps.
@@ -22,7 +22,7 @@ Changes since v0.5.6. The four feature groups match v0.5.6 apart from the remova
 - **Steadier subject tracking.** From z8-extended. Birds and Off use Nikon's logic.
 - **The menu texts are translated into every menu language of the camera.** SDR file format, File format, Uncropped RAW and About NFP were in English outside Chinese, as were Log settings and Anamorphic desqueeze in Thai, Hindi and Arabic. Extended high-speed is now translated as such in every language, instead of using Nikon's name for High-speed frame capture +. The translations follow the camera's own wording and have not been reviewed by native speakers.
 - z8-extended's Bird AF Boost (`BIRDFIND`, `BIRDEXAM`) is not included.
-- The macOS and Windows builders have a Subject Detection and AF section. See [the guide](docs/subject-detection.md#english).
+- The macOS and Windows builders have a Subject Detection and AF section, and all feature groups, models and AF options start selected. See [the guide](docs/subject-detection.md#english).
 
 ## [v0.5.6](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.6) — C15 至 C120 收进“高速画面捕捉+” / C15 to C120 under Extended high-speed
 

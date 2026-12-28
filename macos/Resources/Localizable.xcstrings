@@ -2782,22 +2782,6 @@
         }
       }
     },
-    "The AF options have only been checked offline, not on a camera." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AF 选项只经过离线检查，尚未在相机上测试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AF 選項只經過離線檢查，尚未在相機上測試。"
-          }
-        }
-      }
-    },
     "The app never writes to memory cards and never updates the camera." : {
       "localizations" : {
         "zh-Hans" : {

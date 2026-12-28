@@ -798,11 +798,6 @@
     "跟随系统（{0}）",
     "跟隨系統（{0}）"
   ],
-  "The AF options have only been checked offline, not on a camera.": [
-    "The AF options have only been checked offline, not on a camera.",
-    "AF 选项只经过离线检查，尚未在相机上测试。",
-    "AF 選項只經過離線檢查，尚未在相機上測試。"
-  ],
   "The app never writes to memory cards and never updates the camera.": [
     "The app never writes to memory cards and never updates the camera.",
     "本应用不会写入存储卡，也不会更新相机。",

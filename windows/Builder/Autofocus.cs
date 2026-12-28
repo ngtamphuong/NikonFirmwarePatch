@@ -5,7 +5,6 @@ namespace Z8;
 public partial class MainWindow
 {
     static readonly string[] AfSummaries=["Adds subject detection to","Designed to stay on"];
-    TextBlock afWarning=null!;
 
     void DrawAutofocus()
     {
@@ -29,10 +28,7 @@ public partial class MainWindow
         rows.Children.Add(Txt(Sentence("The files are included"),12.5,"Muted"));
         rows.Children.Add(Row(WebLink(T("Models: YCX81, CC BY-NC-SA 4.0"),"https://github.com/YCX81/expeed7-models"),
             WebLink(T("Single-point AF: South-Bridge, GPL-3.0"),"https://github.com/South-Bridge/z8-single-point-subject-detection").Space(left:16)).Space(6));
-        afWarning=Txt("⚠  "+Sentence("The AF options have only"),12.5,"Orange").Space(8);
-        rows.Children.Add(afWarning);
         AfBox.Child=rows;
-        SyncAutofocus();
     }
 
     StackPanel AfRow(string id,string title,string detail,bool mono,Func<bool> on,Action<bool> set)
@@ -49,11 +45,5 @@ public partial class MainWindow
         },bare:true);
         link.ToolTip=url;
         return link;
-    }
-
-    void SyncAutofocus()
-    {
-        if(afWarning==null)return;
-        afWarning.Visibility=State.AfMask!=0 ? Visibility.Visible : Visibility.Collapsed;
     }
 }

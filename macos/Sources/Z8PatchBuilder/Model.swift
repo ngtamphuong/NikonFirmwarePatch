@@ -53,13 +53,13 @@ final class BuilderModel {
     var toolkitInspected = false
 
     var input: InputState = .empty
-    var selected: Set<FeatureID> = []
+    var selected = Set(FeatureID.allCases)   // everything is on unless turned off
     var focused: FeatureID? = .videoRecording
 
     // Subject detection and AF; what is off keeps Nikon's models and logic.
     var modelFiles = ModelFiles()
-    var subjects: Set<SubjectID> = []
-    var afOptions = Set(AFOption.allCases)   // on unless turned off
+    var subjects = Set(SubjectID.allCases)
+    var afOptions = Set(AFOption.allCases)
 
     var version: String { didSet { if version != oldValue { refreshOutputName() } } }
     var tag: String { didSet { if tag != oldValue { refreshOutputName() } } }
@@ -143,9 +143,12 @@ final class BuilderModel {
 
     var isBuilding: Bool { showFlow && stage == .running }
 
-    /// Opened firmware and selected groups live only in this run (a relaunch starts empty).
+    /// Opened firmware and selected groups live only in this run (a relaunch starts with everything selected).
     var hasSessionChoices: Bool {
-        if case .empty = input { return !selected.isEmpty || !subjects.isEmpty || afOptions.count != AFOption.allCases.count }
+        if case .empty = input {
+            return selected.count != FeatureID.allCases.count || subjects.count != SubjectID.allCases.count
+                || afOptions.count != AFOption.allCases.count
+        }
         return true
     }
 
@@ -425,9 +428,9 @@ final class BuilderModel {
 
     func resetForSnapshots() {
         input = .empty
-        selected = []
-        subjects = []
-        afOptions = []
+        selected = Set(FeatureID.allCases)
+        subjects = Set(SubjectID.allCases)
+        afOptions = Set(AFOption.allCases)
         focused = .videoRecording
         version = BuilderModel.defaultVersion
         tag = "p0"

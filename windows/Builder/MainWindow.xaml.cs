@@ -188,7 +188,6 @@ public partial class MainWindow : Window
         Build.IsEnabled=State.CanBuild;
         Readiness.Content=State.CanBuild ? Mark(size:18) : Glyph("\uECCA",18);
         Status.Text=checkingSetup ? T("Checking the bundled toolkit…") : State.Readiness;
-        SyncAutofocus();
         SyncExport();
     }
     void SyncChoices()
