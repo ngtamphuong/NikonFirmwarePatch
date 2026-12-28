@@ -23,7 +23,7 @@
 
 ### 用一个按钮切换到 C15–C120
 
-v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调用拍摄功能”和“重新调用拍摄功能(保持)”，其“释放模式”可选 C15、C30、C60 和 C120。“保存当前设定”也会保存当前的 C 档。按下按钮后切换到所选 C 档，预拍、图像品质和尺寸与直接选择该档时相同；松开或再按一次后恢复原来的释放模式。
+v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调用拍摄功能”和“重新调用拍摄功能(保持)”，其“释放模式”可选 C15、C30、C60 和 C120。v0.5.6 起，这四档在“高速画面捕捉+”中，打开后选择 15、30、60 或 120 fps；v0.5.5 则直接列在释放模式中。“保存当前设定”也会保存当前的 C 档。按下按钮后切换到所选 C 档，预拍、图像品质和尺寸与直接选择该档时相同；松开或再按一次后恢复原来的释放模式。
 
 - 从 C 档也可以调用单张拍摄、低速连拍和高速连拍；原厂固件在相机处于 C15 至 C120 时不更改释放模式。
 - 是否切换在按下按钮时决定，按钮生效期间不变。多重曝光或 HDR 合成开启，或间隔拍摄等定时拍摄进行中时，不切换释放模式，其他已勾选的功能照常调用。直接选择 C 档时，原厂会关闭多重曝光和 HDR 合成；重新调用不更改这两项设定。
@@ -84,7 +84,7 @@ With a full buffer, 0.3/1-second history saves up to 5/15 frames at C15, 9/30 at
 
 ### Switching to C15–C120 with one button
 
-Since v0.5.5, Release mode in Recall shooting functions and Recall shooting functions (hold), assigned to a button in Custom controls (shooting), offers C15, C30, C60 and C120. Save current settings also stores the current C mode. Pressing the button switches to that mode, with the same pre-capture, image quality and size as when the mode is selected directly; releasing it, or pressing again, returns to the previous release mode.
+Since v0.5.5, Release mode in Recall shooting functions and Recall shooting functions (hold), assigned to a button in Custom controls (shooting), offers C15, C30, C60 and C120. Since v0.5.6 they are under High-speed frame capture +, which opens a list of 15, 30, 60 and 120 fps; v0.5.5 lists them directly under Release mode. Save current settings also stores the current C mode. Pressing the button switches to that mode, with the same pre-capture, image quality and size as when the mode is selected directly; releasing it, or pressing again, returns to the previous release mode.
 
 - Single frame, Continuous L and Continuous H can also be recalled from a C mode; stock firmware leaves the release mode alone while the camera is in C15 to C120.
 - The decision is taken when the button is pressed and holds while it is active. If multiple exposure or HDR overlay is on, or interval timer or similar timed shooting is running, the release mode does not change; the other ticked functions are still recalled. Selecting a C mode directly makes the stock firmware turn multiple exposure and HDR overlay off; a recall leaves these settings alone.

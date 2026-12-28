@@ -134,9 +134,10 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         require(RAW_MENU_AT+len(code_menu)<=RB_AT,'RAW menu code reaches the release-mode bank code')
         rb=rb_edits(eg)
         for e in rb:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
-        from patches.z8rsf.patcher import edits as rsf_edits, CODE_AT as RSF_AT
+        from patches.z8rsf.patcher import edits as rsf_edits, CODE_AT as RSF_AT, DATA_AT as RSF_DATA
         require(RAW_MENU_AT+len(code_menu)<=RSF_AT,'RAW menu code reaches the recall release-mode code')
-        rsf=rsf_edits(eg)
+        require(0x409F0000+len(code)<=RSF_DATA,'Pre-capture code reaches the recall release-mode pages')
+        rsf=rsf_edits(eg,strings)
         for e in rsf:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
         detail['recall-release-modes']=dict(edits=len(rsf),code_at=hex(RSF_AT),code_bytes=len(rsf[0]['new']))
         detail['release-mode-banks']=dict(edits=len(rb),code_at=hex(RB_AT),code_bytes=len(rb[0]['new']))

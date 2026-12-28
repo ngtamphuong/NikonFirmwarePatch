@@ -12,7 +12,7 @@ Windows x64 版采用便携 ZIP。请核对 [Releases](https://github.com/Xinmia
 
 1. 选择自行取得的完整 Z8 C 3.11 原厂文件。输入身份见 [README](../README.md)。请勿选择之前的补丁输出。
 2. 勾选需要的[功能组](feature-groups.md)。例如，仅拍 C120 RAW 只需 RAW 预拍摄，机内单张处理还需照片工具。查看说明和当前限制，操作演示可以暂停、跳步和放大。
-3. 设置固件版本和后缀（例如 `04.12` 和 `p0`），选择本地固定磁盘的输出目录。请先避开网络盘、目录联接和符号链接。确认风险后构建。
+3. 设置固件版本和后缀（例如 `04.13` 和 `p0`），选择本地固定磁盘的输出目录。请先避开网络盘、目录联接和符号链接。确认风险后构建。
 4. 核对输出、`manifest.json` 和 `SHA256SUMS.txt`。若核验失败，请勿使用残留文件。应用不会写卡或更新相机。安装后可在“设定菜单 › 关于NFP”核对版本和功能。
 
 ### 使用与更新
@@ -31,7 +31,7 @@ Verify the Windows x64 ZIP against `SHA256SUMS.txt` on [Releases](https://github
 
 1. Choose your own original Z8 C 3.11 package as described in the [README](../README.md#english).
 2. Review the [feature groups](feature-groups.md#english), their limits and animated guides. To process C120 NEFs in the camera, include Still-photo tools alongside RAW pre-capture.
-3. Choose a firmware identity (for example `04.12` and `p0`) and a local fixed-drive output folder. Avoid network paths, junctions and symbolic links. Review the risks before building.
+3. Choose a firmware identity (for example `04.13` and `p0`) and a local fixed-drive output folder. Avoid network paths, junctions and symbolic links. Review the risks before building.
 4. Check the output, `manifest.json` and `SHA256SUMS.txt`. Discard any failed output. The app does not write a card or update a camera. After installation, check Setup › About NFP.
 
 ### Guides and updates

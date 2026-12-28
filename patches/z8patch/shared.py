@@ -7,6 +7,7 @@ STRING_IDS = {'opengate-nraw': (3137,5), 'pixelshift': (3142,5), 'prores': (3147
               'anamorphic': (3153,8), 'h265': (3161,56), 'log': (3217,8),
               'opengate-e1': (3225,9), 'sdr-heif': (3234,4), 'photo-areas': (3238,12),
               'photo-raw': (3250,1), 'photo-resize': (3251,12), 'about': (3263,7)}
+TAIL_FIRST = 3279                 # strings after the About page's shared text (IDs 3271..3277), only when selected
 TEXT, TABLES, TABLES_END = 0x40A50000, 0x40A7C000, 0x40AF0000   # E2: tables moved up 48 KiB for the open-gate help text
 TABLES_PHOTO, TABLES_PHOTO_END = 0x40A88000, 0x40B00000          # 12-09: with the photo-resize labels the tables move up
 # another 48 KiB into the free gap before the Log code; builds without still-photo-tools keep TABLES (byte-identical)
@@ -20,6 +21,7 @@ class Strings:
     def __init__(self):
         self.groups = {}
         self.suffix = []
+        self.tail = []                # one list of strings per language
 
     def add(self, name, translations):
         first,count=STRING_IDS[name]
@@ -27,6 +29,12 @@ class Strings:
         require(len(translations)==36 and all(len(t)==count for t in translations),'String provider shape')
         self.groups[name]=translations
         return list(range(first,first+count))
+
+    def add_tail(self, name, translations):
+        count=len(translations[0])
+        require(not self.tail and len(translations)==36 and all(len(t)==count and all(t) for t in translations),'String tail shape')
+        self.tail=translations
+        return list(range(TAIL_FIRST,TAIL_FIRST+count))
 
     def emit(self,img):
         if not self.groups:
@@ -49,13 +57,19 @@ class Strings:
             offsets.append(TEXT+len(text)-BASE-blob)
             offsets.extend(address-blob-BASE for address in self.suffix)
             require(len(offsets)==end+1+len(self.suffix),'Shared string shape')
+            if self.tail:
+                require(len(offsets)==TAIL_FIRST,'Shared string tail position')
+                for value in self.tail[language]:
+                    offsets.append(TEXT+len(text)-BASE-blob)
+                    text.extend(value.encode('utf-16le'))
+                offsets.append(TEXT+len(text)-BASE-blob)
             at=tables_at+len(tables)
             tables.extend(struct.pack(f'<{len(offsets)}i',*offsets))
             img.put(0x311C5A0+8*language,struct.pack('<Q',at),f'shared language directory {language}')
         require(TEXT+len(text)<=tables_at and tables_at+len(tables)<=tables_end,'Shared strings overflow')
         img.put(TEXT-BASE,text,'shared selected-feature strings',expect_zero=True)
         img.put(tables_at-BASE,tables,'shared 36 language offset tables',expect_zero=True)
-        return dict(features=sorted(self.groups),entries=end+1+len(self.suffix),text_bytes=len(text),table_bytes=len(tables),text=hex(TEXT),tables=hex(tables_at))
+        return dict(features=sorted(self.groups),entries=len(offsets),text_bytes=len(text),table_bytes=len(tables),text=hex(TEXT),tables=hex(tables_at))
 
 
 class VideoMenu:

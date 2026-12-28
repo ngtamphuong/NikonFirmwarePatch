@@ -106,7 +106,7 @@ def verify_about(old, new, selected=None):
     for ident in (3266,3268,3271,3272,3273,3274,3275,3276):
         classes[ident] = 7
     classes[3277] = 14
-    need(new[0x30aa3cc:0x30aa3cc+3279] == classes, 'string font classes')
+    need(new[0x30aa3cc:0x30aa3cc+3283] == classes+bytes(4), 'string font classes')
     fonts = read('18Q', 0x42ad70f8)
     need(fonts == struct.unpack_from('<18Q', old, 0x29770f8), 'font table pointers')
     for index, address in enumerate(fonts):
@@ -161,7 +161,7 @@ def verify_contract(old,new,features):
             (3153,3161,framing),(3161,3217,quality),(3217,3225,log),(3225,3234,framing),(3234,3238,photo),(3238,3250,photo),(3250,3251,photo),(3251,3263,photo)]
     selected = (framing, log, photo, raw, raw)
     verify_about(old, new, selected)
-    entries=3279
+    entries=3283 if raw else 3279     # the three strings of the recall release-mode pages come last
     tables=STRING_TABLES_PHOTO if photo else STRING_TABLES
     for language in range(36):
         table=read(new,'<Q',0x311C5A0+8*language)[0]
@@ -171,7 +171,7 @@ def verify_contract(old,new,features):
         need(offsets[:3137]==read(old,'<3137i',original_table-base),'native string offsets')
         blob=read(new,'<Q',0x387AF58+8*language)[0]
         for lo,hi,enabled in ranges:
-            if hi>entries-1:continue
+            if hi>3278:continue
             for ident in range(lo,hi):
                 a,b=blob+offsets[ident],blob+offsets[ident+1]
                 need(0x40A50000<=a<=b<=tables,'added string bounds')
@@ -192,7 +192,11 @@ def verify_contract(old,new,features):
              and blob+offsets[3277]==0x40ba20da and blob+offsets[3278]==0x40ba212c, 'About shared text bounds')
         need(new[blob+offsets[3277]-base:blob+offsets[3278]-base].decode('utf-16le') ==
              'github.com/XinmiaoZhao/NikonFirmwarePatch', 'About repository address')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.5',
+        if raw:
+            fps = [new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le') for i in (0x722,0x979,3280,3281)]
+            need(fps == [fps[1].replace('30',n) for n in ('15','30','60','120')] and offsets[3280] > offsets[3279]
+                 and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3282] <= tables, 'recall release-mode strings')
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.6',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')
@@ -211,16 +215,16 @@ def verify_contract(old,new,features):
     for va in (0x410DD4D8,0x410E95A8,0x410D71E0,0x410DDE5C,0x410D74B0,0x410D7434):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==raw,'release-mode bank hook ownership')
-    for va in (0x40ECF098,0x40ED4754,0x40ED4924,0x405131A4,0x40515FD8,0x405178F4,0x440F71EC):
+    for va in (0x40ECF098,0x40ED4754,0x40ED4924,0x405131A4,0x40515FD8,0x440F71EC):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==raw,'recall release-mode hook ownership')
     for page in (0xA028BC620,0xA028CC390):
-        need(read(new,'<H',0x4B13000+page-0xA02808000+32)[0]==(7 if raw else 3),'recall release-mode page rows')
+        need(read(new,'<H',0x4B13000+page-0xA02808000+32)[0]==(4 if raw else 3),'recall release-mode page rows')
     need(not any(new[0x409FE000-base:0x409FF000-base]),'pre-capture private page initialized')
     for va in (0x40EC8D24,0x40EC8D28,0x406C2304,0x410B7C64):
         at = va-base
         need((new[at:at+4]!=old[at:at+4])==photo,'photo capture hook ownership')
-    for state, present in ((0xAB,photo),(0x17D,quality)):
+    for state, present in ((0xAB,photo),(0x17D,quality),(0x9E,raw),(0x1B1,raw)):
         pos = 0x4BFFCC0+96*state
         for delta in (40,80):
             need((new[pos+delta:pos+delta+8]!=old[pos+delta:pos+delta+8])==present,'submenu ownership')
