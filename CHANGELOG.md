@@ -12,7 +12,7 @@
 
 - 按 v0.5.2 的 `patches/` 目录结构移植。v0.5.2 起所有组合的复制边界都是 0x40BA3000，PR 中修改仅 RAW 组合复制边界的部分不再需要。
 - 发布包的源码清单补入 `patches/z8relbank`。
-- “重设照片拍摄菜单”现将所重设菜单库的释放模式设为单张（PR 中保持不变）；扩展菜单库开启且重设的是当前菜单库时，当前释放模式也变为单张。新增第五处钩子 0x410D74B0。
+- “重设照片拍摄菜单”现将所重设菜单库的释放模式设为单张（PR 中保持不变）。原厂重设会同时关闭扩展菜单库；若重设前为开启，当前释放模式也变为单张，其他菜单库的释放模式保留。新增第五处钩子 0x410D74B0。
 - 从存储卡载入菜单设定后，四个菜单库的释放模式均设为单张（文件不包含释放模式）；扩展菜单库开启时，当前释放模式也变为单张。新增第六处钩子 0x410D7434。
 - macOS 和 Windows 构建工具的 RAW 预拍说明加入释放模式随菜单库切换（含限制与指南链接）。
 - macOS 构建工具：版本号默认值改为 04.10；此前用旧版本构建过时，不再沿用上次的 04.09。
@@ -33,7 +33,7 @@ Changes since v0.5.2, limited to the RAW pre-capture group; the seven selections
 
 - Ported to the v0.5.2 `patches/` layout. Since v0.5.2 every selection copies up to 0x40BA3000, so the PR's RAW-only copy-boundary change is dropped.
 - The release source list now includes `patches/z8relbank`.
-- Reset photo shooting menu now sets the reset bank's release mode to Single frame (the PR left it unchanged); with Extended menu banks On and the reset bank selected, the live release mode becomes Single frame too. This adds a fifth hook at 0x410D74B0.
+- Reset photo shooting menu now sets the reset bank's release mode to Single frame (the PR left it unchanged). The stock reset also turns Extended menu banks Off; if it was On, the live release mode becomes Single frame too, and the other banks keep theirs. This adds a fifth hook at 0x410D74B0.
 - Loading menu settings from a card now sets all four banks' release modes to Single frame, as the file does not contain them; with Extended menu banks On, the live release mode becomes Single frame too. This adds a sixth hook at 0x410D7434.
 - The RAW pre-capture description in the macOS and Windows builders now covers the release mode per bank, with its limits and a guide link.
 - macOS builder: the version defaults to 04.10, also for users who built with an earlier release, instead of keeping their last 04.09.

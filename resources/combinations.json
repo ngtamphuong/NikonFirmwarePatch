@@ -1101,10 +1101,10 @@
     },
     {
       "offset": "0x89f800",
-      "bytes": 1364,
+      "bytes": 1392,
       "purpose": "release-mode banks: code",
-      "old_sha256": "456986bfd4ef32cb4f7bedfcb8c6859fa1574f7ec98404a8d0fd61290cedc43a",
-      "new_sha256": "469e1dd20ef955bf60e625331dbd25b2c8668a1e7a0c887ea749b12b2a54488f"
+      "old_sha256": "834b357d7d39eea0e0c10d11b2219f6830900756c8044936f5374c9e9490f05a",
+      "new_sha256": "fe5ecb8dcfb5e95ebd050e606ba03b8ee85fa6462b28caaa8d2b07510322bcd2"
     },
     {
       "offset": "0x8f0000",
@@ -1405,7 +1405,7 @@
       "bytes": 4,
       "purpose": "release-mode banks: Load menu settings: every bank's release mode becomes Single frame",
       "old_sha256": "ab106835a1623dd1cd7db678c7c61a0c12fada6dea7fa4921fe5bfc8553cf311",
-      "new_sha256": "2d46dc034b85c6c94c0b151a09724ba826cf736039af0fba5d1664fd369bcadf"
+      "new_sha256": "b417d72743cc4cd9c42e99e8cda77e9f6c39fab2c7eb85faf97db05b83228f21"
     },
     {
       "offset": "0xf774b0",

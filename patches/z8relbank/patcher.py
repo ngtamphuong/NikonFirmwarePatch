@@ -26,10 +26,13 @@ Six one-word hooks (each checked against the stock word):
   H3b 410DDE5C  bl 41012CF0 in the copy function's C-mode check, reached only when the target is the selected bank:
                 restores the copied release mode into the copy's change list (x21 = 0xA0480B15C).
   H4  410D74B0  b 410D79B0, the reset dispatcher 410D7374's tail call for Reset photo shooting menu (reset types
-                9..13 -> bank 0, 0, 1, 2, 3 in w0; its only caller): after the stock reset, the bank's byte is set to
-                Single frame, and with Extended menu banks On and the reset bank selected, the live release mode is set
-                to Single frame through the stock single-setting setter 410D61D0 (queue + the 06000108h rule +
-                commit, under the settings lock that the stock reset has released by then).
+                9..13 -> bank 0, 0, 1, 2, 3 in w0; its only caller).  0200054Bh is the first item of the stock reset
+                list 0x44183208, so resetting any bank also turns Extended menu banks Off, without its rule; the hook
+                therefore reads it before the reset.  After the reset the bank's byte is Single frame.  If Extended
+                menu banks was On, the live release mode (now shared by all banks) is set to Single frame through the
+                stock single-setting setter 410D61D0 (queue + the 06000108h rule + commit, under the settings lock
+                that the stock reset has released by then); when another bank was selected, its live release mode is
+                stored in it first.
   H5  410D7434  bl 410DF358 (w1 = 0), reset type 2 of the dispatcher 410D7374: Load menu settings from the card
                 (NCSET012.bin on either card; both callers of the dispatcher reach it).  The file has no release modes, so
                 after a successful load the bytes of banks A..D are set to Single frame (the global value is kept).
@@ -256,8 +259,20 @@ def code():
 
     # ---- rb_reset (H4): w0 = bank; tail-called by the reset dispatcher; returns the stock reset's result ----
     b.label('rb_reset')
-    size = _prologue(b, 1)
+    size = _prologue(b, 2)
     b.mov_wr(19, 0)
+    b.bl('rb_ext_on')                   # before the reset: the stock reset turns Extended menu banks Off
+    b.mov_wr(21, 0)
+    b.cbz_w(21, 'reset_call')
+    _mov_w32(b, 0, ID_BANK)
+    b.mov_x(1, ZR)
+    b.bl('rb_get')
+    b.cmp_w(0, 19)
+    b.b_cond('eq', 'reset_call')
+    b.mov_x(1, ZR)                      # another bank is selected (w0): store its live release mode first
+    b.bl('rb_save')
+    b.label('reset_call')
+    b.mov_wr(0, 19)
     b.bl(RESET_BANK)
     b.mov_wr(20, 0)
     b.cmp_wi(19, 3)
@@ -266,13 +281,7 @@ def code():
     b.bl('rb_slot')
     b.mov_w(10, SINGLE)
     b.strb_w(10, 9)
-    b.bl('rb_ext_on')
-    b.cbz_w(0, 'reset_out')
-    _mov_w32(b, 0, ID_BANK)
-    b.mov_x(1, ZR)
-    b.bl('rb_get')
-    b.cmp_w(0, 19)
-    b.b_cond('ne', 'reset_out')
+    b.cbz_w(21, 'reset_out')            # Extended menu banks was Off: the live release mode is not the bank's
     _mov_w32(b, 0, ID_MODE)
     b.mov_x(1, ZR)
     b.bl('rb_get')
@@ -282,7 +291,7 @@ def code():
     b.bl(SET_ONE)
     b.label('reset_out')
     b.mov_wr(0, 20)
-    _epilogue(b, 1, size)
+    _epilogue(b, 2, size)
 
     # ---- rb_load (H5): w0 = card, w1 = 0; called by the reset dispatcher under the settings lock ----
     b.label('rb_load')
