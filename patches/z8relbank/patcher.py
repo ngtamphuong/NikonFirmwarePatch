@@ -11,7 +11,7 @@ Storage: padding of settings group 1Eh (storage 0xA03D70A14, saved with the grou
 A..C at 0xA03D732B1..B3 (after the u8 setting 1E53h), D at 0xA03D732B9 and the global value at 0xA03D732BA (after the
 u8 setting 1E55h).  Byte = 0x80 | mode << 4 | kind; 0 = never stored (the release mode is left as it is).
 
-Five one-word hooks (each checked against the stock word):
+Six one-word hooks (each checked against the stock word):
   H1  410DD4D8  bl 41012CF0 in the photo-bank rule 410DD1EC (both callers: the rule dispatcher stub 410E958C and
                 410DF7F8).  The batch get reads {06000108h, 0600010Ah, 06000109h} for the rule's own C-mode check
                 (C15..C120 -> 07000685h and 0700050Eh to their defaults).  The hook saves the live release mode into
@@ -30,6 +30,12 @@ Five one-word hooks (each checked against the stock word):
                 Single frame, and with Extended menu banks On and the reset bank selected, the live release mode is set
                 to Single frame through the stock single-setting setter 410D61D0 (queue + the 06000108h rule +
                 commit, under the settings lock that the stock reset has released by then).
+  H5  410D7434  bl 410DF358 (w1 = 0), reset type 2 of the dispatcher 410D7374: Load menu settings from the card
+                (NCSET012.bin on either card; both callers of the dispatcher reach it).  The file has no release modes, so
+                after a successful load the bytes of banks A..D are set to Single frame (the global value is kept).
+                With Extended menu banks On and the live release mode not Single frame, the live release mode is set
+                to Single frame through 410D61D0; the dispatcher holds the settings lock 0xA047E55C8 here, so the hook
+                releases it around that call and takes it again before returning to the dispatcher's own unlock.
 
 The settings engine runs rules one level deep (dispatcher 410EA70C: queue the request, call its rule; dependents are
 applied without their own rules), so the hook queues each change together with the stock rule's dependents, exactly
@@ -54,6 +60,9 @@ BANK_RULE, EXT_RULE, COPY_BANK = 0x410DD1EC, 0x410DD84C, 0x410DDA64
 RESET_BANK = 0x410D79B0                 # Reset photo shooting menu (w0 = bank 0..3)
 SET_ONE = 0x410D61D0                    # (id, value): set one setting through the engine (lock, rule, commit)
 SINGLE = 0x80                           # stored byte for Single frame (mode 0, kind 0)
+LOAD_FILE = 0x410DF358                  # (card, 0 = load / 1 = check) Load menu settings; returns success in bit 0
+SETTINGS_LOCK = 0xA047E55C8             # the settings engine's lock word
+LOCK, UNLOCK = 0x40D2C674, 0x40D2C660   # (x0 = lock word address)
 
 ID_MODE, ID_KIND = 0x06000108, 0x0600010A
 ID_BANK, ID_EXT = 0x02000546, 0x0200054B
@@ -69,6 +78,7 @@ SITES = {                               # VA: (stock target, link, entry label, 
     0x410D71E0: (COPY_BANK, True, 'rb_copy', 'Copy bank: the release mode is copied with the bank'),
     0x410DDE5C: (BATCH_GET, True, 'rb_copy_select', 'Copy bank into the selected bank: restore the copied release mode'),
     0x410D74B0: (RESET_BANK, False, 'rb_reset', 'Reset photo shooting menu: the bank\'s release mode becomes Single frame'),
+    0x410D7434: (LOAD_FILE, True, 'rb_load', 'Load menu settings: every bank\'s release mode becomes Single frame'),
 }
 
 
@@ -271,6 +281,34 @@ def code():
     b.mov_w(1, 0)
     b.bl(SET_ONE)
     b.label('reset_out')
+    b.mov_wr(0, 20)
+    _epilogue(b, 1, size)
+
+    # ---- rb_load (H5): w0 = card, w1 = 0; called by the reset dispatcher under the settings lock ----
+    b.label('rb_load')
+    size = _prologue(b, 1)
+    b.bl(LOAD_FILE)
+    b.mov_wr(20, 0)
+    b.tbz_w(20, 0, 'load_out')
+    for bank in range(4):
+        b.mov_w(0, bank)
+        b.bl('rb_slot')                 # x9 only
+        b.mov_w(10, SINGLE)
+        b.strb_w(10, 9)
+    b.bl('rb_ext_on')
+    b.cbz_w(0, 'load_out')
+    _mov_w32(b, 0, ID_MODE)
+    b.mov_x(1, ZR)
+    b.bl('rb_get')
+    b.cbz_w(0, 'load_out')              # already Single frame
+    b.mov_x64(0, SETTINGS_LOCK)
+    b.bl(UNLOCK)
+    _mov_w32(b, 0, ID_MODE)
+    b.mov_w(1, 0)
+    b.bl(SET_ONE)
+    b.mov_x64(0, SETTINGS_LOCK)
+    b.bl(LOCK)
+    b.label('load_out')
     b.mov_wr(0, 20)
     _epilogue(b, 1, size)
 
