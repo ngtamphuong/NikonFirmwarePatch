@@ -39,8 +39,8 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，除 Bir
 
 - 两个专用模型都写入固件，不需要存储卡：`BIRDFIND.BIN` 在整个画面中寻找鸟类，取代原厂鸟类模型；`BIRDEXAM.BIN` 放大查看候选对象，判断是否为鸟类，并定位头部和眼部。
 - 找到鸟类后，由模块自己的逻辑决定跟随哪只鸟、对焦框的位置和镜头的目标位置，以及何时显示合焦。
-- 生效条件：照片模式，“拍摄对象侦测”设为“鸟类”，AF 区域为广域（S、L、C1、C2）、3D 跟踪、对象跟踪或自动区域。其他对象、单点和动态区域 AF 以及视频不使用这套逻辑。
-- 模型是按“鸟类”设定替换的，所以在视频和上述以外的 AF 区域中，“鸟类”会使用 `BIRDFIND` 配合原厂逻辑。在一台 Z8 上试用时，视频中的鸟类侦测不如照片模式；没有与 V4 模型对比过。
+- 生效条件：照片模式，“拍摄对象侦测”设为“鸟类”，AF 区域为广域（S、L、C1、C2）、3D 跟踪、对象跟踪或自动区域。其他对象、单点 AF 和视频不使用这套逻辑；动态区域 AF 不侦测任何对象。
+- 模型是按“鸟类”设定替换的，所以在视频和单点 AF（需选择 `single-point`）中，“鸟类”会使用 `BIRDFIND` 配合原厂逻辑；没有与 V4 模型对比过。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；在一台 Z8 上，设为“自动”时视频中的鸟类侦测较弱。
 - 第二加速器没有响应、画面中断或模型校验失败时，模块停用并交还原厂逻辑。
 - 与 `tracking` 同时选择时，鸟类由 Bird AF Boost 处理，其他对象由跟踪调整处理。
 
@@ -101,8 +101,8 @@ The two QDATA files are the animal and vehicle networks the camera uses in photo
 
 - Both of its models are written into the firmware, so no memory card is needed. `BIRDFIND.BIN` looks for birds in the whole picture and takes the place of Nikon's bird model. `BIRDEXAM.BIN` looks closely at a candidate, decides whether it is a bird, and finds its head and eye.
 - Once it has a bird, the module's own logic decides which bird to follow, where the frame goes, where the lens is sent and when focus is confirmed.
-- It works in photo mode with Subject detection set to Birds, in Wide-area (S, L, C1, C2), 3D-tracking, Subject-tracking and Auto-area AF. Other subjects, Single-point and Dynamic-area AF, and video do not use this logic.
-- The model is replaced for the Birds setting as a whole. In video and in the other AF-area modes, Birds therefore uses `BIRDFIND` with Nikon's logic. On one Z8, bird detection in video seemed weaker than in photo mode; it has not been compared with the V4 model.
+- It works in photo mode with Subject detection set to Birds, in Wide-area (S, L, C1, C2), 3D-tracking, Subject-tracking and Auto-area AF. Other subjects, Single-point AF and video do not use this logic. Dynamic-area AF has no subject detection at all.
+- The model is replaced for the Birds setting as a whole. In video and in Single-point AF (with `single-point` selected), Birds therefore uses `BIRDFIND` with Nikon's logic; it has not been compared with the V4 model. To film birds, set Subject detection to Birds: on one Z8, bird detection in video was weaker with Auto.
 - If the second accelerator does not answer, pictures stop coming or the model fails its check, the module steps aside and Nikon's logic takes over.
 - Together with `tracking`, Bird AF Boost handles birds and the tracking adjustments handle the other subjects.
 

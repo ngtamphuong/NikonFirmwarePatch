@@ -7,7 +7,7 @@
 ## 拍摄对象侦测与 AF
 
 - **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
-- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点等不受支持的 AF 区域中，“鸟类”使用它的侦测模型配合原厂逻辑；试用时视频中的鸟类侦测不如照片模式。见[说明](subject-detection.md)。
+- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点 AF 中，“鸟类”使用它的侦测模型配合原厂逻辑。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；设为“自动”时鸟类侦测较弱。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
 
@@ -78,7 +78,7 @@ Applies to the current four-group release, v0.5.9, built from official Nikon Z8 
 ### Subject detection and AF
 
 - **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
-- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in AF-area modes it does not support, such as Single-point; in use, bird detection in video seemed weaker than in photo mode. See [the guide](subject-detection.md#english).
+- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in Single-point AF. To film birds, set Subject detection to Birds; with Auto, bird detection is weaker. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture
 

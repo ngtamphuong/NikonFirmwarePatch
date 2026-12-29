@@ -4,14 +4,14 @@
 
 以下为相对 v0.5.8 的变化。不选 Bird AF Boost 时，固件除“关于NFP”中的工具版本外与 v0.5.8 相同。示例固件版本为 04.18。
 
-- **可选 Bird AF Boost，默认关闭。** 来自 z8-extended：用两个专用模型寻找并确认鸟类，并以自己的逻辑移动对焦框和焦点。用于照片模式，“拍摄对象侦测”设为“鸟类”时。两个模型都写入固件，不需要存储卡。它与鸟类模型（V4）二选一。**已在一台 Z8 上试用：相机启动正常，各类对象均可正常拍摄，鸟类侦测效果很好。**这套逻辑不用于视频，试用时视频中的鸟类侦测不如照片模式。见[说明](docs/subject-detection.md)。
+- **可选 Bird AF Boost，默认关闭。** 来自 z8-extended：用两个专用模型寻找并确认鸟类，并以自己的逻辑移动对焦框和焦点。用于照片模式，“拍摄对象侦测”设为“鸟类”时。两个模型都写入固件，不需要存储卡。它与鸟类模型（V4）二选一。**已在一台 Z8 上试用：相机启动正常，各类对象均可正常拍摄，鸟类侦测效果很好。**这套逻辑不用于视频；拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”，而不是“自动”。见[说明](docs/subject-detection.md)。
 - 已知问题增加：Lightroom 打不开 C120 NEF。见[已知问题](docs/known-issues.md)。
 
 ### English
 
 Changes since v0.5.8. Without Bird AF Boost, the firmware matches v0.5.8 apart from the toolkit version on About NFP. The example firmware version is 04.18.
 
-- **Optional Bird AF Boost, off by default.** From z8-extended: it finds and confirms birds with two dedicated models, and moves the frame and the focus with its own logic, in photo mode with Subject detection set to Birds. Both models are written into the firmware, so no memory card is needed. It cannot be combined with the Birds model (V4). **It has been tried on one Z8: the camera starts and shoots normally with every kind of subject, and bird detection works very well.** Its logic does not run in video, where bird detection seemed weaker than in photo mode. See [the guide](docs/subject-detection.md#english).
+- **Optional Bird AF Boost, off by default.** From z8-extended: it finds and confirms birds with two dedicated models, and moves the frame and the focus with its own logic, in photo mode with Subject detection set to Birds. Both models are written into the firmware, so no memory card is needed. It cannot be combined with the Birds model (V4). **It has been tried on one Z8: the camera starts and shoots normally with every kind of subject, and bird detection works very well.** Its logic does not run in video; to film birds, set Subject detection to Birds rather than Auto. See [the guide](docs/subject-detection.md#english).
 - Known issues now say that Lightroom does not open C120 NEFs. See [Known issues](docs/known-issues.md#english).
 
 ## [v0.5.8](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.8) — 按钮功能：预拍开关与按住时的释放模式 / Button functions: pre-release capture, and release modes while held
