@@ -42,7 +42,7 @@ def main():
     lut=a.output/(prefix+LUT_SUFFIX+'.zip')
     write_zip(lut,prefix+LUT_SUFFIX,{n:git('show','HEAD:'+source) for n,source in LUT_FILES.items()})
     lut_verified=check_lut(lut)
-    with (a.output/'SHA256SUMS.txt').open('x') as f:
+    with (a.output/'SHA256SUMS.txt').open('x', encoding='utf-8') as f:
         for path,result in ((target,verified),(lut,lut_verified)):f.write(result['archive_sha256']+'  '+path.name+'\n')
     print(json.dumps(dict(toolkit=verified,f_lut=lut_verified),indent=2))
 if __name__=='__main__':

@@ -33,7 +33,7 @@ def main():
     raw=args.stock.read_bytes()
     assert hashlib.sha256(raw).hexdigest()=='d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96'
     payload=decode(raw)[581844:82389555]
-    samples=json.loads((ROOT/'docs/data/log-controls.json').read_text())
+    samples=json.loads((ROOT/'docs/data/log-controls.json').read_text(encoding='utf-8'))
     meta=samples['model']
     assert hashlib.sha256(payload).hexdigest()==meta['factory_payload_sha256']
     base=0x40160000
@@ -43,7 +43,7 @@ def main():
     stock_m2=np.frombuffer(payload,dtype='<i2',count=9,offset=0x40456ba).reshape(3,3)/512
     stock_lut=np.frombuffer(payload,dtype='<u2',count=229,offset=0x4041010)/32
     stock_m1=np.array([[986,20,18],[20,975,29],[-2,29,997]])/1024
-    cfg=json.loads((ROOT/'patches/z8log/data.json').read_text())['types']
+    cfg=json.loads((ROOT/'patches/z8log/data.json').read_text(encoding='utf-8'))['types']
     output=E@np.array(meta['y2r'])
     for group,inputs in samples['groups'].items():
         x=np.array(inputs['pre_m1_grid'])

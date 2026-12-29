@@ -5,7 +5,7 @@ from zipfile import ZipFile
 import json, sys
 
 here = Path(__file__).resolve().parent
-deps = json.loads((here/'dependencies.json').read_text())
+deps = json.loads((here/'dependencies.json').read_text(encoding='utf-8'))
 lock = here.parent/'Backend'/'runtime-lock.json'
 
 def checked(folder, key):
@@ -32,7 +32,7 @@ if __name__ == '__main__':
     mode, source, dest = sys.argv[1:]
     files = unpack(Path(source), Path(dest), 'negativeOnly' if mode=='negative' else 'capstone')
     if mode == 'lock':
-        with lock.open('x', newline='\n') as f:
+        with lock.open('x', encoding='utf-8', newline='\n') as f:
             json.dump(files, f, indent=2)
             f.write('\n')
     elif mode != 'negative' and files != json.loads(lock.read_bytes()):

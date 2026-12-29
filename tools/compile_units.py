@@ -27,7 +27,7 @@ def main():
         (a.output/Path(meta['resource']).name).write_bytes(code)
         units[name]=meta
         print(name,len(code),meta['sha256'],flush=True)
-    with (a.output/'compiled.json').open('x') as f:
+    with (a.output/'compiled.json').open('x', encoding='utf-8') as f:
         json.dump(dict(schema=1,units=units),f,indent=2);f.write('\n')
 
 

@@ -28,7 +28,7 @@ def main():
             isolated=temp/'toolkit'
             for n in SOURCE_FILES:
                 target=isolated/n;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((ROOT/n).read_bytes())
-            units=json.loads((ROOT/'resources/compiled.json').read_text())['units']
+            units=json.loads((ROOT/'resources/compiled.json').read_text(encoding='utf-8'))['units']
             with patch('patches.z8patch.compiled.ROOT',isolated):
                 for name,u in units.items():
                     path=isolated/u['resource']

@@ -160,7 +160,7 @@ def render(data,summary,detail,language,font,destination):
     save(fig,'log-slog3-revised-codes')
     # 3: unamplified chromaticity vectors, all 48 patches (including ratio-excluded patches).
     fig,axs=plt.subplots(2,2,figsize=(11.0,11.7));fig.subplots_adjust(left=.09,right=.98,top=.86,bottom=.13,hspace=.23,wspace=.12)
-    cie=np.array(json.loads((DATA/'cie-1931.json').read_text())['values'])[:,1:];loc=cie[:,:2]/cie.sum(1)[:,None];loc=np.vstack([loc,loc[0]])
+    cie=np.array(json.loads((DATA/'cie-1931.json').read_text(encoding='utf-8'))['values'])[:,1:];loc=cie[:,:2]/cie.sum(1)[:,None];loc=np.vstack([loc,loc[0]])
     for row,mode in enumerate(['log3g10','slog3']):
         for col,arm in enumerate(['previous','revised']):
             ax=axs[row,col];ds=list(detail[mode]['K250'][arm].values());p=np.mean([d['normalized'] for d in ds],0)@npm(PRIM[mode]).T;t=np.mean([d['target'] for d in ds],0)@npm(PRIM[mode]).T
@@ -195,11 +195,11 @@ def render(data,summary,detail,language,font,destination):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--check',action='store_true');ap.add_argument('--language',choices=['en','zh','both'],default='both');ap.add_argument('--chinese-font',type=Path);a=ap.parse_args()
-    source=DATA/'log-colour-measured-20261105.json';data=json.loads(source.read_text());summary,detail=calculate(data)
+    source=DATA/'log-colour-measured-20261105.json';data=json.loads(source.read_text(encoding='utf-8'));summary,detail=calculate(data)
     result=dict(data_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),modes=summary)
     path=DATA/'log-colour-measured-summary.json'
     if a.check:
-        assert json.loads(path.read_text())==result;print('Measured data independently recomputed and match saved summary');return
+        assert json.loads(path.read_text(encoding='utf-8'))==result;print('Measured data independently recomputed and match saved summary');return
     path.write_text(json.dumps(result,indent=2)+'\n')
     for language in (['en','zh'] if a.language=='both' else [a.language]):render(data,summary,detail,language,a.chinese_font,ROOT/'docs/images')
     print('Generated four measured figure pairs; original rounded statistics reproduced')

@@ -27,8 +27,8 @@ def compare(video, reference, mode, grey):
 
 
 def compute():
-    samples = json.loads((DATA/'log-camera.json').read_text())
-    controls = json.loads((DATA/'log-controls.json').read_text())
+    samples = json.loads((DATA/'log-camera.json').read_text(encoding='utf-8'))
+    controls = json.loads((DATA/'log-controls.json').read_text(encoding='utf-8'))
     results = {}
     for mode in MODES:
         keys = samples['modes'][mode]['patches']
@@ -171,7 +171,7 @@ def main():
         compact[m]['linear_metrics'] = results[m]['metrics']
     file=DATA/'log-response-summary.json'
     if args.check:
-        assert json.loads(file.read_text())==compact
+        assert json.loads(file.read_text(encoding='utf-8'))==compact
         return
     file.write_text(json.dumps(compact,indent=2)+'\n')
     for zh in [False,True]:render(results,zh,args.chinese_font)

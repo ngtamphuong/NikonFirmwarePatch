@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
 
 HERE = Path(__file__).resolve().parent
 
@@ -59,7 +60,7 @@ def decode(raw):
 def verify_pair(original, candidate, features=None, *, expected_version=None, expected_tag=None, subject_models=None, af_options=None):
     # Trusted published data only: do not accept a candidate's own manifest as its specification.
     requested_features = features is not None
-    source = json.loads((HERE / 'resources/input.json').read_text())
+    source = json.loads((HERE / 'resources/input.json').read_text(encoding='utf-8'))
     need(len(original) == source['bytes'] and sha(original) == source['sha256'],
          'Original must match the official Nikon Z8 C 3.11 SHA-256')
     need(expected_version is not None or expected_tag is None, 'Expected tag requires an expected version')
@@ -104,7 +105,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         need(start not in expected,'Duplicate reviewed patch start')
         expected[start]=e
     # AF options: pinned bytes on top of the feature groups. Single-point AF moves one open-gate hook.
-    layer=json.loads((HERE/'resources/af-layer.json').read_text())
+    layer=json.loads((HERE/'resources/af-layer.json').read_text(encoding='utf-8'))
     need(layer['schema']==1,'Unsupported AF layer catalog')
     found_af=[]
     for name in ('single-point','tracking','bird-boost'):
@@ -136,7 +137,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     spans += [(0xa420c0,0xa420dc),(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
     # Subject-detection networks: each one is Nikon's or the one pinned replacement, and all
     # networks of a subject change together.
-    pinned=json.loads((HERE/'resources/subject-models.json').read_text())
+    pinned=json.loads((HERE/'resources/subject-models.json').read_text(encoding='utf-8'))
     need(pinned['schema']==1,'Unsupported subject model catalog')
     state={}
     for row in pinned['models']:
@@ -169,6 +170,8 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors='backslashreplace')     # consoles without UTF-8, such as GBK
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('original',type=Path)
     ap.add_argument('candidate',type=Path)

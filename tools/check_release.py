@@ -544,7 +544,7 @@ def check_release(path,expected_commit=None):
         need(record['files'][name]=={'bytes':len(raw),'sha256':digest(raw)},'Member digest mismatch: '+name)
     for name in SOURCE_FILES:
         need(files[name]==(ROOT/name).read_bytes(),'Source differs from this checkout: '+name)
-    units=json.loads((ROOT/'resources/compiled.json').read_text())['units']
+    units=json.loads((ROOT/'resources/compiled.json').read_text(encoding='utf-8'))['units']
     need(set(CODE_FILES)=={u['resource'] for u in units.values()},'Code allowlist differs')
     need(record['compiled_units']==units,'Compiler/source provenance mismatch')
     for name,unit in units.items():

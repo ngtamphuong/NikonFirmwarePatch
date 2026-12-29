@@ -323,7 +323,7 @@ def main():
     a = ap.parse_args()
     need(not a.output.exists(), 'Output directory already exists')
     need(not a.notary_profile or a.identity != '-', '--notary-profile requires --identity')
-    spec = json.loads((MACOS / 'runtime.json').read_text())
+    spec = json.loads((MACOS / 'runtime.json').read_text(encoding='utf-8'))
     verified = check_release(a.toolkit_zip)
     python_tgz = fetch(spec['python'], a.python_archive, a.cache)
     wheel = fetch(spec['capstone'], a.capstone_wheel, a.cache)

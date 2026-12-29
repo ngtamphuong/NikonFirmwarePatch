@@ -43,7 +43,7 @@ def main():
             if key not in lookup:lookup[key]=len(catalog);catalog.append(row)
             ids.append(lookup[key])
         profile['patches']=ids
-    with a.output.open('x') as f:
+    with a.output.open('x', encoding='utf-8') as f:
         f.write(format_catalog(dict(schema=2,scope='Pinned feature-byte recipes; independent validation and camera coverage are documented separately.',profiles=profiles,patches=catalog)))
 
 if __name__=='__main__':main()

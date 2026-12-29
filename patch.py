@@ -14,6 +14,8 @@ from patches.z8subject.patcher import MODELS, SUBJECTS, rows_for
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(errors='backslashreplace')     # consoles without UTF-8, such as GBK
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('firmware', type=Path, help='User-supplied complete Z8 firmware .bin')
     ap.add_argument('--check', action='store_true', help='Read-only input compatibility and integrity check')
@@ -77,7 +79,7 @@ def main():
     release=root/'release-manifest.json'
     provenance={'source_commit':None, 'source_tree_clean':None}
     if release.is_file():
-        record=json.loads(release.read_text())
+        record=json.loads(release.read_text(encoding='utf-8'))
         provenance.update(source_commit=record['source_commit'], release_tag=record['tag'], release_manifest_sha256=sha(release.read_bytes()))
     else:
         try:
@@ -114,9 +116,9 @@ def main():
         os.fsync(f.fileno())
     require(sha((a.output / name).read_bytes()) == report['output_sha256'], 'Output readback mismatch')
     require(sha(a.firmware.read_bytes()) == package.sha256, 'Input changed during build')
-    with (a.output / 'SHA256SUMS.txt').open('x') as f:
+    with (a.output / 'SHA256SUMS.txt').open('x', encoding='utf-8') as f:
         f.write(report['output_sha256'] + '  ' + name + '\n')
-    with (a.output / 'manifest.json').open('x') as f:
+    with (a.output / 'manifest.json').open('x', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write('\n')
     print(json.dumps(dict(status=report['status'], output=str(a.output / name), sha256=report['output_sha256'],

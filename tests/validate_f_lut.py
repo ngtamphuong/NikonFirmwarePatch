@@ -59,7 +59,7 @@ def stats(v):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--lut',type=Path,default=ROOT/'luts/RWG_Log3G10_F_v1_65.cube');p.add_argument('--report',type=Path);a=p.parse_args()
-    n,rows=read_cube(a.lut);manifest=json.loads(a.lut.with_suffix('.json').read_text())
+    n,rows=read_cube(a.lut);manifest=json.loads(a.lut.with_suffix('.json').read_text(encoding='utf-8'))
     digest=hashlib.sha256(a.lut.read_bytes()).hexdigest();assert digest==manifest['sha256'] and a.lut.stat().st_size==manifest['bytes']
     worst=0
     for idx,row in enumerate(rows):
@@ -67,7 +67,7 @@ def main():
         error=max(abs(v-w) for v,w in zip(row,reference(c)));worst=max(worst,error)
     assert worst<5.01e-7,(worst,'node or channel ordering error')
     for k in range(n):assert max(abs(v-k/(n-1)) for v in rows[k*(1+n+n*n)])<5.01e-7
-    sample_file=ROOT/'docs/data/log-colour-samples.json';data=json.loads(sample_file.read_text())
+    sample_file=ROOT/'docs/data/log-colour-samples.json';data=json.loads(sample_file.read_text(encoding='utf-8'))
     code_errors=[];colour_errors=[];node_errors=[]
     for row in data['log3g10']['samples']:
         c=tuple(log(v) for v in row['reference_linear_rwg']);assert all(0<=v<=1 for v in c)

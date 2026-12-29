@@ -109,7 +109,7 @@ def main():
             need(r.returncode==0,r.stderr)
             got=(out/'Z_8_0000.bin').read_bytes();need(got==packet,'CLI output differs')
             need({p.name for p in out.iterdir()}=={'Z_8_0000.bin','manifest.json','SHA256SUMS.txt'},'Unexpected CLI output')
-            manifest=json.loads((out/'manifest.json').read_text())
+            manifest=json.loads((out/'manifest.json').read_text(encoding='utf-8'))
             need(not manifest['capture_control']['diagnostic_footer'] and not manifest['capture_control']['configuration_required'],'Public capture options')
             need(manifest['capture_control']['modes']=={'C15':{'history_ceiling':30,'areas':['FX','DX']},'C30':{'history_ceiling':30,'areas':['FX','DX']},
                                                          'C60':{'history_ceiling':60,'areas':['DX']},'C120':{'history_ceiling':120,'areas':['FX']}},'Pre-capture mode summary')

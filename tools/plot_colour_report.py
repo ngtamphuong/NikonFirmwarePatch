@@ -26,7 +26,7 @@ def adobe_reference_xy():
     """Virtual basis coordinates of one published XYZ -> camera calibration matrix.
     This reference has no assigned 4000 K condition and is not an encoding gamut.
     """
-    d=json.loads((DATA/'adobe-z8-matrix.json').read_text())
+    d=json.loads((DATA/'adobe-z8-matrix.json').read_text(encoding='utf-8'))
     camera_to_xyz=np.linalg.inv(np.array(d['xyz_to_camera_integer'],float)/d['divisor'])
     return (camera_to_xyz[:2]/camera_to_xyz.sum(axis=0)).T
 def slog_decode(c):
@@ -139,7 +139,7 @@ def render(data,xyz,errors,rwg,summary,language="en",chinese_font=None):
         else:
             zhfont=font_manager.FontProperties(family=['Noto Sans CJK SC','Microsoft YaHei','Hiragino Sans GB','PingFang SC','SimHei'])
         font_manager.findfont(zhfont,fallback_to_default=False)
-    cie=json.loads((DATA/'cie-1931.json').read_text());values=np.array(cie['values']);locus=xy(values[:,1:]);locus=np.vstack([locus,locus[0]])
+    cie=json.loads((DATA/'cie-1931.json').read_text(encoding='utf-8'));values=np.array(cie['values']);locus=xy(values[:,1:]);locus=np.vstack([locus,locus[0]])
     def save(fig,name):
         if language=='zh':
             from matplotlib.text import Text
@@ -232,10 +232,10 @@ def render(data,xyz,errors,rwg,summary,language="en",chinese_font=None):
     save(fig,'log-rwg-conditions.png')
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true',help='Recompute numerical summary only');p.add_argument('--language',choices=['en','zh','both'],default='both');p.add_argument('--chinese-font',type=Path);a=p.parse_args()
-    data=json.loads((DATA/'log-colour-samples.json').read_text());xyz,errors,rwg,summary=calculate(data)
+    data=json.loads((DATA/'log-colour-samples.json').read_text(encoding='utf-8'));xyz,errors,rwg,summary=calculate(data)
     summary['data_sha256']=hashlib.sha256((DATA/'log-colour-samples.json').read_bytes()).hexdigest()
     if a.check:
-        old=json.loads((DATA/'log-colour-summary.json').read_text());assert old==summary;print('Numerical report data match the saved summary');return
+        old=json.loads((DATA/'log-colour-summary.json').read_text(encoding='utf-8'));assert old==summary;print('Numerical report data match the saved summary');return
     (DATA/'log-colour-summary.json').write_text(json.dumps(summary,indent=2)+'\n');
     for language in (['en','zh'] if a.language=='both' else [a.language]):render(data,xyz,errors,rwg,summary,language,a.chinese_font)
     print(json.dumps(summary,indent=2))

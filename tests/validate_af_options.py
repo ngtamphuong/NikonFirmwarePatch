@@ -27,7 +27,7 @@ def check(job):
     need(refused(lambda:verify_pair(original,packet,names,af_options=wrong)),'Accepted wrong claim: '+label)
     rows.append(dict(test=label+': wrong claim',result='REJECTED'))
     if names==['video-recording'] and len(options)>=2:
-        layer=json.loads((ROOT/'resources/af-layer.json').read_text())['options']
+        layer=json.loads((ROOT/'resources/af-layer.json').read_text(encoding='utf-8'))['options']
         if 'bird-boost' in options:      # first, middle and last byte of every edit of the boost
             spans=[(int(e['offset'],16),e['bytes']) for e in layer['bird-boost-tracking']]
             places=sorted({at+k for at,n in spans for k in (0,n//2,n-1)})
