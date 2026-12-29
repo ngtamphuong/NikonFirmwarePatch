@@ -32,6 +32,26 @@ v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调�
 
 基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。已在 Z8 上测试：各档之间的调用、C 档与单张／低速／高速连拍互相调用、RAW 与 RAW＋JPEG 文件、多重曝光／HDR 合成／间隔拍摄时不切换、“保存当前设定”，以及菜单设定的保存与载入。v0.5.6 的菜单和图标也已在 Z8 上测试。
 
+### 用一个按钮开关预拍
+
+v0.5.8 起，“自定义控制(拍摄)”（自定义设定 f2）的功能列表中，在“照片闪烁消减”之后增加“预拍开关”。每按一次按钮，“预拍连拍”在“关闭”和上次使用的时长之间切换；从未用过时为 1 秒。菜单和 i 菜单中的“预拍选项”同步改变。可指定的按钮与“照片闪烁消减”相同。
+
+- 半按或全按快门时按下按钮无效；视频模式下该按钮不起作用。
+- “释放后连拍”不受影响。
+- 换用其他固件时，该按钮在照片模式下不起作用，请重新指定。
+- 已在一台 Z8 上测试可用。
+
+### 按住按钮时切换释放模式
+
+v0.5.8 起，同一功能列表中，在“重新调用拍摄功能(保持)”之后增加“高速连拍 H”“高速连拍 C30”“高速连拍 C60”和“高速连拍 C120”。按住按钮期间，相机使用该释放模式；松开后恢复原来的释放模式。其他设定不变，“重新调用拍摄功能”中保存的内容也不受影响。
+
+- 只列在原厂允许指定“重新调用拍摄功能”的按钮中。
+- “高速连拍 H”使用“连拍速度”中设定的速度。C30、C60 和 C120 的预拍、图像品质和尺寸与直接选择该档时相同。
+- 与“重新调用拍摄功能”相同：多重曝光或 HDR 合成开启，或间隔拍摄等定时拍摄进行中时不切换；连拍期间松开按钮，本次连拍仍按该模式继续；其他重新调用功能生效时，按钮无效。
+- 竖拍手柄按钮设为“与AF-ON按钮相同”时，不会跟随这四项；请直接指定给该按钮。
+- 换用其他固件时，该按钮不起作用，请重新指定。
+- 已在一台 Z8 上测试可用。
+
 ### 机内单张处理
 
 新拍的预拍 NEF 可在“润饰 › NEF (RAW) 处理”中进行单张处理。C120 拍摄只需预拍组，机内处理还需安装照片工具。该档输出固定为 S（4128×2752），L 和 M 置灰。切回普通 NEF 时，仍使用先前选定的尺寸。旧版预拍文件请在电脑上处理。
@@ -92,6 +112,26 @@ Since v0.5.5, Release mode in Recall shooting functions and Recall shooting func
 - On other firmware a stored C mode has no effect: the release mode stays as it is, and the menu shows Single frame.
 
 Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Tested on a Z8: recalls between C modes and in both directions between C modes and Single frame, Continuous L and H; RAW and RAW+JPEG files; no change during multiple exposure, HDR overlay and interval timer shooting; Save current settings; saving and loading menu settings. The v0.5.6 menu and icons were tested on a Z8 too.
+
+### Switching pre-release capture with one button
+
+Since v0.5.8, the list of functions in Custom controls (shooting) (Custom settings f2) has Toggle Pre-Release Capture after Photo flicker reduction. Each press switches Pre-release burst between off and the length used last, or 1 s if none has been used. Pre-Release Capture options in the menu and the i menu change with it. The same buttons are offered as for Photo flicker reduction.
+
+- Pressing the button does nothing while the shutter-release button is pressed half-way or fully, or in video mode.
+- Post-release burst does not change.
+- On other firmware the button does nothing in photo mode; assign it again.
+- Tested on one Z8; it works.
+
+### Release mode while a button is held
+
+Since v0.5.8, the same list of functions has High-speed burst H, High-speed burst C30, High-speed burst C60 and High-speed burst C120 after Recall shooting functions (hold). The camera uses that release mode while the button is held and returns to the previous one when it is released. Other settings do not change, and neither does what is saved in Recall shooting functions.
+
+- They are listed only for the buttons to which the stock camera lets you assign Recall shooting functions.
+- High-speed burst H uses the speed set for Continuous high-speed in Continuous shooting speed. Pre-capture, image quality and size at C30, C60 and C120 are the same as when the mode is selected directly.
+- As with Recall shooting functions: the mode does not change while multiple exposure or HDR overlay is on, or while interval timer or similar timed shooting is running; if the button is released during a burst, that burst continues in the same mode; the button does nothing while another recall is active.
+- A vertical grip button set to Same as AF-ON button does not follow these four; assign them to that button directly.
+- On other firmware the button does nothing; assign it again.
+- Works on a Z8.
 
 ### Processing one image on the camera
 

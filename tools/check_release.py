@@ -226,6 +226,8 @@ SOURCE_FILES=(
     'patches/z8quality/patcher.py',
     'patches/z8quality/prores-icons.json',
     'patches/z8quality/src/hooks.S',
+    'patches/z8prebtn/__init__.py',
+    'patches/z8prebtn/patcher.py',
     'patches/z8relbank/__init__.py',
     'patches/z8relbank/patcher.py',
     'patches/z8rsf/__init__.py',

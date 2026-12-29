@@ -1,5 +1,19 @@
 # 更新日志 / Changelog
 
+## [v0.5.8](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.8) — 按钮功能：预拍开关与按住时的释放模式 / Button functions: pre-release capture, and release modes while held
+
+以下为相对 v0.5.7 的变化，只涉及 RAW 预拍组；不含 `raw-precapture` 的组合除“关于NFP”中的工具版本外与 v0.5.7 相同。示例固件版本为 04.17。**两项功能均已在一台 Z8 上测试可用。**
+
+- **按住按钮时使用高速连拍、C30、C60 或 C120。** “自定义控制(拍摄)”的功能列表增加“高速连拍 H”“高速连拍 C30”“高速连拍 C60”和“高速连拍 C120”；松开按钮后恢复原来的释放模式，其他设定不变。见[说明](docs/raw-precapture.md)。
+- **预拍开关可指定给按钮。** “自定义控制(拍摄)”的功能列表增加“预拍开关”。每按一次按钮，预拍连拍在“关闭”和上次使用的时长之间切换。新功能的名称已译成相机的全部语言，未经母语者审阅。见[说明](docs/raw-precapture.md)。
+
+### English
+
+Changes since v0.5.7, in RAW Pre-capture only; selections without `raw-precapture` match v0.5.7 apart from the toolkit version on About NFP. The example firmware version is 04.17. **Both functions work on a Z8.**
+
+- **Continuous high-speed, C30, C60 or C120 while a button is held.** The list of functions in Custom controls (shooting) has High-speed burst H, High-speed burst C30, High-speed burst C60 and High-speed burst C120. Releasing the button returns to the previous release mode; other settings do not change. See [the guide](docs/raw-precapture.md#english).
+- **Pre-release capture can be switched with a button.** The list of functions in Custom controls (shooting) has Toggle Pre-Release Capture. Each press switches Pre-release burst between off and the length used last. The names of the new functions are translated into every camera language; native speakers have not reviewed them. See [the guide](docs/raw-precapture.md#english).
+
 ## [v0.5.7](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.7) — 拍摄对象侦测模型与 AF 选项 / Subject-detection models and AF options
 
 以下为相对 v0.5.6 的变化。除移除像素变化合成、菜单文字和“关于NFP”中的工具版本外，四组功能与 v0.5.6 相同。示例固件版本为 04.14。**侦测模型、单点 AF 侦测和跟踪调整已在一台 Z8 上测试可用；鸟类的效果不如人物。**

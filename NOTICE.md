@@ -14,7 +14,7 @@ When distributing covered code, retain applicable copyright, license and warrant
 
 We recommend listing the upstream author, version, date and main changes in a README, release note or About page. For screenshots, illustrations and animations, credit the source in the caption or asset list and identify any edits. These examples supplement the applicable license for each work.
 
-> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.7，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
+> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.8，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
 >
 > Image adapted from [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) by Xinmiao Zhao and contributors. Original file and license 〈link〉. Changes by 〈name〉, 〈date〉, 〈description〉.
 

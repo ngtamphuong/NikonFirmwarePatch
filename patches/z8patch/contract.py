@@ -107,7 +107,7 @@ def verify_about(old, new, selected=None):
     for ident in (3266,3268,3271,3272,3273,3274,3275,3276):
         classes[ident] = 7
     classes[3277] = 14
-    need(new[0x30aa3cc:0x30aa3cc+3283] == classes+bytes(4), 'string font classes')
+    need(new[0x30aa3cc:0x30aa3cc+3288] == classes+bytes(9), 'string font classes')
     fonts = read('18Q', 0x42ad70f8)
     need(fonts == struct.unpack_from('<18Q', old, 0x29770f8), 'font table pointers')
     for index, address in enumerate(fonts):
@@ -162,7 +162,7 @@ def verify_contract(old,new,features):
             (3153,3161,framing),(3161,3217,quality),(3217,3225,log),(3225,3234,framing),(3234,3238,photo),(3238,3250,photo),(3250,3251,photo),(3251,3263,photo)]
     selected = (framing, log, photo, raw, raw)
     verify_about(old, new, selected)
-    entries=3283 if raw else 3279     # the three strings of the recall release-mode pages come last
+    entries=3288 if raw else 3279     # last: three strings of the recall release-mode pages, five button functions
     tables=STRING_TABLES_PHOTO if photo else STRING_TABLES
     for language in range(36):
         table=read(new,'<Q',0x311C5A0+8*language)[0]
@@ -197,13 +197,15 @@ def verify_contract(old,new,features):
         if raw:
             fps = [new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le') for i in (0x722,0x979,3280,3281)]
             need(fps == [fps[1].replace('30',n) for n in ('15','30','60','120')] and offsets[3280] > offsets[3279]
-                 and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3282] <= tables, 'recall release-mode strings')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.7',
+                 and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3287] <= tables, 'recall release-mode strings')
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.8',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')
         added = {}
-        if raw: added[3279] = row[translations.HIGH_SPEED]
+        if raw:
+            added[3279] = row[translations.HIGH_SPEED]
+            added.update(enumerate(translations.functions(language), 3282))
         if photo: added.update({3236:row[translations.SDR_FORMAT], 3250:row[translations.UNCROPPED]})
         if log and language in translations.LOG_SETTINGS: added[3218] = translations.LOG_SETTINGS[language]
         if framing and language in translations.DESQUEEZE: added[3153] = translations.DESQUEEZE[language]
@@ -234,6 +236,26 @@ def verify_contract(old,new,features):
     for at,size in ((0x42B0A5E0,24),(0x42B0A600,40),(0x40516090,4),(0x40516100,4),(0x405131AC,4),(0x405131B4,4)):
         need((new[at-0x40160000:at-0x40160000+size]!=old[at-0x40160000:at-0x40160000+size])==raw,
              'recall release-mode speed icons')
+    # New functions for a button: pre-release capture on/off after row 42 of the function list of f2, release modes while
+    # held after row 48; the stock rows keep their order around them.
+    at=0x4B13000+0xA028BB810-0xA02808000
+    rows,events,count=read(new,'<QQH',at+16)
+    for va in (0x40D3E6D8,0x40D4419C,0x40D35674,0x40D3E2D8,0x4101553C,0x40ECF0C4,0x40ECF120,0x40534358,0x405352C8,0x405357CC,0x40535A54,0x40535ACC,0x40537E38):
+        need((new[va-base:va-base+4]!=old[va-base:va-base+4])==raw,'button function hook ownership')
+    need(new[0x42B0E920-base:0x42B0F090-base]==old[0x42B0E920-base:0x42B0F090-base],'stock function records')
+    need(new[0x42AB9668-base:0x42AB9A70-base]==old[0x42AB9668-base:0x42AB9A70-base],'stock role to action tables')
+    if raw:
+        added={43:(3282,0x9F4,0x271,0x160C,0x3370),50:(3283,0xFFFF,0xFFFF,0x574,0x3CB0),51:(3284,0xFFFF,0xFFFF,0xA53,0x3CB3),
+               52:(3285,0xFFFF,0xFFFF,0x172A,0x2C49),53:(3286,0xFFFF,0xFFFF,0xA54,0x2EC8)}
+        need((rows,count)==(0x409FC000,124) and events==rows+44*124,'function list')
+        listed=[new[rows-base+44*i:rows-base+44*i+44] for i in range(124)]
+        need(b''.join(r for i,r in enumerate(listed) if i not in added)==old[0x43ABB300-base:0x43ABB300-base+44*119],'function list: stock rows')
+        for i,(title,text,group,icon,item) in added.items():
+            need(struct.unpack('<11I',listed[i])==(title,text,group,0,0x101001,icon,item,0xD,0xFFFFFFFF,0xFFFFFFFF,2),'function list: new rows')
+        tables,stock=read(new,'<124Q',events-base),read(old,'<119Q',0x43ABC778-base)
+        need(tuple(t for i,t in enumerate(tables) if i not in added)==stock and {tables[i] for i in added}=={stock[41]},'function list: events')
+    else:
+        need(new[at:at+80]==old[at:at+80] and not any(new[0x409FC000-base:0x409FE000-base]),'stock function list')
     need(not any(new[0x409FE000-base:0x409FF000-base]),'pre-capture private page initialized')
     for va in (0x40EC8D24,0x40EC8D28,0x406C2304,0x410B7C64):
         at = va-base

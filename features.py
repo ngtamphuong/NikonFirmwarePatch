@@ -139,6 +139,10 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         require(0x409F0000+len(code)<=RSF_DATA,'Pre-capture code reaches the recall release-mode pages')
         rsf=rsf_edits(eg,strings)
         for e in rsf:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+        from patches.z8prebtn.patcher import edits as pre_edits, AT as PRE_AT
+        pre=pre_edits(eg,strings)
+        for e in pre:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+        detail['button-functions']=dict(edits=len(pre),at=hex(PRE_AT),bytes=len(pre[0]['new']))
         detail['recall-release-modes']=dict(edits=len(rsf),code_at=hex(RSF_AT),code_bytes=len(rsf[0]['new']))
         detail['release-mode-banks']=dict(edits=len(rb),code_at=hex(RB_AT),code_bytes=len(rb[0]['new']))
     if photo:

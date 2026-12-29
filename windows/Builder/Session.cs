@@ -33,7 +33,7 @@ internal sealed class Session
     public Inspection? Facts { get; set; }
     public Request? Frozen { get; private set; }
     public bool ToolkitOk => Kit != null;
-    public string Version { get; set; } = "04.14";
+    public string Version { get; set; } = "04.17";
     public string Tag { get; set; } = "p0";
     public string Folder { get; set; } = "";
     public bool Advanced { get; set; }

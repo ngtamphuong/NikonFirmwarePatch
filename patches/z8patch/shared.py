@@ -35,9 +35,10 @@ class Strings:
 
     def add_tail(self, name, translations):
         count=len(translations[0])
-        require(not self.tail and len(translations)==36 and all(len(t)==count and all(t) for t in translations),'String tail shape')
-        self.tail=translations
-        return list(range(TAIL_FIRST,TAIL_FIRST+count))
+        require(len(translations)==36 and all(len(t)==count and all(t) for t in translations),'String tail shape')
+        first=TAIL_FIRST+(len(self.tail[0]) if self.tail else 0)
+        self.tail=[[*old,*new] for old,new in zip(self.tail or [[]]*36,translations)]
+        return list(range(first,first+count))
 
     def emit(self,img):
         if not self.groups:

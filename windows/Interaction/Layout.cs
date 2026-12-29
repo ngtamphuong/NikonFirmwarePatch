@@ -70,7 +70,7 @@ internal static partial class Program
             var info=new ProcessStartInfo(Path.Combine(Candidate,"Z8.Builder.exe")){UseShellExecute=false};
             using var app=Process.Start(info)!;
             try{
-                await Wait(()=>{app.Refresh();return app.MainWindowHandle!=0 && app.MainWindowTitle.Contains("v0.5.7");},"startup");
+                await Wait(()=>{app.Refresh();return app.MainWindowHandle!=0 && app.MainWindowTitle.Contains("v0.5.8");},"startup");
                 var root=AutomationElement.FromHandle(app.MainWindowHandle);
                 AutomationElement Find(string id)=>root.FindFirst(TreeScope.Descendants,
                     new PropertyCondition(AutomationElement.AutomationIdProperty,id))??throw new Exception("missing "+id);

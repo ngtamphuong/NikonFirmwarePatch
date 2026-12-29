@@ -45,7 +45,7 @@ z8-extended 的 Bird AF Boost（存储卡上的 `BIRDFIND` 和 `BIRDEXAM`）**�
 ```sh
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture \
   --subject-models people animals birds vehicles airplanes --af-options single-point tracking \
-  --version 04.14 --tag p0 --output build/af
+  --version 04.17 --tag p0 --output build/af
 ```
 
 ## English
