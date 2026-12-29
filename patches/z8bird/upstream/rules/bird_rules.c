@@ -14,7 +14,8 @@ static int body(int cls) { return cls == 0 || cls >= 4; }
 static int eye(int cls) { return cls == 2 || cls == 3; }
 static struct bird_thing *held(struct bird *s) { return s->obj < 0 ? 0 : s->pool + s->obj; }
 static struct bird_thing *cand(struct bird *s, int i) { return s->pool + s->cand[i]; }
-static double long_of(const struct bird_thing *o) { return max2(o->w, o->h / 1.5); }
+static double aspect(const struct bird *s) { return (double)s->fw / s->fh; }
+static double long_of(const struct bird *s, const struct bird_thing *o) { return max2(o->w, o->h / aspect(s)); }
 static int proven(const struct bird_thing *o) { return o->yes >= SURE_LOOKS; }
 static int out_of_sight(const struct bird *s, const struct bird_thing *o, double ms) { return s->ms - o->seen >= ms; }
 static int age(const struct bird *s, const struct bird_thing *q) { return q->at_t ? imin(s->t - q->at_t, 6) : 0; }          /* steps since its place was known */
@@ -97,13 +98,14 @@ static void again(struct bird *s, struct bird_thing *q, const struct bird_hit *h
 /* ---- how well a hit fits ---- */
 
 /* How badly a box fits the held bird: off its place or its path, and its size against the mean. */
-static double odd(const struct bird_thing *o, struct bird_box b)
+static double odd(const struct bird *s, const struct bird_thing *o, struct bird_box b)
 {
-    double l = max2(max2(ext(o->b), long_of(o)), .01), n = o->miss + 1, u = o->v.x * n, v = o->v.y * n;
+    const double asp = aspect(s);
+    double l = max2(max2(ext(o->b, asp), long_of(s, o)), .01), n = o->miss + 1, u = o->v.x * n, v = o->v.y * n;
     struct bird_point m = mid(b), a = mid(o->b);
     double x = m.x - a.x, y = m.y - a.y;
 
-    return min2(hyp(x, y / 1.5), hyp(x - u, (y - v) / 1.5) + PATH * hyp(u, v / 1.5)) / l + fold(ext(b), l);
+    return min2(hyp(x, y / asp), hyp(x - u, (y - v) / asp) + PATH * hyp(u, v / asp)) / l + fold(ext(b, asp), l);
 }
 
 /*
@@ -113,8 +115,9 @@ static double odd(const struct bird_thing *o, struct bird_box b)
  * another place where the image tracker has just seen the bird go: it counts
  * once two looks in a row have not shown the bird itself.
  */
-static const struct bird_hit *body_of(const struct bird_thing *o, const struct bird_hit *d, int n, const double *keep)
+static const struct bird_hit *body_of(const struct bird *s, const struct bird_thing *o, const struct bird_hit *d, int n, const double *keep)
 {
+    const double asp = aspect(s);
     const int sure = o->miss < LEAP;
     const double most = sure && o->followed ? TIE : FITS;
     const struct bird_hit *best = 0;
@@ -122,7 +125,7 @@ static const struct bird_hit *body_of(const struct bird_thing *o, const struct b
 
     for (int i = 0; i < n; i++) {
         const struct bird_hit *h = d + i;
-        const double e = odd(o, h->b), v = e - .0005 * h->score, r = ext(h->b) / max2(long_of(o), 1e-3);
+        const double e = odd(s, o, h->b), v = e - .0005 * h->score, r = ext(h->b, asp) / max2(long_of(s, o), 1e-3);
 
         if (!h->out && body(h->cls) && e < most && (!sure || (1 / ALIKE < r && r < ALIKE)) && (!keep || h->score >= keep[h->cls] || iou(h->b, o->b) >= .4) && (!best || v < key)) {
             best = h;
@@ -132,29 +135,36 @@ static const struct bird_hit *body_of(const struct bird_thing *o, const struct b
     return best;
 }
 
-static int near_bird(const struct bird_thing *o, const struct bird_hit *d, double least)
+static int near_bird(const struct bird *s, const struct bird_thing *o, const struct bird_hit *d, double least)
 {
-    return iou(d->b, o->b) >= .33 || odd(o, d->b) < least || (d->cls == 1 && within(o->b, mid(d->b)));
+    return iou(d->b, o->b) >= .33 || odd(s, o, d->b) < least || (d->cls == 1 && within(o->b, mid(d->b)));
 }
 
 /* A place that the focus has tried. */
-static int on_place(struct bird_box b, struct bird_box x) { return dist(x, b) / max2(max2(ext(x), ext(b)), 1e-4) + fold(ext(b), max2(ext(x), 1e-4)) < .6; }
+static int on_place(const struct bird *s, struct bird_box b, struct bird_box x)
+{
+    const double asp = aspect(s);
+
+    return dist(x, b, asp) / max2(max2(ext(x, asp), ext(b, asp)), 1e-4) + fold(ext(b, asp), max2(ext(x, asp), 1e-4)) < .6;
+}
 
 static struct bird_thing *first_same(struct bird *s, struct bird_box b)
 {
+    const double asp = aspect(s);
+
     for (int i = 0; i < s->ncand; i++)
-        if (same_place(cand(s, i)->b, b))
+        if (same_place(cand(s, i)->b, b, asp))
             return cand(s, i);
     return 0;
 }
 
 /* The box ends at a border of the look that is none of the picture: the bird goes on outside. */
-static int cut_off(struct bird_box b, struct bird_view w)
+static int cut_off(struct bird_box b, struct bird_view w, double h)
 {
-    double e = .012 * w.width;
+    double ex = .012 * w.width, ey = .012 * h;
 
-    return (b.x0 < w.x + e && w.x > .01) || (b.x1 > w.x + w.width - e && w.x + w.width < .99)
-        || (b.y0 < w.y + e && w.y > .01) || (b.y1 > w.y + w.width - e && w.y + w.width < .99);
+    return (b.x0 < w.x + ex && w.x > .01) || (b.x1 > w.x + w.width - ex && w.x + w.width < .99)
+        || (b.y0 < w.y + ey && w.y > .01) || (b.y1 > w.y + h - ey && w.y + h < .99);
 }
 
 /* A head that touches a body of the same look, one that may start a candidate itself. */
@@ -203,9 +213,9 @@ static void moved(struct bird *s, struct bird_thing *q)
 }
 
 /* The box is that of the held bird; one that looks different or stands elsewhere has to prove itself again.  What the image tracker did not see of its way gives its speed; a whole box gives its size, slowly, for wings open and close. */
-static void takes(struct bird_thing *o, struct bird_box b, int whole)
+static void takes(const struct bird *s, struct bird_thing *o, struct bird_box b, int whole)
 {
-    if (odd(o, b) > TIE)
+    if (odd(s, o, b) > TIE)
         o->rates = o->yes = o->certain = 0;
     speed(&o->v, mid(o->b), mid(b), o->miss + 1);
     o->b = b;
@@ -261,12 +271,12 @@ static void lock(struct bird *s, struct bird_thing *q)
 
 /* ---- the head ---- */
 
-static struct bird_point on_bird(struct bird_box b, struct bird_box bird, double l)
+static struct bird_point on_bird(const struct bird *s, struct bird_box b, struct bird_box bird, double l)
 {
     struct bird_point m = mid(b), a = mid(bird);
 
     l = max2(l, 1e-3);
-    return (struct bird_point){ (m.x - a.x) / l, (m.y - a.y) / 1.5 / l };
+    return (struct bird_point){ (m.x - a.x) / l, (m.y - a.y) / aspect(s) / l };
 }
 
 static double apart(struct bird_point a, struct bird_point b) { return hyp(a.x - b.x, a.y - b.y); }
@@ -306,8 +316,9 @@ static double speaks(const struct bird_hit *h, const struct bird_hit *d, int n, 
  */
 static void find_head(struct bird *s, struct bird_thing *o, const struct bird_hit *d, int n, int by)
 {
-    const double l = max2(long_of(o), 1e-3);
-    const struct bird_point carried = fresh(s, o->headed) ? on_bird(o->head, o->b, l) : o->skull;
+    const double asp = aspect(s);
+    const double l = max2(long_of(s, o), 1e-3);
+    const struct bird_point carried = fresh(s, o->headed) ? on_bird(s, o->head, o->b, l) : o->skull;
     const struct bird_hit *is = 0, *rival = 0, *e = 0;
     struct bird_point at = o->skull, to = at;
     double one = 0, other = 0;
@@ -315,8 +326,8 @@ static void find_head(struct bird *s, struct bird_thing *o, const struct bird_hi
 
     for (int i = 0; i < n; i++) {
         const struct bird_hit *h = d + i;
-        const struct bird_point a = on_bird(h->b, o->b, l);
-        const double r = ext(h->b) / l;
+        const struct bird_point a = on_bird(s, h->b, o->b, l);
+        const double r = ext(h->b, asp) / l;
         double w;
 
         if (h->cls != 1 || h->score < HEAD_KEEP || r > .75 || !has(o->b, mid(h->b), .15))
@@ -374,9 +385,9 @@ static void find_head(struct bird *s, struct bird_thing *o, const struct bird_hi
 
 /* ---- where the finder looks ---- */
 
-static double limit(double z, const struct bird_thing *o)
+static double limit(const struct bird *s, double z, const struct bird_thing *o)
 {
-    return min2(z, max2(1 / max2((o->w * 384 + 48) / 384, (o->h * 256 + 48) / 256), 1));
+    return min2(z, max2(1 / max2((o->w * s->fw + 48) / s->fw, (o->h * s->fh + 48) / s->fh), 1));
 }
 
 void bird_window(struct bird *s)
@@ -388,7 +399,7 @@ void bird_window(struct bird *s)
     s->how = s->held;
     if (o) {
         p = mid(o->b);
-        z = limit(clip(1 / (FOLLOW_FILL * max2(ext(o->b), 1e-3)), 1, FOLLOW_ZOOM), o);
+        z = limit(s, clip(1 / (FOLLOW_FILL * max2(ext(o->b, aspect(s)), 1e-3)), 1, FOLLOW_ZOOM), o);
     } else {
         for (int i = 0; i < s->ncand; i++) {
             struct bird_thing *c = cand(s, i);
@@ -414,7 +425,7 @@ void bird_window(struct bird *s)
         }
     }
     for (int i = 0; i < 2; i++) {          /* the camera asks for the mean of this size and the last */
-        double w = i ? 256 : 384, a = 0;
+        double w = i ? s->fh : s->fw, a = 0;
 
         if (o)
             a = max2(w * (i ? o->h : o->w), 3 * w * (i ? o->h : o->w) - 48);
@@ -425,12 +436,12 @@ void bird_window(struct bird *s)
         s->ask[i] = (s->ask[i] + a) / 2;
     }
     if (q)
-        z = min2(VISIT_ZOOM, max2(1, 1 / max2((s->ask[0] + 48) / 384, (s->ask[1] + 48) / 256)));
+        z = min2(VISIT_ZOOM, max2(1, 1 / max2((s->ask[0] + 48) / s->fw, (s->ask[1] + 48) / s->fh)));
     if (o && o->miss > 1 && o->miss % 3 == 0) {          /* the bird may be anywhere */
         p = (struct bird_point){ .5, .5 };
         z = 1;
     } else if (o && o->miss & 1)          /* the zoom of the last hit */
-        z = limit(o->zoom, o);
+        z = limit(s, o->zoom, o);
     s->out[0] = p.x;
     s->out[1] = p.y;
     s->out[2] = z;
@@ -441,14 +452,15 @@ void bird_window(struct bird *s)
 /* The held bird in this look; 0: missed. */
 static int find_bird(struct bird *s, struct bird_thing *o, const struct bird_hit *d, int n)
 {
+    const double asp = aspect(s);
     const double *keep = s->keep[s->how];
     const struct bird_box from = fresh(s, o->headed) ? o->head : o->b;
-    const struct bird_hit *best = body_of(o, d, n, keep);
+    const struct bird_hit *best = body_of(s, o, d, n, keep);
     double key = 0;
 
     if (best) {
-        o->cut = cut_off(best->b, s->win);
-        takes(o, best->b, !o->cut);
+        o->cut = cut_off(best->b, s->win, s->win.width);
+        takes(s, o, best->b, !o->cut);
         o->score = best->score;
         o->top = max2(o->top, best->score);
         o->mark = s->t;
@@ -456,16 +468,16 @@ static int find_bird(struct bird *s, struct bird_thing *o, const struct bird_hit
         return 1;
     }
     for (int i = 0; i < n; i++)          /* a head alone keeps it: one on the bird, or one near the last head, which takes the box along */
-        if (d[i].cls == 1 && !d[i].out && d[i].score >= keep[1] && (!best || dist(d[i].b, from) < key)) {
+        if (d[i].cls == 1 && !d[i].out && d[i].score >= keep[1] && (!best || dist(d[i].b, from, asp) < key)) {
             best = d + i;
-            key = dist(d[i].b, from);
+            key = dist(d[i].b, from, asp);
         }
     if (!best)
         return 0;
     if (!within(o->b, mid(best->b))) {
         const struct bird_point a = mid(best->b), b = mid(from);
 
-        if (!fresh(s, o->headed) || key > NOD * long_of(o) * (1 + o->miss))
+        if (!fresh(s, o->headed) || key > NOD * long_of(s, o) * (1 + o->miss))
             return 0;
         o->b = shifted(o->b, a.x - b.x, a.y - b.y);
     }
@@ -475,6 +487,7 @@ static int find_bird(struct bird *s, struct bird_thing *o, const struct bird_hit
 /* Bodies become candidates, and heads without a body. */
 static void find_others(struct bird *s, struct bird_hit *d, int n)
 {
+    const double asp = aspect(s);
     struct bird_thing *o = held(s);
     signed char last[BIRD_POOL];
     int m = s->ncand;
@@ -486,10 +499,10 @@ static void find_others(struct bird *s, struct bird_hit *d, int n)
         const struct bird_hit *h = starter(s, d, n, i);
         struct bird_thing *q = 0;
 
-        if (!h || h->score < s->first[h->cls] || (o && near_bird(o, h, .6)))
+        if (!h || h->score < s->first[h->cls] || (o && near_bird(s, o, h, .6)))
             continue;
         for (int j = 0; j < m && !q; j++)
-            if (s->pool[last[j]].mark != s->t && same_place(s->pool[last[j]].b, h->b))
+            if (s->pool[last[j]].mark != s->t && same_place(s->pool[last[j]].b, h->b, asp))
                 q = s->pool + last[j];
         if (q) {
             again(s, q, h);
@@ -498,7 +511,7 @@ static void find_others(struct bird *s, struct bird_hit *d, int n)
         } else
             q = new_thing(s, h, h->score, s->win.width);
         if (q)
-            q->cut = cut_off(h->b, s->win);
+            q->cut = cut_off(h->b, s->win, s->win.width);
     }
     for (int i = 0; i < m; i++) {
         struct bird_thing *q = s->pool + last[i];
@@ -538,13 +551,13 @@ int bird_in_area(const struct bird *s, struct bird_box b)
     struct bird_point m = mid(b);
     int n = s->main != 0;
 
-    return !s->cells.x || (mag(m.x * 384 - (int)(s->point.x * 383)) < (s->cells.x / 2 + n) * 256 / 21.5 + (b.x1 - b.x0) * 192
-        && mag(m.y * 256 - (int)(s->point.y * 255)) < (s->cells.y / 2 + n) * 288 / 21.5 + (b.y1 - b.y0) * 128);
+    return !s->cells.x || (mag(m.x * s->fw - (int)(s->point.x * (s->fw - 1))) < (s->cells.x / 2 + n) * 256 / 21.5 + (b.x1 - b.x0) * (s->fw * .5)
+        && mag(m.y * s->fh - (int)(s->point.y * (s->fh - 1))) < (s->cells.y / 2 + n) * 288 / 21.5 + (b.y1 - b.y0) * (s->fh * .5));
 }
 
-static struct bird_part part_of(struct bird_box b, double score)
+static struct bird_part part_of(const struct bird *s, struct bird_box b, double score)
 {
-    return (struct bird_part){ (b.x0 + b.x1) * 192, (b.y0 + b.y1) * 128, (b.x1 - b.x0) * 384, (b.y1 - b.y0) * 256, (int)score, 1 };
+    return (struct bird_part){ (b.x0 + b.x1) * (s->fw * .5), (b.y0 + b.y1) * (s->fh * .5), (b.x1 - b.x0) * s->fw, (b.y1 - b.y0) * s->fh, (int)score, 1 };
 }
 
 /* What the display, the focus and the image tracker get from the last look. */
@@ -557,11 +570,11 @@ static void show(struct bird *s)
         s->part[i].on = 0;
     if (!o)
         return;
-    s->part[BIRD_BODY] = part_of(o->b, o->score);
+    s->part[BIRD_BODY] = part_of(s, o->b, o->score);
     if (o->has_head)
-        s->part[BIRD_HEAD] = part_of(o->head, 900);
+        s->part[BIRD_HEAD] = part_of(s, o->head, 900);
     if (o->has_head && o->eye)
-        s->part[o->eye == 2 ? BIRD_EYE_L : BIRD_EYE_R] = part_of(o->eye_box, o->eye_score);
+        s->part[o->eye == 2 ? BIRD_EYE_L : BIRD_EYE_R] = part_of(s, o->eye_box, o->eye_score);
 }
 
 int bird_step(struct bird *s, struct bird_view win, struct bird_hit *d, int n, unsigned int ms)
@@ -574,7 +587,7 @@ int bird_step(struct bird *s, struct bird_view win, struct bird_hit *d, int n, u
     for (int i = 0; i < all; i++)
         if (bird_in_area(s, d[i].b)) {
             d[n] = d[i];
-            d[n].out = max2((d[i].b.x1 - d[i].b.x0) * 384, (d[i].b.y1 - d[i].b.y0) * 256) < SMALLEST[d[i].cls];
+            d[n].out = max2((d[i].b.x1 - d[i].b.x0) * s->fw, (d[i].b.y1 - d[i].b.y0) * s->fh) < SMALLEST[d[i].cls];
             n++;
         }
     s->win = win;
@@ -614,22 +627,23 @@ void bird_goes(struct bird *s, int followed, struct bird_point way)
     o->head = shifted(o->head, way.x, way.y);
     o->eye_box = shifted(o->eye_box, way.x, way.y);
     for (int i = 0; i < BIRD_PARTS; i++) {
-        s->part[i].x += way.x * 384;
-        s->part[i].y += way.y * 256;
+        s->part[i].x += way.x * s->fw;
+        s->part[i].y += way.y * s->fh;
     }
 }
 
 /* ---- where the examiner looks ---- */
 
 /* The width of a look; n >= 0: the window in which the thing was seen, and others in turn after a silent look. */
-static double window(const struct bird_thing *q, double l, int n)
+static double window(const struct bird *s, const struct bird_thing *q, double l, int n)
 {
+    const double asp = aspect(s);
     double least = LOOK_PX / (PAST * SOURCE_PX), whole = l * (1 + 2 * MARGIN), a;
 
     if (n >= 0 && q->seen_at)
         return clip(l * q->seen_at * AGAIN[n & 3], max2(least, whole), 1);
-    a = clip(max2(LOOK_PX * l / BIRD_PX, whole + 2 * AHEAD * hyp(q->v.x, q->v.y / 1.5)), least, 1);
-    return min2(a, max2(max2(1 / q->zoom, 1.5 * ext(q->b)), least));          /* never wider than the finder looked when it saw it */
+    a = clip(max2(LOOK_PX * l / BIRD_PX, whole + 2 * AHEAD * hyp(q->v.x, q->v.y / asp)), least, 1);
+    return min2(a, max2(max2(1 / q->zoom, 1.5 * ext(q->b, asp)), least));          /* never wider than the finder looked when it saw it */
 }
 
 /* The k-th tile of a search in rows and columns. */
@@ -645,9 +659,10 @@ static struct bird_point tile(int k)
 static int look_at(struct bird *s, struct bird_point p, double a, struct bird_thing *q)
 {
     struct bird_look *l = &s->look;
+    const double h = min2(1, a * (aspect(s) / 1.5));
 
     l->t = s->t;
-    l->win = (struct bird_view){ clip(p.x - a / 2, 0, 1 - a), clip(p.y - a / 2, 0, 1 - a), a };
+    l->win = (struct bird_view){ clip(p.x - a / 2, 0, 1 - a), clip(p.y - h / 2, 0, 1 - h), a };
     l->kind = q ? AT_THING : AT_PICTURE;
     if (q) {
         l->target = q - s->pool;
@@ -662,7 +677,7 @@ static int look_at(struct bird *s, struct bird_point p, double a, struct bird_th
 
 static int look_at_bird(struct bird *s, struct bird_thing *o)
 {
-    return look_at(s, mid(o->b), min2(1, window(o, long_of(o), o->dark - 1) * (1 + WIDEN * imin(o->miss, 4))), o);
+    return look_at(s, mid(o->b), min2(1, window(s, o, long_of(s, o), o->dark - 1) * (1 + WIDEN * imin(o->miss, 4))), o);
 }
 
 /* With a look of the finder: the bird until it is proven, and every other time the best of the others; beside a bird that is certain, one that may be a bird as well.  Without a bird the best candidate, or a search. */
@@ -695,7 +710,7 @@ int bird_aim(struct bird *s)
     }
     n = q->visits++;
     r = age(s, q);
-    key = window(q, ext(q->b) * (q->cls == 1 ? 3 : 1), q->dark ? q->dark : n);
+    key = window(s, q, ext(q->b, aspect(s)) * (q->cls == 1 ? 3 : 1), q->dark ? q->dark : n);
     if (!q->seen_at)
         key = min2(key * VIEWS[n & 1] * (1 + .2 * r), 1);
     return look_at(s, mid(ahead(q, r)), key, q);
@@ -716,17 +731,18 @@ struct said { double body, head, blur; const struct bird_box *box, *skull; };   
 
 static struct said read_look(struct bird *s, const struct bird_hit *d, int n, const struct bird_thing *q, double steps)
 {
-    const struct bird_hit *own = q == held(s) ? body_of(q, d, n, 0) : 0;
+    const double asp = aspect(s);
+    const struct bird_hit *own = q == held(s) ? body_of(s, q, d, n, 0) : 0;
     struct said a = { own ? own->score : 0, 0, own ? own->blur : 0, own ? &own->b : 0, 0 };
     struct bird_box b = ahead(q, steps), in = b;
-    double l = max2(ext(b), 1e-4);
+    double l = max2(ext(b, asp), 1e-4);
     const int skull = q->cls == 1 && q != held(s);          /* a candidate that is a head alone */
 
     for (int i = 0; i < n && q != held(s); i++) {
         struct bird_box x = d[i].b;
-        double r = ext(x) / l;
+        double r = ext(x, asp) / l;
 
-        if (body(d[i].cls) && (!a.box || d[i].score > a.body) && (skull ? has(x, mid(b), 0) : iou(x, b) > .2 || (dist(x, b) < .5 * max2(l, ext(x)) && .33 < r && r < 3))) {
+        if (body(d[i].cls) && (!a.box || d[i].score > a.body) && (skull ? has(x, mid(b), 0) : iou(x, b) > .2 || (dist(x, b, asp) < .5 * max2(l, ext(x, asp)) && .33 < r && r < 3))) {
             a.box = &d[i].b;
             a.body = d[i].score;
             a.blur = d[i].blur;
@@ -759,16 +775,17 @@ static void gain(struct bird *s, struct bird_thing *q, const struct said *a)
 /* Hits that are not the target become candidates; the finder has not seen them, so its part of the sum stays low. */
 static void found(struct bird *s, struct bird_hit *d, int n, double least)
 {
+    const double asp = aspect(s);
     const struct bird_thing *o = held(s);
 
     for (int i = 0; i < n; i++)
-        d[i].out = d[i].score < max2(s->first[d[i].cls], least) || (d[i].cls != 1 && ext(d[i].b) * LOOK_PX < 8);
+        d[i].out = d[i].score < max2(s->first[d[i].cls], least) || (d[i].cls != 1 && ext(d[i].b, asp) * s->fw < 8);
     for (int i = 0; i < 2 * n; i++) {
         const struct bird_hit *h = starter(s, d, n, i);
         struct bird_thing *q;
         struct said a;
 
-        if (!h || !bird_in_area(s, h->b) || (o && near_bird(o, h, FITS)) || first_same(s, h->b))
+        if (!h || !bird_in_area(s, h->b) || (o && near_bird(s, o, h, FITS)) || first_same(s, h->b))
             continue;
         q = new_thing(s, h, PLAIN, s->look.win.width);
         if (!q)
@@ -794,7 +811,7 @@ static int follow(struct bird *s, struct bird_thing *o, const struct said *a, co
     }
     o->seen = s->ms;
     if (a->body >= LIVE)
-        takes(o, *a->box, !cut_off(*a->box, s->look.win));
+        takes(s, o, *a->box, !cut_off(*a->box, s->look.win, min2(1, s->look.win.width * (aspect(s) / 1.5))));
     else if (o->miss && !has(o->b, mid(*a->skull), 0)) {
         const struct bird_point x = mid(*a->skull), y = mid(o->headed ? o->head : o->b);
 
@@ -862,7 +879,7 @@ int bird_answer(struct bird *s, struct bird_hit *d, int n, unsigned int ms)
 
         if (max2(a.body, a.head) >= LIVE) {
             q->dark = 0;
-            q->seen_at = l->win.width / max2(ext(q->b), 1e-4);
+            q->seen_at = l->win.width / max2(ext(q->b, aspect(s)), 1e-4);
         } else
             q->dark++;
         saw = q == held(s) ? follow(s, q, &a, d, n) : judge(s, q, &a);
@@ -894,7 +911,7 @@ int bird_trial(struct bird *s, int k, double fps)
         return 0;
     }
     for (int i = 0; i < s->ncand && t->on && !q; i++)
-        if ((cand(s, i)->serial == t->serial || on_place(cand(s, i)->b, t->b)) && worth_a_try(s, cand(s, i)))
+        if ((cand(s, i)->serial == t->serial || on_place(s, cand(s, i)->b, t->b)) && worth_a_try(s, cand(s, i)))
             q = cand(s, i);
     if (!q || k - t->since >= TRY_S * fps) {          /* the next one, and this place later again */
         for (int i = 0; i < s->nrest; i++)
@@ -910,7 +927,7 @@ int bird_trial(struct bird *s, int k, double fps)
             int free = worth_a_try(s, c);
 
             for (int j = 0; j < s->nrest; j++)
-                free &= !on_place(c->b, s->rest[j].b);
+                free &= !on_place(s, c->b, s->rest[j].b);
             if (free && (!q || sum(s, c) > sum(s, q)))
                 q = c;
         }
@@ -954,20 +971,29 @@ static void anew(struct bird *s, int area, int every)
     clear(s, __builtin_offsetof(struct bird, keep));
     s->area = area;
     s->every = every;
+    s->fw = 384;
+    s->fh = 256;
     s->obj = -1;
     s->tile = 1;
+}
+
+void bird_frame(struct bird *s, int fw, int fh)
+{
+    s->fw = fw > 0 ? fw : 384;
+    s->fh = fh > 0 ? fh : 256;
 }
 
 void bird_again(struct bird *s)
 {
     struct bird_point point = s->point, cells = s->cells;
-    int held = s->held, ids = s->ids;
+    int held = s->held, ids = s->ids, fw = s->fw, fh = s->fh;
 
     anew(s, s->area, s->every);
     s->point = point;
     s->cells = cells;
     s->held = held;
     s->ids = ids;
+    bird_frame(s, fw, fh);
 }
 
 void bird_start(struct bird *s, const struct bird_net *net, int area, int every)

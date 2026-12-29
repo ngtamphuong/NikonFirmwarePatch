@@ -42,6 +42,7 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，除 Bir
 - 生效条件：照片模式，“拍摄对象侦测”设为“鸟类”，AF 区域为广域（S、L、C1、C2）、3D 跟踪、对象跟踪或自动区域。其他对象、单点 AF 和视频不使用这套逻辑；动态区域 AF 不侦测任何对象。
 - 模型是按“鸟类”设定替换的，所以在视频和单点 AF（需选择 `single-point`）中，“鸟类”会使用 `BIRDFIND` 配合原厂逻辑；没有与 V4 模型对比过。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；在一台 Z8 上，设为“自动”时视频中的鸟类侦测较弱。
 - 第二加速器没有响应、画面中断或模型校验失败时，模块停用并交还原厂逻辑。
+- 所有影像区域均可使用（v0.5.10 起）。v0.5.9 始终按 3:2 画面计算；在 65:24 和 2.39:1 下，对焦框会偏低，相机可能停止响应，直到取出电池。请勿在 v0.5.9 中这样使用。新版已在一台 Z8 上试用可用。
 - 与 `tracking` 同时选择时，鸟类由 Bird AF Boost 处理，其他对象由跟踪调整处理。
 
 没有做过与原厂或 V4 模型的对比测量；长时间连拍、待机唤醒和反复开关机未发现问题；耗电没有专门测试。上游也称该模块为测试版。出现异常时，把“拍摄对象侦测”改为其他设定，或刷回不含此选项的固件。
@@ -56,12 +57,12 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，除 Bir
 ```sh
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture \
   --subject-models people animals birds vehicles airplanes --af-options single-point tracking \
-  --version 04.18 --tag p0 --output build/af
+  --version 05.10 --tag p0 --output build/af
 
 # 用 Bird AF Boost 代替鸟类模型 / Bird AF Boost instead of the Birds model
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture \
   --subject-models people animals vehicles airplanes --af-options single-point tracking bird-boost \
-  --version 04.19 --tag p0 --output build/bird
+  --version 05.10 --tag p0 --output build/bird
 ```
 
 ## English
@@ -104,6 +105,7 @@ The two QDATA files are the animal and vehicle networks the camera uses in photo
 - It works in photo mode with Subject detection set to Birds, in Wide-area (S, L, C1, C2), 3D-tracking, Subject-tracking and Auto-area AF. Other subjects, Single-point AF and video do not use this logic. Dynamic-area AF has no subject detection at all.
 - The model is replaced for the Birds setting as a whole. In video and in Single-point AF (with `single-point` selected), Birds therefore uses `BIRDFIND` with Nikon's logic; it has not been compared with the V4 model. To film birds, set Subject detection to Birds: on one Z8, bird detection in video was weaker with Auto.
 - If the second accelerator does not answer, pictures stop coming or the model fails its check, the module steps aside and Nikon's logic takes over.
+- It works with every image area (since v0.5.10). v0.5.9 always assumed a 3:2 picture: with 65:24 or 2.39:1, the frame sat too low and the camera could stop responding until the battery was removed. Do not use v0.5.9 that way. The new version has been tried on one Z8 and works.
 - Together with `tracking`, Bird AF Boost handles birds and the tracking adjustments handle the other subjects.
 
 No measured comparison with Nikon's firmware or the V4 model has been made, and battery use has not been tested specifically. Long bursts, waking from standby and repeated power cycles showed no problems. Upstream also calls the module a beta. If something goes wrong, set Subject detection to something else, or install a firmware without this option.

@@ -48,6 +48,8 @@ v0.5.8 起，同一功能列表中，在“重新调用拍摄功能(保持)”�
 - 只列在原厂允许指定“重新调用拍摄功能”的按钮中。
 - “高速连拍 H”使用“连拍速度”中设定的速度。C30、C60 和 C120 的预拍、图像品质和尺寸与直接选择该档时相同。
 - 与“重新调用拍摄功能”相同：多重曝光或 HDR 合成开启，或间隔拍摄等定时拍摄进行中时不切换；连拍期间松开按钮，本次连拍仍按该模式继续；其他重新调用功能生效时，按钮无效。
+- 图像区域不是 FX 或 DX 时，不会切换到 C30、C60 或 C120（v0.5.10 起，“重新调用拍摄功能”中的 C 档也一样），因为 C 档会改用 FX 或 DX。更早的版本在此时切换，相机可能停止响应。
+- 相机仍在处理已拍照片时，不会切换到 C 档或从 C 档切换（v0.5.10 起）；请等处理完成后再按一次。RAW 连拍后可能需要数秒。
 - 竖拍手柄按钮设为“与AF-ON按钮相同”时，不会跟随这四项；请直接指定给该按钮。
 - 换用其他固件时，该按钮不起作用，请重新指定。
 - 已在一台 Z8 上测试可用。
@@ -129,6 +131,8 @@ Since v0.5.8, the same list of functions has High-speed burst H, High-speed burs
 - They are listed only for the buttons to which the stock camera lets you assign Recall shooting functions.
 - High-speed burst H uses the speed set for Continuous high-speed in Continuous shooting speed. Pre-capture, image quality and size at C30, C60 and C120 are the same as when the mode is selected directly.
 - As with Recall shooting functions: the mode does not change while multiple exposure or HDR overlay is on, or while interval timer or similar timed shooting is running; if the button is released during a burst, that burst continues in the same mode; the button does nothing while another recall is active.
+- While the image area is not FX or DX, the camera does not change to C30, C60 or C120 (since v0.5.10; the same goes for C modes in Recall shooting functions), because C modes force FX or DX. In earlier versions the camera can stop responding when this is done.
+- While the camera is still processing pictures, it does not change to or from a C mode (since v0.5.10); press the button again when it has finished. After a RAW burst this can take several seconds.
 - A vertical grip button set to Same as AF-ON button does not follow these four; assign them to that button directly.
 - On other firmware the button does nothing; assign it again.
 - Works on a Z8.

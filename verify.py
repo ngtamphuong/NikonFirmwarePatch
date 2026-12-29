@@ -132,8 +132,8 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         spans.append((start,start+size))
     tag_text = identity.decode('ascii').replace('j','J').replace('q','Q')
     about = 'Build ' + tag_text
-    need(new[0xa420be:0xa420da] == about.encode('utf-16le'), 'About NFP build identity mismatch')
-    spans += [(0xa420be,0xa420da),(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
+    need(new[0xa420c0:0xa420dc] == about.encode('utf-16le'), 'About NFP build identity mismatch')
+    spans += [(0xa420c0,0xa420dc),(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
     # Subject-detection networks: each one is Nikon's or the one pinned replacement, and all
     # networks of a subject change together.
     pinned=json.loads((HERE/'resources/subject-models.json').read_text())

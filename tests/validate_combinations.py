@@ -75,7 +75,7 @@ def main():
         reject('wrong version',lambda:verify_pair(original,packet,list(FEATURES),expected_version='00.01',expected_tag='t0'))
         reject('wrong tag',lambda:verify_pair(original,packet,list(FEATURES),expected_version='00.00',expected_tag='t1'))
         reject('tag without version',lambda:verify_pair(original,packet,list(FEATURES),expected_tag='t0'))
-        for name,at in [('About address',0xa420da),('URL font',0x30ab099),('About label',0xa42000),('About identity',0xa420ca),('About action',0xa40160+32*5+8),('About Setup entry',0x4bd5050),('unrelated data',0x2400000),('pre-capture code',0x890010),('shared strings',0x8F0010),('shared bank',0x820000),('D10 hook',0x62E150),('PS11 callback',0x4BF1670)]:
+        for name,at in [('About address',0xa420dc),('URL font',0x30ab099),('About label',0xa42000),('About identity',0xa420cc),('About action',0xa40160+32*5+8),('About Setup entry',0x4bd5050),('unrelated data',0x2400000),('pre-capture code',0x890010),('shared strings',0x8F0010),('shared bank',0x820000),('D10 hook',0x62E150),('PS11 callback',0x4BF1670)]:
             bad=bytearray(eg);bad[at]^=1;bad[-2:]=binascii.crc_hqx(bad[:-2],0).to_bytes(2,'big')
             damaged,_=pkg.replace_eg(bytes(bad),'eg2070_0000t0.bi')
             reject('valid checksums with '+name+' changed',lambda:verify_pair(original,damaged,list(FEATURES)))

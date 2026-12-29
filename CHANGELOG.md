@@ -1,5 +1,27 @@
 # 更新日志 / Changelog
 
+## v0.5.10 — Bird AF Boost 与 C 档调用修正 / Bird AF Boost and C mode recall fixes
+
+以下为相对 v0.5.9 的变化。示例固件版本为 05.10。**两项修正均已在一台 Z8 上试用可用。C 档在相机空闲时可正常调用，连拍后不再迟缓。**
+
+- **影像区域不是 FX 或 DX 时，按钮不再调用 C15、C30、C60 或 C120。** 以其他影像区域连拍后立即调用 C 档，相机会停止响应，因为 C 档会强制改用 FX 或 DX。现在此时按下按钮不改变释放模式。“高速连拍 C30/C60/C120”和“调用拍摄功能”均适用。
+- **上一组照片处理完之前，按钮不再切换到 C 档或从 C 档切换。** 在 FX 下以 L 连拍后立即调用 C30，相机会变得迟缓且按键无反应。现在需等相机处理完已拍照片后再按一次按钮；RAW 连拍后可能需要数秒。
+- **修正 Bird AF Boost 在 65:24 和 2.39:1 影像区域下的问题。** v0.5.9 始终按 3:2 画面计算，对焦框会偏低，相机可能停止响应，直到取出电池。现在使用当前影像区域的实际尺寸，16:9、4:3 和 1:1 下的位置也更准确。
+- **Bird AF Boost 对焦所需的计算更少。** 结果不变；在模拟中，每次对焦计算的指令数约减少七成。
+
+Bird AF Boost 的两项均来自 z8-extended 尚未合并的改动（[#22](https://github.com/YCX81/z8-extended/pull/22)、[#21](https://github.com/YCX81/z8-extended/pull/21)），并针对本项目作了调整。
+
+### English
+
+Changes since v0.5.9. The example firmware version is 05.10. **Both fixes have been tried on one Z8 and work. C modes are recalled normally when the camera is idle, and there is no more lag after a burst.**
+
+- **A button no longer recalls C15, C30, C60 or C120 while the image area is not FX or DX.** The camera froze when a C mode was recalled right after a burst with another image area, because C modes force FX or DX. The button now leaves the release mode as it is in that case. This applies to High-speed burst C30/C60/C120 and to Recall shooting functions.
+- **A button no longer switches to or from a C mode until the previous pictures are finished.** With FX, the camera became slow and did not react to its buttons when C30 was recalled right after an L burst. Wait until the camera has finished the pictures, then press the button again; after a RAW burst this can take several seconds.
+- **Bird AF Boost is fixed for the 65:24 and 2.39:1 image areas.** v0.5.9 always assumed a 3:2 picture, so the frame sat too low and the camera could stop responding until the battery was removed. It now uses the real size of the image area, which also places birds more accurately in 16:9, 4:3 and 1:1.
+- **Bird AF Boost needs less computing to focus.** The results are the same; in simulation each focus calculation takes about 70% fewer instructions.
+
+Both Bird AF Boost changes come from z8-extended changes that are not merged there yet ([#22](https://github.com/YCX81/z8-extended/pull/22), [#21](https://github.com/YCX81/z8-extended/pull/21)), adapted for this project.
+
 ## [v0.5.9](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.9) — Bird AF Boost（实验） / Bird AF Boost (experimental)
 
 以下为相对 v0.5.8 的变化。不选 Bird AF Boost 时，固件除“关于NFP”中的工具版本外与 v0.5.8 相同。示例固件版本为 04.18。

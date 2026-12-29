@@ -8,8 +8,10 @@
  *   - both networks are part of the firmware image; no file, no card, no menu
  *   - the examiner lies in the unused fourth slot of the accelerators' pool, not in the place of
  *     Nikon's animal and vehicle networks, so nothing has to be put back for Auto
+ *   - the image area is cut out of the picture when black bars fill the rest
  *   - nothing is copied or started when the newest picture is older than NFP_PICTURE_MS
  */
+#include "bird_link.h"
 #include "z8_c2_hd.h"
 #include "z8_faceprio_abi.h"
 #include "z8_nf_shared.h"
@@ -149,18 +151,42 @@ static int tapped(struct nfp_tap *t)
     return 0;
 }
 
+/* The part of the picture that belongs to the image area: all of it, or what black bars above and
+ * below, or left and right, leave.  The bird code counts everything in shares of that part. */
+struct part { int32_t x, y, w, h; };
+static struct part image_area(const struct nfp_tap *t)
+{
+    const struct bird_memory *m = bird_mem();
+    const int32_t fw = m ? m->work.fw : 0, fh = m ? m->work.fh : 0;          /* the worker's own, and only the worker comes here */
+    struct part a = { 0, 0, t->w, t->h };
+
+    if (bird_dim_ok(fw, fh)) {
+        if (a.w * fh * 32 > a.h * fw * 33)
+            a.w = a.h * fw / fh & ~1;
+        else if (a.h * fw * 32 > a.w * fh * 33)
+            a.h = a.w * fh / fw & ~1;
+        a.x = (t->w - a.w) / 2 & ~1;
+        a.y = (t->h - a.h) / 2 & ~1;
+    }
+    return a;
+}
+
 int z8_fp_bird_snapshot_l0(uint32_t *seq, uint32_t *w, uint32_t *h, uint32_t *cv_fid, int32_t *cv_w, int32_t *cv_h)
 {
     struct nfp_tap t;
+    struct part a;
 
-    if (!tapped(&t) || t.w < 384u || t.h < 256u)
+    if (!tapped(&t))
+        return 0;
+    a = image_area(&t);
+    if (a.w < 384 || a.h < 256)
         return 0;
     if (seq)
         *seq = t.seq;
     if (w)
-        *w = t.w;
+        *w = (uint32_t)a.w;
     if (h)
-        *h = t.h;
+        *h = (uint32_t)a.h;
     if (cv_fid)
         *cv_fid = 0;
     if (cv_w)
@@ -234,7 +260,7 @@ static void forget(uintptr_t at, uint32_t bytes)
 
 static inline int32_t clamp(int32_t v, int32_t low, int32_t high) { return v < low ? low : v > high ? high : v; }
 
-/* Rows strip_y .. strip_y + strip_h of the part [x, y, w, h] of picture `seq` as dst_w x dst_h; 0: there is a newer one, or the pool is in use. */
+/* Rows strip_y .. strip_y + strip_h of the part [x, y, w, h] of the image area in picture `seq` as dst_w x dst_h; out_uv 0: without the colours.  0: there is a newer one, or the pool is in use. */
 int z8_fp_bird_copy_strip_nv12_hd(uint32_t seq, int32_t x, int32_t y, int32_t w, int32_t h, uint32_t dst_w, uint32_t dst_h,
                                   int32_t strip_y, int32_t strip_h, uint8_t *out_y, uint8_t *out_uv, uint32_t *hold_us)
 {
@@ -244,7 +270,7 @@ int z8_fp_bird_copy_strip_nv12_hd(uint32_t seq, int32_t x, int32_t y, int32_t w,
 
     if (hold_us)
         *hold_us = 0;
-    if (!out_y || !out_uv || w <= 0 || h <= 0 || dst_w < 32u || dst_w > 640u || dst_w & 1u || dst_h < 32u || dst_h > 480u || dst_h & 1u
+    if (!out_y || w <= 0 || h <= 0 || dst_w < 32u || dst_w > 640u || dst_w & 1u || dst_h < 32u || dst_h > 480u || dst_h & 1u
         || strip_h <= 0 || strip_h > 64 || strip_h & 1 || dst_w * (uint32_t)strip_h > 32768u || !tapped(&t) || t.seq != seq)
         return 0;
     raised = !ROM_PRIORITY(0, NFP_LOCK_PRIORITY);          /* the lock is held for a moment only, and nobody may come in between */
@@ -255,11 +281,15 @@ int z8_fp_bird_copy_strip_nv12_hd(uint32_t seq, int32_t x, int32_t y, int32_t w,
     }
     from = now_us();
     if (owned(t.y) && NFP->tap.seq == seq) {
-        const int32_t fw = t.w, fh = t.h, x0 = clamp(x, 0, fw - 2), sw = clamp(w, 2, fw - x0);
-        const uintptr_t yc = cached_plane(t.y, (uint64_t)fh * t.y_stride), uc = cached_plane(t.uv, (uint64_t)(fh / 2) * t.uv_stride);
-        const uint8_t *ys = (const uint8_t *)(yc ? yc : (uintptr_t)t.y), *us = (const uint8_t *)(uc ? uc : (uintptr_t)t.uv);
+        const struct part a = image_area(&t);
+        const int32_t fw = a.w, fh = a.h, x0 = clamp(x, 0, fw - 2), sw = clamp(w, 2, fw - x0);
+        const uintptr_t y_at = (uintptr_t)a.y * t.y_stride + (uintptr_t)a.x, uv_at = (uintptr_t)(a.y / 2) * t.uv_stride + (uintptr_t)a.x;
+        uintptr_t yc = cached_plane(t.y, (uint64_t)t.h * t.y_stride), uc = out_uv ? cached_plane(t.uv, (uint64_t)(t.h / 2) * t.uv_stride) : 0;
+        const uint8_t *ys = (const uint8_t *)(yc ? yc : (uintptr_t)t.y) + y_at, *us = (const uint8_t *)(uc ? uc : (uintptr_t)t.uv) + uv_at;
         const uint32_t step = ((uint32_t)sw << 16) / dst_w;
 
+        yc += yc ? y_at : 0;
+        uc += uc ? uv_at : 0;
         for (int32_t i = 0, last = -1; i < strip_h; i++) {
             const int32_t row = clamp(y + (strip_y + i) * h / (int32_t)dst_h, 0, fh - 1);
 
@@ -278,7 +308,7 @@ int z8_fp_bird_copy_strip_nv12_hd(uint32_t seq, int32_t x, int32_t y, int32_t w,
 
             for (uint32_t k = 0; k < dst_w; k++, at += step)
                 to[k] = q[at >> 16];
-            if (i & 1)
+            if (i & 1 || !out_uv)
                 continue;
             q = us + (uintptr_t)(row / 2) * t.uv_stride;
             to = out_uv + (uint32_t)(i / 2) * dst_w;

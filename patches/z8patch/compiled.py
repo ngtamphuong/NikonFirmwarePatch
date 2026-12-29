@@ -57,11 +57,12 @@ SPECS['track'] = dict(source='patches/z8track/track.c', cave=0x408D0000, limit=0
                       flags=['-Oz' if f=='-O2' else f for f in FLAGS]+['-mcpu=cortex-a53','-std=gnu11','-mno-outline-atomics'])
 
 _BIRD = [f for f in FLAGS if f not in ('-O2','-mgeneral-regs-only')]+['-Oz','-mcpu=cortex-a53','-std=gnu17','-mno-outline-atomics','-ffp-contract=off','-fno-math-errno','-DZ8_BHC_STANDALONE_NEON']
+_RULES = [*_BIRD,'-fomit-frame-pointer']        # as upstream builds them
 _WHOLE = [*_BIRD,'-mgeneral-regs-only']         # code that runs in the camera's own tasks
 SPECS['bird'] = dict(source='patches/z8bird/bird_entry.c', cave=0x408F2000, limit=0x40910000, entry='nfp_bird_packet', flags=_WHOLE,
                      include=['patches/z8bird/port','patches/z8bird/upstream'],
-                     more=[('patches/z8bird/bird_port.c',_BIRD),('patches/z8bird/upstream/bird_task.c',_BIRD),('patches/z8bird/upstream/bird_hooks.c',_WHOLE),
-                           ('patches/z8bird/upstream/bird_packet.c',_WHOLE),('patches/z8bird/upstream/rules/bird_all.c',_BIRD),
+                     more=[('patches/z8bird/bird_port.c',_BIRD),('patches/z8bird/upstream/bird_task.c',_RULES),('patches/z8bird/upstream/bird_hooks.c',_WHOLE),
+                           ('patches/z8bird/upstream/bird_packet.c',_WHOLE),('patches/z8bird/upstream/rules/bird_all.c',_RULES),
                            ('patches/z8bird/upstream/z8_hd_crop.c',_WHOLE),('patches/z8bird/upstream/z8_hd_crop_neon.c',_BIRD)])
 
 

@@ -1037,7 +1037,7 @@
       "bytes": 4,
       "purpose": "recall release modes: Recall shooting functions page: release mode icon",
       "old_sha256": "4f3f7703a53cafa1feeecce95f20c695166e5e31e2efbae2755a26ddc3f76fdb",
-      "new_sha256": "2d011fcc7c0a85ae4c68043973344c44c63fcb7df6b058a1cee0f15d95b84503"
+      "new_sha256": "87e805ae7de40bf96c181b95062569db93c7b6717343fd30bf4e64dfdb218b07"
     },
     {
       "offset": "0x3b31ac",
@@ -1058,7 +1058,7 @@
       "bytes": 4,
       "purpose": "recall release modes: Release mode pages: row of the stored value",
       "old_sha256": "68e74820fb5e9a4c292a0cfd1a93d3e55444158ac1e9fc16e6b5ad142c5e2856",
-      "new_sha256": "9b99a69d1323867e055a5b59158e1a1e2629d0694d800709cc8ee37e55b7054d"
+      "new_sha256": "0a715c9264c644db8c12a9417910a9119c227c8f71bb6f817fd88fea6d3d87cf"
     },
     {
       "offset": "0x3b6090",
@@ -1223,10 +1223,10 @@
     },
     {
       "offset": "0x89f200",
-      "bytes": 900,
+      "bytes": 992,
       "purpose": "recall release modes: code",
-      "old_sha256": "fa807c957eafe34b850cb453a096df2e5899f0902a837fccd59f9aafa869fb44",
-      "new_sha256": "3d0876dc42778949518437ebfec98f4e52f7a00c42255c9cec7ac6b90123b45f"
+      "old_sha256": "5f51d9e57c051cc516388346d860976bff3531da9561f6570c19b2ca2da48eab",
+      "new_sha256": "300d54011a0e949df84bcd6efe0c1918244ea32dd60fd5b4667ece63779e922a"
     },
     {
       "offset": "0x89f800",
@@ -1247,7 +1247,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "2409e4fe40f8e91fae4934a53944fe914b9c54d9b121500cdd098361977ccd1b"
+      "new_sha256": "3b28e415c5cb0aee716d9f7b6ac3901ec42d8706adf8ebbc41e882e021cae53c"
     },
     {
       "offset": "0xa40000",
@@ -1265,13 +1265,13 @@
     },
     {
       "offset": "0xa42000",
-      "bytes": 190,
+      "bytes": 192,
       "purpose": "About NFP project and patch credits",
-      "old_sha256": "07ec9bf950252d0254d4d778698c2e4173f36dbc3f57f51f34d1b85a07c2eab0",
-      "new_sha256": "10431b92d699ff14dbc104ba55fa44a8a3900b2875af5755c94c0fc5b0aa5631"
+      "old_sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+      "new_sha256": "b1291d7b7cbae0932b5b8c42b5bce1a9d196fb0aec9b074f53d21a80b0455f8e"
     },
     {
-      "offset": "0xa420da",
+      "offset": "0xa420dc",
       "bytes": 82,
       "purpose": "About NFP repository address",
       "old_sha256": "10cc3c382b13ad9246b74708d03528d294522c558727bd2ed4a242bfb7cf0c3f",
@@ -1429,14 +1429,14 @@
       "bytes": 4,
       "purpose": "recall release modes: effective release mode of a recalled C mode",
       "old_sha256": "60e2faf32749c7e27f2aa67bc5a4bb1147432d783dac450492d70921a04de492",
-      "new_sha256": "7ebeb6a6432e7710f36a068e6965aa34dbea3f24f9ba3790b228054076d37812"
+      "new_sha256": "1a63a2a4c5c0da6f45729545c067ec104287be55b564fc02e8304eae8be91c20"
     },
     {
       "offset": "0xd74924",
       "bytes": 4,
       "purpose": "recall release modes: effective continuous kind of a recalled C mode",
       "old_sha256": "893edcfc936e31a2adc68535b2aa6ee56109fdb2c894008b89dd8cfbd4ee3294",
-      "new_sha256": "b5c3ff9cd72dbbf0bf7a48742affac96aaac8bb2768fc2a2acbd46b56938b5e1"
+      "new_sha256": "5eabd00e26344cc9f69fcceae04b76f76a4d502068523cf28ad274b8349a14e2"
     },
     {
       "offset": "0xdc4e08",
@@ -2059,7 +2059,7 @@
       "bytes": 512,
       "purpose": "recall release modes: events of the frame rate rows",
       "old_sha256": "1bf66849f7a362f75509cef232227604501bb21420dcc2c63ba00992526148ae",
-      "new_sha256": "ba3131053d1c3f120bc09d423191ec37017e50d8f338281e8f4e9be47880581e"
+      "new_sha256": "39048357c86d1887b0c86fab53fcbd29a808cbf3726b727eb733ad7d947c0e0b"
     },
     {
       "offset": "0x3992d10",
@@ -2199,14 +2199,14 @@
       "bytes": 8,
       "purpose": "recall release modes: Release mode page refresh, body controls (state 24Eh)",
       "old_sha256": "6c3316bffe8a979188f5e4f3d3844c2f5333adbb29d9ae5cfce3f11faa02a449",
-      "new_sha256": "67a56f9afffe7601811aa0689d6ffb4f6eac57a7f92c0f6af42770dcd949915d"
+      "new_sha256": "46c447527929b2cc305514c118336a621f31f7c83fdb891bc561459f836e2f89"
     },
     {
       "offset": "0x4bf8878",
       "bytes": 8,
       "purpose": "recall release modes: Release mode page refresh, lens and grip controls (state 308h)",
       "old_sha256": "69e832d8bf49a5c2a31106b3ee89378b7a12e3b8059421fae971124cfb95c16a",
-      "new_sha256": "67a56f9afffe7601811aa0689d6ffb4f6eac57a7f92c0f6af42770dcd949915d"
+      "new_sha256": "46c447527929b2cc305514c118336a621f31f7c83fdb891bc561459f836e2f89"
     },
     {
       "offset": "0x4c03828",
@@ -4446,7 +4446,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "5430f785880ba564fd221f4bc16eb245184e58030fa9364d74dd83f1e38a113b"
+      "new_sha256": "aeac076250f307c6be9923f906e1b793968be5db8e5fd04e7d6bc66f2c4665d4"
     },
     {
       "offset": "0xa10000",
@@ -9864,7 +9864,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "12aaa59278009937b6301629cf96c86f2fbf50fa0b6adacd9bd1e96e5da63e98"
+      "new_sha256": "3013c94580b97b2e2a6c2c5b4cc4bf9ec32e4fd609bb33fd7f08cf49d534592d"
     },
     {
       "offset": "0xa40100",
@@ -10368,7 +10368,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "4b3d7a22d082829854d7ac119cfc79ad6d1b527053dd626326d30a7a7784c0ec"
+      "new_sha256": "d1511424c35b67eca96c206dd050dc7beed127a5479708d4b350c0d4d21f867a"
     },
     {
       "offset": "0x9a0000",
@@ -10767,7 +10767,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "a745902c7e1c02385711c136e50c3aecd445325df84db367e5bd9bf555f113d1"
+      "new_sha256": "72b29328acc7ff2a76007b19be3bfeb7af84b0402f9e524d8ffb3b21b6b210d8"
     },
     {
       "offset": "0xa40100",
@@ -10788,7 +10788,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "658b5a3bda273c1ad79aef6691a28ee7af11761da15a809fa5fc1202d07d070c"
+      "new_sha256": "8fbe1ff89f2f3bd8636e4f45b51564bf7eda4c1e5333889307eb828f2f8cd3ee"
     },
     {
       "offset": "0xa40100",
@@ -10809,7 +10809,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "e5accef5c1cd7debc5152b38a43857ec390248a22a19c07a6514cdccb0cf6665"
+      "new_sha256": "d141f145ff1ee93c85e9f3bfb84ea6da6a2d1323930852c46ba8be5e2239266b"
     },
     {
       "offset": "0xa40100",
@@ -12041,7 +12041,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "2bf2631741f6958c5dc71cf246540007299b21342e741b74f06013c3b6d7d465"
+      "new_sha256": "c0e7b0d443218388693f06747e820c27912b6e95da95f77b5cdf5fa654bf4a18"
     },
     {
       "offset": "0xa40100",
@@ -13469,7 +13469,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "4ee7fdd17203addc17160d5adb5f06930071fd1b6c600415d379be920b02a6f5"
+      "new_sha256": "b174a9c7b2ce3a059f049dba733739a75191e941b437af34b176b287325e84f9"
     },
     {
       "offset": "0xa40100",
@@ -13497,7 +13497,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "3f143aefb75f9a0a2a3712c9dc78e8f583447357267cd9acff4bb2bf74c83676"
+      "new_sha256": "e31bb4232eb37abef1a067a30306d22c3b3c2e024492ad668324d223e0cc949f"
     },
     {
       "offset": "0xa11a00",
@@ -13539,7 +13539,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "9f315d70abcd4a8aa224b3f5bf7d6da3c8242ddba60fd88078121fb8a61d5ffc"
+      "new_sha256": "b6d35f3cb67f76c19ad5c4006c0a61fc815fb3c88b7dde8857e0dc15428b4d8b"
     },
     {
       "offset": "0xa40100",
@@ -13581,7 +13581,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "3bf5ccc125ef5196ffb5a5b63301ca578179a40d1d1865daf4cef59c7e41bb5d"
+      "new_sha256": "6d4cbb8a10d4b8b4986897cf05af38e2cdfecb78e328105b8b5c990a94f1e071"
     },
     {
       "offset": "0xa40100",
@@ -13602,7 +13602,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "5fbbe4ebbe07a9c2801978469915c11427412ebb7e652bc082aa6fe289f9f738"
+      "new_sha256": "10a96340488a5e9930ebe2a571c3d53d94d0c2f539927c96d9e651ebb1a5a582"
     },
     {
       "offset": "0xa40100",
@@ -13623,7 +13623,7 @@
       "bytes": 472176,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "0ae2b0f93c47c4dae88d4a48a9577509fc2253914dacb1b6653bb612074f64d4",
-      "new_sha256": "6fcc0aadf8964b2495cbc3dce74122d94d349b2f5d2566918ea8c64bfd3e350c"
+      "new_sha256": "a55f3584cccf5950d42f5c6e787932165b49e2cf395c1d0ad2e55d8d37f5d6a7"
     },
     {
       "offset": "0xa40100",
@@ -13644,7 +13644,7 @@
       "bytes": 473472,
       "purpose": "shared 36 language offset tables",
       "old_sha256": "9c4b1ca719f81cf24fae142c976d37df0958dec2c397d542b6e4445a4d2596fc",
-      "new_sha256": "0ecbda6be7ade9a5c5720b52995bd5cbc94c4c92fa743edecebe47b9df97b458"
+      "new_sha256": "bce48f7b53dbd3f47e9074a73edc1d34cca3a3e4ac79bee3476659d6cc528daa"
     },
     {
       "offset": "0xa40100",

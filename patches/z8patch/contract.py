@@ -190,15 +190,15 @@ def verify_contract(old,new,features):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(0x40a50000 <= a <= b <= tables and new[a-base:b-base].decode('utf-16le') == expected,
                  'localized About title and selection')
-        need(blob+offsets[3271]==0x40ba2000 and blob+offsets[3276]==0x40ba20be
-             and blob+offsets[3277]==0x40ba20da and blob+offsets[3278]==0x40ba212c, 'About shared text bounds')
+        need(blob+offsets[3271]==0x40ba2000 and blob+offsets[3276]==0x40ba20c0
+             and blob+offsets[3277]==0x40ba20dc and blob+offsets[3278]==0x40ba212e, 'About shared text bounds')
         need(new[blob+offsets[3277]-base:blob+offsets[3278]-base].decode('utf-16le') ==
              'github.com/XinmiaoZhao/NikonFirmwarePatch', 'About repository address')
         if raw:
             fps = [new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le') for i in (0x722,0x979,3280,3281)]
             need(fps == [fps[1].replace('30',n) for n in ('15','30','60','120')] and offsets[3280] > offsets[3279]
                  and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3287] <= tables, 'recall release-mode strings')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.9',
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.10',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')

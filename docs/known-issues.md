@@ -1,13 +1,13 @@
-> 当前四组版本 v0.5.9 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.10 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.9；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.10；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
 - **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
-- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点 AF 中，“鸟类”使用它的侦测模型配合原厂逻辑。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；设为“自动”时鸟类侦测较弱。见[说明](subject-detection.md)。
+- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点 AF 中，“鸟类”使用它的侦测模型配合原厂逻辑。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；设为“自动”时鸟类侦测较弱。**v0.5.9 的 Bird AF Boost 不可与 65:24 或 2.39:1 影像区域同时使用：相机可能停止响应，直到取出电池。** v0.5.10 已修正，并在一台 Z8 上试用可用。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
 
@@ -56,7 +56,7 @@
 - **配对看 NEF 的实际画幅。** 其他条件相同时，DX 不裁切 NEF 可以和 FX 或 4:3 不裁切 NEF 叠加，不能和实裁 DX NEF 配对。配套 JPEG／HEIF 的尺寸不决定配对。
 - **不同润饰项目的输出范围不同。** NEF 处理可以恢复 FX。单独应用 D-Lighting 时保留拍摄画幅，直接裁切则按所选框保存。
 - **刷入其他固件之前，先把图像区域改回 FX。** 原厂固件和不含照片工具的包没有新画幅的参数，取景可能反复重试或保持黑屏。
-- **高速画面捕捉中不能用新增画幅。** C15/C30 只能选 FX 和 DX；C60/C120 与原厂一样不能选择图像区域。
+- **高速画面捕捉中不能用新增画幅。** C15/C30 只能选 FX 和 DX；C60/C120 与原厂一样不能选择图像区域。图像区域不是 FX 或 DX 时，按钮不会调用 C 档（v0.5.10 起）。**v0.5.9 及更早版本中，请先选 FX 或 DX 再用按钮调用 C 档：以其他图像区域连拍后立即调用，相机可能停止响应。** 任何图像区域下，连拍后都请等相机处理完照片再调用 C 档，否则相机可能变得迟缓且按键无反应；v0.5.10 会在处理完成前拒绝切换。
 - **软件显示的裁切名称可能不对。** 实际像素尺寸正确，但元数据借用了原厂已有的裁切代码：exiftool 把 4:3 显示为“5:4 Crop”，2.39:1 显示为“3:2 Crop”，65:24 显示为“2.8x Movie Crop”。
 
 画幅尺寸见[照片裁切指南](photo-crop.md)。
@@ -73,12 +73,12 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.9, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.10, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 
 - **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
-- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in Single-point AF. To film birds, set Subject detection to Birds; with Auto, bird detection is weaker. See [the guide](subject-detection.md#english).
+- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in Single-point AF. To film birds, set Subject detection to Birds; with Auto, bird detection is weaker. **Do not use Bird AF Boost of v0.5.9 with the 65:24 or 2.39:1 image area: the camera can stop responding until the battery is removed.** This is fixed in v0.5.10, tried on one Z8. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture
 
@@ -123,7 +123,7 @@ See the [SDR HEIF guide](sdr-heif.md).
 - **Pairing uses the actual RAW image area.** Subject to the other pairing rules, an uncropped DX NEF can pair with an FX or uncropped 4:3 NEF, but not a physically cropped DX NEF. The size of a companion JPEG or HEIF does not decide eligibility.
 - **Retouch operations use different areas.** NEF processing can recover the FX frame. Standalone D-Lighting retains the shooting area. Trim saves the selected rectangle.
 - Return the image area to FX before installing other firmware. Stock firmware and packages without the still-photo tools lack the parameters for the new areas; live view can keep retrying or stay black.
-- The added areas are not available in high-speed frame capture. C15/C30 offer only FX and DX; at C60/C120 Choose image area is unavailable, as on the stock camera.
+- The added areas are not available in high-speed frame capture. C15/C30 offer only FX and DX; at C60/C120 Choose image area is unavailable, as on the stock camera. While the image area is not FX or DX, a button does not recall C modes (since v0.5.10). **With v0.5.9 or earlier, select FX or DX before recalling a C mode with a button: the camera can stop responding when that is done right after a burst with another image area.** With any image area, wait until the camera has finished the pictures of a burst before recalling a C mode; otherwise it can become slow and not react to its buttons. v0.5.10 refuses the change until then.
 - Pixel dimensions are correct, but the metadata reuses existing stock crop codes: exiftool shows 4:3 as "5:4 Crop", 2.39:1 as "3:2 Crop" and 65:24 as "2.8x Movie Crop".
 
 See the [still crop guide](photo-crop.md).

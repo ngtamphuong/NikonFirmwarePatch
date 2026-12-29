@@ -25,6 +25,7 @@ typedef uint64_t (*stock_call)(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintp
 static inline int32_t word(uintptr_t at) { return *(const volatile int32_t *)at; }
 static inline int64_t wide(uintptr_t at) { return *(const volatile int64_t *)at; }
 static inline int half(uintptr_t at) { return *(const volatile int16_t *)at; }
+static inline int uhalf(uintptr_t at) { return (int)*(const volatile uint16_t *)at; }
 static inline int in_dram(uintptr_t at) { return (at >= 0xA00000000u && at < 0xA80000000u) || (at >= 0xE00000000u && at < 0xE80000000u); }
 static inline int bird_imax(int a, int b) { return b > a ? b : a; }
 static inline int bird_imin(int a, int b) { return b < a ? b : a; }
@@ -52,8 +53,33 @@ static uint32_t picture_of(const struct bird_memory *m, uint32_t number)
     return best && (int32_t)(last - best->picture) > EARLIER ? best->picture + EARLIER : last;
 }
 
+/* Active recognition frame dimensions (fw x fh) from the frame descriptor *(in + 0x28),
+ * falling back to m->asked; returns 0 (fail closed) if neither yields valid dims. */
+static int frame_dims(uintptr_t in, const struct bird_memory *m, int *fw, int *fh)
+{
+    uintptr_t desc = (uintptr_t)wide(in + 0x28);
+    struct bird_asked a;
+
+    if (in_dram(desc) && (desc & 1u) == 0u) {
+        int w = uhalf(desc + 0x36);
+        int h = uhalf(desc + 0x38);
+
+        if (bird_dim_ok(w, h)) {
+            *fw = w;
+            *fh = h;
+            return 1;
+        }
+    }
+    if (bird_get(&a, &m->asked, sizeof a) && bird_dim_ok(a.fw, a.fh)) {
+        *fw = a.fw;
+        *fh = a.fh;
+        return 1;
+    }
+    return 0;
+}
+
 /* Takes the hits of this look for the rules.  The stock firmware comes by with every picture, twice for one look while AF runs: what lies there the second time is what `hand_on` has left. */
-static void take(struct bird_memory *m, uintptr_t in, uintptr_t hits)
+static void take(struct bird_memory *m, uintptr_t in, uintptr_t hits, int fw, int fh)
 {
     const uint32_t result = (uint32_t)word(in + RESULT);
     struct bird_looks l;
@@ -64,6 +90,8 @@ static void take(struct bird_memory *m, uintptr_t in, uintptr_t hits)
     l.picture = picture_of(m, result);
     l.number = m->looks.number + 1u;
     l.held = *(const volatile uint8_t *)(in + AF_ON) != 0;
+    l.fw = fw;
+    l.fh = fh;
     l.x = wide(in + WINDOW);
     l.y = wide(in + WINDOW + 8);
     l.scale = wide(in + WINDOW + 16);
@@ -81,16 +109,19 @@ static void take(struct bird_memory *m, uintptr_t in, uintptr_t hits)
 }
 
 /* The track manager gets the one bird that the rules hold, and nothing else. */
-static void hand_on(uintptr_t hits, const struct bird_target *t)
+static void hand_on(uintptr_t hits, const struct bird_target *t, int fw, int fh)
 {
     for (int i = 0; i < 6; i++)
         *(volatile int32_t *)(hits + NAMES[i].slot * SLOT + NUMBER) = 0;
     for (int i = 0; i < BIRD_PARTS && t->shown; i++) {
         uintptr_t s = hits + NAMES[OF_PART[i]].slot * SLOT;
-        const int32_t v[8] = { bird_inside(t->part[i].x, 384), bird_inside(t->part[i].y, 256), t->part[i].w, t->part[i].h, -1, SCORE, NAMES[OF_PART[i]].slot, NAMES[OF_PART[i]].name };
+        int cx, cy, pw, ph;
 
         if (!t->part[i].on)
             continue;
+        bird_fit_axis(t->part[i].x, t->part[i].w, fw, &cx, &pw);
+        bird_fit_axis(t->part[i].y, t->part[i].h, fh, &cy, &ph);
+        const int32_t v[8] = { cx, cy, pw, ph, -1, SCORE, NAMES[OF_PART[i]].slot, NAMES[OF_PART[i]].name };
         for (int j = 0; j < 8; j++)
             ((volatile int32_t *)s)[j] = v[j];
         *(volatile int32_t *)(s + NUMBER) = 1;
@@ -108,10 +139,15 @@ uint64_t z8_bird_hits(uintptr_t in, uintptr_t b, REST)
         if (z8_bird_af_on())
             m->seen[m->nseen++ % BIRD_SEEN] = (struct bird_seen){ (uint32_t)word(in + PICTURE), TAPPED };
         if (bird_runs_m(m) && in_dram(hits)) {
-            if ((uintptr_t)wide(in + OF_HITS) == hits)
-                take(m, in, hits);
-            if (bird_get(&t, &m->target, sizeof t) && bird_area_current(m, t.area))
-                hand_on(hits, &t);
+            int fw, fh;
+
+            if (frame_dims(in, m, &fw, &fh)) {
+                if ((uintptr_t)wide(in + OF_HITS) == hits)
+                    take(m, in, hits, fw, fh);
+                if (bird_get(&t, &m->target, sizeof t) && t.fw == fw && t.fh == fh &&
+                    bird_state_current(m, t.area, fw, fh))
+                    hand_on(hits, &t, fw, fh);
+            }
         }
     }
     return STOCK(0x40FEEDF4)(in, b, c, d, e, f, g, h);
@@ -143,20 +179,25 @@ uint64_t z8_bird_window(uintptr_t in, uintptr_t out, REST)
     int of_w, of_h, w, t, step[2], n[2], x, y;
     struct bird_asked a;
     struct bird_wanted q;
+    struct bird_target tgt;
     volatile int64_t *map;
     int64_t scale;
 
     if (!m || !z8_bird_af_on() || word(in + 8) != (int)BIRD_SUBJECT)
         return r;
-    a = (struct bird_asked){ .area = word(in), .x = half(in + 0x14), .y = half(in + 0x16), .w = half(in + 0x10), .h = half(in + 0x12) };
+    w = half(in + 0x32);
+    t = half(in + 0x34);
+    if (!bird_dim_ok(w, t))
+        return r;
+    a = (struct bird_asked){ .area = word(in), .x = half(in + 0x14), .y = half(in + 0x16), .w = half(in + 0x10), .h = half(in + 0x12), .fw = w, .fh = t };
     bird_put(&m->asked, &a, sizeof a);
     of_w = half(0xA047CE260);
     of_h = half(0xA047CE268);
-    w = half(in + 0x32);
-    t = half(in + 0x34);
     map = (volatile int64_t *)(uintptr_t)wide(out + 0x18);
-    if (!r || !map || w <= 0 || t <= 0 || of_w <= 0 || of_h <= 0 || !bird_runs_m(m) ||
-        !bird_get(&q, &m->wanted, sizeof q) || !bird_area_current(m, m->target.area))
+    if (!r || !map || of_w <= 0 || of_h <= 0 || !bird_runs_m(m) ||
+        !bird_get(&q, &m->wanted, sizeof q) || q.fw != w || q.fh != t ||
+        !bird_get(&tgt, &m->target, sizeof tgt) || tgt.fw != w || tgt.fh != t ||
+        !bird_state_current(m, tgt.area, w, t))
         return r;
     scale = bird_imin(bird_imax(q.scale, bird_imax((1024 * w + of_w - 1) / of_w, (1024 * t + of_h - 1) / of_h)), 1024);
     x = side(q.x, scale, w, w, of_w, step, n);
@@ -199,13 +240,16 @@ static void call_focused(uintptr_t in, int focused)
 uint64_t z8_bird_lens(uintptr_t in, uintptr_t b, REST)
 {
     struct bird_memory *m = bird_mem();
+    struct bird_target t;
     int focused = -1;
     uint64_t r;
 
-    if (m && bird_runs_m(m) && bird_area_current(m, m->target.area))
+    if (m && bird_runs_m(m) && bird_get(&t, &m->target, sizeof t) &&
+        bird_state_current(m, t.area, t.fw, t.fh))
         focused = z8_bird_lens_order(m, in, (uintptr_t)wide(in + 8));
     r = STOCK(0x40E0F660)(in, b, c, d, e, f, g, h);
-    if (focused >= 0 && bird_area_current(m, m->target.area))
+    if (focused >= 0 && bird_get(&t, &m->target, sizeof t) &&
+        bird_state_current(m, t.area, t.fw, t.fh))
         call_focused(in, focused);
     return r;
 }

@@ -7,14 +7,14 @@
 #include "bird_tune.h"
 
 /* The size is a multiple of eight. */
-static inline void clear(void *p, unsigned long size)
+static inline OPT_PRESERVE_ALL void clear(void *p, unsigned long size)
 {
     for (unsigned long *q = p; size; size -= 8)
         *q++ = 0;
 }
 
 /* The value at a share of n sorted ones, between two of them. */
-static inline double between(double share, int n, int *k)
+static inline OPT_PRESERVE_ALL double between(double share, int n, int *k)
 {
     double at = share * (n - 1);
 
@@ -22,7 +22,7 @@ static inline double between(double share, int n, int *k)
     return at - *k;
 }
 
-static inline double mix(double a, double b, double t) { return t >= .5 ? b - (b - a) * (1 - t) : a + (b - a) * t; }
+static inline OPT_PRESERVE_ALL double mix(double a, double b, double t) { return t >= .5 ? b - (b - a) * (1 - t) : a + (b - a) * t; }
 
 /* The work on pixels lies in the bank birdnp_v2: that of the rules is full. */
 #ifdef Z8_BIRD_AF_HOST_TEST

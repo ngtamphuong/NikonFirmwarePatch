@@ -21,6 +21,16 @@ Stock turns multiple exposure (0700050Eh) and HDR overlay (07000685h) off when a
 the three timed-shooting state machines of the capture service (40FC8C58h).  A recall must not change settings or end a
 running series, so while one of them is on or running the C mode is not recalled and the release mode stays as it was.
 
+Image area: the rule 40ED90D0h (effective area 219Eh) turns every area but FX and DX into FX for C15 and C30, and uses FX
+for C120 and DX for C60.  Stock recalls nothing that changes the area, but a recalled C mode does.  On a Z8 the camera
+froze when a C mode was recalled right after a CL burst with another area.  With an area other than FX and DX, selected
+or in use, C modes are therefore not recalled, and nothing is recalled from them.
+
+Frames in process: in FX too, the camera became slow and stopped taking input when C30 was recalled right after a CL
+burst.  Every still capture, C15..C120 included, takes its RAW buffer from pool 39h (4104DEA4h, the only place) and
+returns it when the picture is finished.  4104D6CCh is the stock test "every buffer of the pool is free", which stock uses
+before it divides the capture memory anew.  Until it is true, the recall to or from a C mode is refused in the same way.
+
 Menu: the stock Release mode page lists Continuous high-speed >, Continuous low-speed > and Single frame.  A fourth row,
 "Extended high-speed >" (translated in z8patch/translations.py), opens a page
 of its own with 15, 30, 60 and 120 fps, built like the stock Continuous high-speed page (states 24Fh and 309h).  The
@@ -43,6 +53,8 @@ FILE = 0xA02A613A0                              # the file name argument stock u
 LINE = 0x71CC
 ID_MODE, ID_FUNCTIONS = 0x06001A92, 0x060017D7  # stored release mode; ticked functions, bit 11 = Release mode
 BLOCKERS = (0x0700050E, 0x07000685)             # multiple exposure, HDR overlay
+AREAS = (0x219E, 0x07000603)                    # image area in use, selected: 0 FX, 1 DX, above 1 the others
+POOL_FREE, POOL_RAW = 0x4104D6CC, 0x39         # (pool) -> 1 when all its buffers are free; RAW buffers of still captures
 # State words of the timed-shooting machines, with the idle test of the stock stop function of each
 MACHINE_A = 0xA03BC7628                         # 40FBEC44h: idle when 0 or 4
 MACHINES = (0xA03BC8060, 0xA03BC7818)           # 40FC08BCh, 40FBC424h: running when 1..3
@@ -138,6 +150,13 @@ def code(rows_at):
     for ident in BLOCKERS:
         get(ident)
         b.cbnz_w(0, 'press_done')
+    for ident in AREAS:
+        get(ident)
+        b.cmp_wi(0, 1)
+        b.b_cond('hi', 'press_done')
+    b.mov_w(0, POOL_RAW)
+    b.bl(POOL_FREE)
+    b.tbz_w(0, 0, 'press_done')
     b.mov_x64(8, MACHINE_A)
     b.ldr_w(8, 8, 0)
     b.raw(0x321E0108)                           # orr w8,w8,#4

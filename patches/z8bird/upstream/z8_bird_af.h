@@ -11,7 +11,7 @@
 
 struct z8_af_subject_packet;
 
-#if __STDC_HOSTED__
+#if __STDC_HOSTED__ && !defined(Z8_BIRD_AF_HOST_TEST)
 static inline int z8_bird_af_on(void) { return 0; }
 static inline void z8_bird_af_set(int on) { (void)on; }
 static inline uint32_t z8_bird_af_turn(void) { return 0u; }

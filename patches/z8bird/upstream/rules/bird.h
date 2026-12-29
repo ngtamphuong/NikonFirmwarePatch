@@ -63,7 +63,7 @@ struct bird_thing {
     signed char cls, cut, certain, followed, has_head, eye, eye_on;          /* certain: the mean of the looks has been that of a bird beyond doubt; followed: the image tracker saw the held bird go to this picture; has_head, eye: the last look showed them; eye_on: the bird shows its eye */
 };
 
-struct bird_part { double x, y, w, h, score; int on; };          /* middle and size in px of 384 x 256 */
+struct bird_part { double x, y, w, h, score; int on; };          /* middle and size in px of fw x fh */
 struct bird_view { double x, y, width; };
 struct bird_look { struct bird_view win; double age; int kind, target, serial, t; };          /* t: the look of the finder before it */
 struct bird_try { struct bird_box b; int on, serial, since, n; };
@@ -100,6 +100,7 @@ struct bird {
     double ask[2];                          /* mean size asked for, px */
     struct bird_point point, cells;         /* AF point; size of a wide area in phase cells */
     int area, every, held, how, t;          /* pictures from look to look; AF-ON; the settings in force; looks of the finder */
+    int fw, fh;                             /* active recognition coordinate space, px (e.g. 384x256, 384x160, 384x144) */
     int corner, tile, idle, made, ids;
     int obj, main;                          /* the held bird, its place in the pool and its number */
     unsigned int ms, before;                /* when the picture of the last call was taken, and that of the finder's look before */
@@ -152,6 +153,7 @@ struct bird_focus {
 };
 
 void bird_start(struct bird *s, const struct bird_net *net, int area, int every);
+void bird_frame(struct bird *s, int fw, int fh);
 void bird_again(struct bird *s);                                            /* AF-ON was let go or pressed once more: nothing of the bird before counts ... */
 int bird_stays(const struct bird *s);                                       /* ... but for one that is proven, was seen in the last look and lies where the AF area asks for it: then nothing starts anew */
 int bird_in_sight(const struct bird *s);                                    /* 1: a network has seen the held bird just now */

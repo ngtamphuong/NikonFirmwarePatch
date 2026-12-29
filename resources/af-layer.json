@@ -393,17 +393,17 @@
       },
       {
         "offset": "0x792000",
-        "bytes": 61652,
+        "bytes": 65252,
         "purpose": "bird AF boost: code",
-        "old_sha256": "e4ca353d64586c579e53daaf121babc60e7a43c78e56ba6dea4a3610dee983b9",
-        "new_sha256": "8b33a1904fb44e3a2c36c4be4c0b01aa45f38955abbb3c0fd51d93b47e27f02d"
+        "old_sha256": "35968ddf925bb8f6b48dc5ab58e242df6613dc190134661570e177341ea88c37",
+        "new_sha256": "ac07c1bd4fbfcbb9c1478e3ae41f44802ece9b57a2a1390db2f3390e634cebd5"
       },
       {
         "offset": "0xcb1440",
         "bytes": 4,
         "purpose": "bird AF boost: order to the lens",
         "old_sha256": "52cfb98fd5483510f96be6105137831a32e8117a26e4c28f4ec4a929380c224c",
-        "new_sha256": "4d306949c15f7b7836f65aff07469c450381ecdd9cf18b37af02fc7ea18b3310"
+        "new_sha256": "5d63466de1f8b4553fe7c4353c81e44adb97c3baf94d625c3bdb1b7329e763c5"
       },
       {
         "offset": "0xd3a540",
@@ -431,7 +431,7 @@
         "bytes": 4,
         "purpose": "bird AF boost: window of the next look",
         "old_sha256": "e2bceb7080f364e8a7db6441477895b2e99dca7b56c6fcf26f308b8847ed913f",
-        "new_sha256": "4fe1062fba1bf397e9f843b730c225e752effa080d2d97fd7ac662a592fbc107"
+        "new_sha256": "75e39569e2510062a121f8e09a95723aca9408cee1655f47fa48565e766168f2"
       },
       {
         "offset": "0xf8dcdc",
@@ -500,17 +500,17 @@
       },
       {
         "offset": "0x792000",
-        "bytes": 61652,
+        "bytes": 65252,
         "purpose": "bird AF boost: code",
-        "old_sha256": "e4ca353d64586c579e53daaf121babc60e7a43c78e56ba6dea4a3610dee983b9",
-        "new_sha256": "8b33a1904fb44e3a2c36c4be4c0b01aa45f38955abbb3c0fd51d93b47e27f02d"
+        "old_sha256": "35968ddf925bb8f6b48dc5ab58e242df6613dc190134661570e177341ea88c37",
+        "new_sha256": "ac07c1bd4fbfcbb9c1478e3ae41f44802ece9b57a2a1390db2f3390e634cebd5"
       },
       {
         "offset": "0xcb1440",
         "bytes": 4,
         "purpose": "bird AF boost: order to the lens",
         "old_sha256": "52cfb98fd5483510f96be6105137831a32e8117a26e4c28f4ec4a929380c224c",
-        "new_sha256": "4d306949c15f7b7836f65aff07469c450381ecdd9cf18b37af02fc7ea18b3310"
+        "new_sha256": "5d63466de1f8b4553fe7c4353c81e44adb97c3baf94d625c3bdb1b7329e763c5"
       },
       {
         "offset": "0xd3a540",
@@ -538,7 +538,7 @@
         "bytes": 4,
         "purpose": "bird AF boost: window of the next look",
         "old_sha256": "e2bceb7080f364e8a7db6441477895b2e99dca7b56c6fcf26f308b8847ed913f",
-        "new_sha256": "4fe1062fba1bf397e9f843b730c225e752effa080d2d97fd7ac662a592fbc107"
+        "new_sha256": "75e39569e2510062a121f8e09a95723aca9408cee1655f47fa48565e766168f2"
       },
       {
         "offset": "0xf8dcdc",

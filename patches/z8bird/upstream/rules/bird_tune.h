@@ -8,7 +8,7 @@
 
 /* The finder; first value while AF is released, second while it is held.  By class where there are six */
 static const double LOW[2] = { -5, -1 };               /* least sum of the looks at a candidate */
-static const double SMALLEST[6] = { 8, 8, 1, 1, 8, 8 };                      /* px of 384 x 256 */
+static const double SMALLEST[6] = { 8, 8, 1, 1, 8, 8 };                      /* px of fw x fh */
 #define SLACK 15                        /* misses of a candidate */
 #define TRIES 9                         /* scores after which a miss ends it */
 #define FITS 1.2                        /* oddness up to which a hit can be the bird */

@@ -158,7 +158,7 @@ final class BuilderModel {
     }
 
     /// The README example identity of this release.
-    static let defaultVersion = "04.18"
+    static let defaultVersion = "05.10"
 
     var versionValid: Bool { version.range(of: #"^[0-9]{2}\.[0-9]{2}$"#, options: .regularExpression) != nil }
     var tagValid: Bool { tag.range(of: #"^[a-z][0-9]$"#, options: .regularExpression) != nil }
