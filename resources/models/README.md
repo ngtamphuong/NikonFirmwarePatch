@@ -1,4 +1,4 @@
-# Subject-detection models and single-point AF data
+# Subject-detection models, Bird AF Boost models and single-point AF data
 
 Third-party files, unmodified. The tool checks each SHA-256 before using a file. They are not
 covered by this repository's GPL notice for its own code; each group keeps its own terms.
@@ -6,7 +6,7 @@ covered by this repository's GPL notice for its own code; each group keeps its o
 
 ## Models / 模型
 
-`PCNNP700.BIN`, `PCNNP740.BIN`, `PCNNP744_V4.BIN`, `PCNNP750_CAL.BIN`, `PCNNP754.BIN`, `QDATA_ANI_V2.BIN`, `QDATA_VEH_V2.BIN`
+`PCNNP700.BIN`, `PCNNP740.BIN`, `PCNNP744_V4.BIN`, `PCNNP750_CAL.BIN`, `PCNNP754.BIN`, `QDATA_ANI_V2.BIN`, `QDATA_VEH_V2.BIN`; for Bird AF Boost `BIRDFIND.BIN`, `BIRDEXAM.BIN`
 
 - Source: [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models), commit `4b5f8cd16d96eb1477e1054904aabc198cb29973`, folder `optimized_models`
 - Copyright (c) 2026 YCX81 and repository contributors

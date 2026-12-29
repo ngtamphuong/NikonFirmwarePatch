@@ -86,7 +86,7 @@ internal static partial class Program
                     Assert(Find("Build")?.Current.IsEnabled==false,mode+" rejected even with system interpreter on PATH");
                     return;
                 }
-                await Until(()=>{app.Refresh();return app.MainWindowTitle.Contains("v0.5.8");},mode+" setup");
+                await Until(()=>{app.Refresh();return app.MainWindowTitle.Contains("v0.5.9");},mode+" setup");
                 app.Refresh();
                 string core=app.Modules.Cast<ProcessModule>().First(m=>m.ModuleName=="coreclr.dll").FileName;
                 string desktop=app.Modules.Cast<ProcessModule>().First(m=>m.ModuleName!.Equals("PresentationFramework.dll",StringComparison.OrdinalIgnoreCase)).FileName;

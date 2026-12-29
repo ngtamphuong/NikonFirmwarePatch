@@ -235,6 +235,8 @@ SOURCE_FILES=(
     'docs/subject-detection.md',
     'resources/subject-models.json',
     'resources/af-layer.json',
+    'resources/models/BIRDEXAM.BIN',
+    'resources/models/BIRDFIND.BIN',
     'resources/models/EXCEPTIONS.md',
     'resources/models/LICENSE',
     'resources/models/NOTICE-single-point.txt',
@@ -257,6 +259,43 @@ SOURCE_FILES=(
     'patches/z8subject/patcher.py',
     'patches/z8spaf/__init__.py',
     'patches/z8spaf/patcher.py',
+    'patches/z8bird/__init__.py',
+    'patches/z8bird/bird_entry.c',
+    'patches/z8bird/bird_port.c',
+    'patches/z8bird/patcher.py',
+    'patches/z8bird/port/m1/z8_m1_u384_arm64.h',
+    'patches/z8bird/port/nfp_state.h',
+    'patches/z8bird/port/z8_ai_hub_abi.h',
+    'patches/z8bird/port/z8_c2_hd.h',
+    'patches/z8bird/port/z8_faceprio_abi.h',
+    'patches/z8bird/port/z8_nf_shared.h',
+    'patches/z8bird/port/z8_xm6_c2_probe.h',
+    'patches/z8bird/upstream/README.md',
+    'patches/z8bird/upstream/bird_hooks.c',
+    'patches/z8bird/upstream/bird_link.h',
+    'patches/z8bird/upstream/bird_packet.c',
+    'patches/z8bird/upstream/bird_task.c',
+    'patches/z8bird/upstream/core2-slot35.bin',
+    'patches/z8bird/upstream/core2/xm6_slot33_reid.c',
+    'patches/z8bird/upstream/core2/xm6_slot36_m1u384_entry.c',
+    'patches/z8bird/upstream/core2/z8_elf2_slot35_36.ld',
+    'patches/z8bird/upstream/core2/z8_m1_u384_slot36_abi.h',
+    'patches/z8bird/upstream/core2/z8_m1_u384_xm6_runtime.c',
+    'patches/z8bird/upstream/core2/z8_m1_u384_xm6_runtime.h',
+    'patches/z8bird/upstream/rules/bird.h',
+    'patches/z8bird/upstream/rules/bird_all.c',
+    'patches/z8bird/upstream/rules/bird_focus.c',
+    'patches/z8bird/upstream/rules/bird_inside.h',
+    'patches/z8bird/upstream/rules/bird_math.h',
+    'patches/z8bird/upstream/rules/bird_motion.c',
+    'patches/z8bird/upstream/rules/bird_rules.c',
+    'patches/z8bird/upstream/rules/bird_tune.h',
+    'patches/z8bird/upstream/z8_bird_af.h',
+    'patches/z8bird/upstream/z8_hd_crop.c',
+    'patches/z8bird/upstream/z8_hd_crop.h',
+    'patches/z8bird/upstream/z8_hd_crop_neon.c',
+    'patches/z8bird/upstream/z8_subject_select_abi.h',
+    'patches/z8bird/upstream/z8_xm6_reid_abi.h',
     'patches/z8track/__init__.py',
     'patches/z8track/patcher.py',
     'patches/z8track/track.c',
@@ -471,7 +510,7 @@ CODE_FILES=('resources/precapture.bin', 'resources/opengate.bin', 'resources/ana
             'resources/area-quick.bin', 'resources/area-thumbnail.bin', 'resources/heif-drive.bin', 'resources/heif-movie.bin',
             'resources/heif-icc.bin', 'resources/precapture-menu.bin', 'resources/framing-fixes.bin', 'resources/area-rawfx.bin',
             'resources/area-marks.bin', 'resources/about.bin', 'resources/area-overlay.bin',
-            'resources/area-retouch.bin', 'resources/area-hlg-develop.bin', 'resources/area-c120.bin', 'resources/track.bin')
+            'resources/area-retouch.bin', 'resources/area-hlg-develop.bin', 'resources/area-c120.bin', 'resources/track.bin', 'resources/bird.bin')
 MANIFEST='release-manifest.json'
 # Separate post-production download: the F LUT with its identity, numerical checks, guide and license,
 # flattened into one folder (archive name -> checkout path). It carries no firmware code.
@@ -512,7 +551,8 @@ def check_release(path,expected_commit=None):
         raw=files[unit['resource']]
         need(len(raw)==unit['bytes'] and digest(raw)==unit['sha256'],'Unreviewed machine code: '+name)
     pins={r['file']:(r['file_bytes'],r['file_sha256']) for r in json.loads(files['resources/subject-models.json'])['models']}
-    pins.update({n:(p['bytes'],p['sha256']) for n,p in json.loads(files['resources/af-layer.json'])['single_point_files'].items()})
+    layer=json.loads(files['resources/af-layer.json'])
+    for group in ('single_point_files','bird_boost_files'):pins.update({n:(p['bytes'],p['sha256']) for n,p in layer[group].items()})
     need({'resources/models/'+n for n in pins}>=set(MODEL_FILES),'Model file without a pin')
     for name,(size,sha) in pins.items():
         raw=files['resources/models/'+name];need(len(raw)==size and digest(raw)==sha,'Unreviewed model file: '+name)

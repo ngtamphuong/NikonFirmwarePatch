@@ -17,15 +17,25 @@ internal sealed class Session
 
     // Subject detection and AF; what is off keeps Nikon's models and logic.
     public static readonly string[] SubjectNames = ["People", "Animals", "Birds", "Vehicles", "Airplanes"];
-    public static readonly string[] AfNames = ["Subject detection in Single-point AF", "Steadier subject tracking"];
+    public static readonly string[] AfNames = ["Subject detection in Single-point AF", "Steadier subject tracking", "Bird AF Boost"];
+    public const int Birds = 2, BirdBoost = 2;          // both replace the bird detection, so only one can be on
+    const int DefaultAf = 3;                     // Bird AF Boost is opt-in
     public int SubjectMask { get; private set; } = (1 << SubjectNames.Length) - 1;
-    public int AfMask { get; private set; } = (1 << AfNames.Length) - 1;
+    public int AfMask { get; private set; } = DefaultAf;
     public ModelFiles? Models { get; set; }
     public bool HasSubject(int i) => (SubjectMask & (1 << i)) != 0;
     public bool HasAf(int i) => (AfMask & (1 << i)) != 0;
-    public void SetSubject(int i, bool on) => SubjectMask = on ? SubjectMask | (1 << i) : SubjectMask & ~(1 << i);
-    public void SetAf(int i, bool on) => AfMask = on ? AfMask | (1 << i) : AfMask & ~(1 << i);
-    public void AllAf(bool select) { SubjectMask = select ? (1 << SubjectNames.Length) - 1 : 0; AfMask = select ? (1 << AfNames.Length) - 1 : 0; }
+    public void SetSubject(int i, bool on)
+    {
+        SubjectMask = on ? SubjectMask | (1 << i) : SubjectMask & ~(1 << i);
+        if (on && i == Birds) AfMask &= ~(1 << BirdBoost);
+    }
+    public void SetAf(int i, bool on)
+    {
+        AfMask = on ? AfMask | (1 << i) : AfMask & ~(1 << i);
+        if (on && i == BirdBoost) SubjectMask &= ~(1 << Birds);
+    }
+    public void AllAf(bool select) { SubjectMask = select ? (1 << SubjectNames.Length) - 1 : 0; AfMask = select ? DefaultAf : 0; }
     public string AfText => string.Join(T(", "), SubjectNames.Where((_, i) => HasSubject(i))
         .Concat(AfNames.Where((_, i) => HasAf(i))).Select(n => T(n)));
 
@@ -33,7 +43,7 @@ internal sealed class Session
     public Inspection? Facts { get; set; }
     public Request? Frozen { get; private set; }
     public bool ToolkitOk => Kit != null;
-    public string Version { get; set; } = "04.17";
+    public string Version { get; set; } = "04.18";
     public string Tag { get; set; } = "p0";
     public string Folder { get; set; } = "";
     public bool Advanced { get; set; }

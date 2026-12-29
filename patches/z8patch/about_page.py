@@ -14,7 +14,7 @@ ENTER = (0x286, 0x28B, 0x29F, 0x2AE)
 # One shared UTF-16 block for all languages. The Build line is filled after
 # composition, just like the two ordinary package identity strings.
 COMMON = 0x40BA2000
-FIXED = ('NikonFirmwarePatch', 'Z8 C 3.11   NFP 0.5.8',
+FIXED = ('NikonFirmwarePatch', 'Z8 C 3.11   NFP 0.5.9',
          '(C) 2026 Xinmiao Zhao', 'and contributors', 'Patch: GPL-3.0-only')
 BUILD = COMMON + sum(len(v.encode('utf-16le')) for v in FIXED)
 REPOSITORY = 'github.com/XinmiaoZhao/NikonFirmwarePatch'

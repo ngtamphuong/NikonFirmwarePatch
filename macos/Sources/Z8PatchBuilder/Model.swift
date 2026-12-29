@@ -59,7 +59,7 @@ final class BuilderModel {
     // Subject detection and AF; what is off keeps Nikon's models and logic.
     var modelFiles = ModelFiles()
     var subjects = Set(SubjectID.allCases)
-    var afOptions = Set(AFOption.allCases)
+    var afOptions = AFOption.defaults
 
     var version: String { didSet { if version != oldValue { refreshOutputName() } } }
     var tag: String { didSet { if tag != oldValue { refreshOutputName() } } }
@@ -147,7 +147,7 @@ final class BuilderModel {
     var hasSessionChoices: Bool {
         if case .empty = input {
             return selected.count != FeatureID.allCases.count || subjects.count != SubjectID.allCases.count
-                || afOptions.count != AFOption.allCases.count
+                || afOptions != AFOption.defaults
         }
         return true
     }
@@ -158,7 +158,7 @@ final class BuilderModel {
     }
 
     /// The README example identity of this release.
-    static let defaultVersion = "04.17"
+    static let defaultVersion = "04.18"
 
     var versionValid: Bool { version.range(of: #"^[0-9]{2}\.[0-9]{2}$"#, options: .regularExpression) != nil }
     var tagValid: Bool { tag.range(of: #"^[a-z][0-9]$"#, options: .regularExpression) != nil }
@@ -228,16 +228,18 @@ final class BuilderModel {
     func selectAll() { selected = Set(FeatureID.allCases); refreshOutputName() }
     func clearSelection() { selected.removeAll(); refreshOutputName() }
 
-    func selectAllAF() { subjects = Set(SubjectID.allCases); afOptions = Set(AFOption.allCases); refreshOutputName() }
+    func selectAllAF() { subjects = Set(SubjectID.allCases); afOptions = AFOption.defaults; refreshOutputName() }
     func clearAF() { subjects.removeAll(); afOptions.removeAll(); refreshOutputName() }
 
     func set(_ id: SubjectID, _ on: Bool) {
         if on { subjects.insert(id) } else { subjects.remove(id) }
+        if on, id == .birds { afOptions.remove(.birdBoost) }   // both replace the bird detection
         refreshOutputName()
     }
 
     func set(_ id: AFOption, _ on: Bool) {
         if on { afOptions.insert(id) } else { afOptions.remove(id) }
+        if on, id == .birdBoost { subjects.remove(.birds) }
         refreshOutputName()
     }
 
@@ -430,7 +432,7 @@ final class BuilderModel {
         input = .empty
         selected = Set(FeatureID.allCases)
         subjects = Set(SubjectID.allCases)
-        afOptions = Set(AFOption.allCases)
+        afOptions = AFOption.defaults
         focused = .videoRecording
         version = BuilderModel.defaultVersion
         tag = "p0"

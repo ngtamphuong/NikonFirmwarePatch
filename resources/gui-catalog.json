@@ -834,18 +834,18 @@
         {
           "level": "caution",
           "title": {
-            "en": "Some Adobe software may reject C120 NEFs",
-            "zh-Hans": "\u90e8\u5206 Adobe \u8f6f\u4ef6\u53ef\u80fd\u6253\u4e0d\u5f00 C120 NEF",
-            "zh-Hant": "\u90e8\u5206 Adobe \u8edf\u9ad4\u53ef\u80fd\u7121\u6cd5\u958b\u555f C120 NEF"
+            "en": "Lightroom does not open C120 NEFs",
+            "zh-Hans": "Lightroom \u6253\u4e0d\u5f00 C120 NEF",
+            "zh-Hant": "Lightroom \u7121\u6cd5\u958b\u555f C120 NEF"
           },
           "detail": {
-            "en": "NX Studio 1.11.0 exported both HE and HE\u2605 samples at 4128\u00d72752. With Still-photo tools, you can also process one NEF at a time in the camera. Consider RAW+JPEG for important shoots.",
-            "zh-Hans": "NX Studio 1.11.0 \u53ef\u5c06 HE \u548c HE\u2605 \u6837\u7247\u5bfc\u51fa\u4e3a 4128\u00d72752\u3002\u642d\u914d\u7167\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u673a\u5185\u5355\u5f20\u5904\u7406\u3002\u91cd\u8981\u62cd\u6444\u5efa\u8bae\u9009 RAW\uff0bJPEG\u3002",
-            "zh-Hant": "NX Studio 1.11.0 \u53ef\u5c07 HE \u548c HE\u2605 \u6a23\u7247\u532f\u51fa\u70ba 4128\u00d72752\u3002\u642d\u914d\u76f8\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u76f8\u6a5f\u5167\u9010\u5f35\u8655\u7406\u3002\u91cd\u8981\u62cd\u651d\u5efa\u8b70\u9078 RAW\uff0bJPEG\u3002"
+            "en": "NX Studio 1.11.0 exported both HE and HE\u2605 samples at 4128\u00d72752. With Still-photo tools, you can also process one NEF at a time in the camera. For Adobe software, shoot RAW+JPEG.",
+            "zh-Hans": "NX Studio 1.11.0 \u53ef\u5c06 HE \u548c HE\u2605 \u6837\u7247\u5bfc\u51fa\u4e3a 4128\u00d72752\u3002\u642d\u914d\u7167\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u673a\u5185\u5355\u5f20\u5904\u7406\u3002\u4f7f\u7528 Adobe \u8f6f\u4ef6\u65f6\u8bf7\u9009 RAW\uff0bJPEG\u3002",
+            "zh-Hant": "NX Studio 1.11.0 \u53ef\u5c07 HE \u548c HE\u2605 \u6a23\u7247\u532f\u51fa\u70ba 4128\u00d72752\u3002\u642d\u914d\u76f8\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u76f8\u6a5f\u5167\u9010\u5f35\u8655\u7406\u3002\u4f7f\u7528 Adobe \u8edf\u9ad4\u6642\u8acb\u9078 RAW\uff0bJPEG\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "C120 NEF \u5728\u90e8\u5206 Adobe \u8f6f\u4ef6\u4e2d\u53ef\u80fd\u65e0\u6cd5\u6253\u5f00"
+            "quote": "Lightroom \u6253\u4e0d\u5f00 C120 NEF"
           }
         },
         {

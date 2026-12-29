@@ -8,7 +8,7 @@ import struct
 import subprocess
 import tempfile
 from patches.z8prores.package import require, sha
-from .linker import link
+from .linker import join, link
 
 ROOT = Path(__file__).resolve().parents[2]
 FLAGS = ['--target=aarch64-none-elf','-O2','-ffreestanding','-fno-builtin','-fno-stack-protector',
@@ -56,10 +56,18 @@ for _name, _folder, _base, _limit in (
 SPECS['track'] = dict(source='patches/z8track/track.c', cave=0x408D0000, limit=0x408F0000, entry='track_commit_hook',
                       flags=['-Oz' if f=='-O2' else f for f in FLAGS]+['-mcpu=cortex-a53','-std=gnu11','-mno-outline-atomics'])
 
+_BIRD = [f for f in FLAGS if f not in ('-O2','-mgeneral-regs-only')]+['-Oz','-mcpu=cortex-a53','-std=gnu17','-mno-outline-atomics','-ffp-contract=off','-fno-math-errno','-DZ8_BHC_STANDALONE_NEON']
+_WHOLE = [*_BIRD,'-mgeneral-regs-only']         # code that runs in the camera's own tasks
+SPECS['bird'] = dict(source='patches/z8bird/bird_entry.c', cave=0x408F2000, limit=0x40910000, entry='nfp_bird_packet', flags=_WHOLE,
+                     include=['patches/z8bird/port','patches/z8bird/upstream'],
+                     more=[('patches/z8bird/bird_port.c',_BIRD),('patches/z8bird/upstream/bird_task.c',_BIRD),('patches/z8bird/upstream/bird_hooks.c',_WHOLE),
+                           ('patches/z8bird/upstream/bird_packet.c',_WHOLE),('patches/z8bird/upstream/rules/bird_all.c',_BIRD),
+                           ('patches/z8bird/upstream/z8_hd_crop.c',_WHOLE),('patches/z8bird/upstream/z8_hd_crop_neon.c',_BIRD)])
+
 
 def source_files(name):
-    if name=='track':
-        folder=ROOT/'patches/z8track'
+    if name in ('track','bird'):
+        folder=ROOT/'patches'/('z8'+name)
         return {p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(folder.rglob('*')) if p.suffix in ('.c','.h')}
     if 'folder' in SPECS[name]:
         folder=ROOT/SPECS[name]['folder']
@@ -78,18 +86,23 @@ def compile_unit(name, compiler='clang'):
         spec['flags']=[*spec['flags'],*[f'-D{k}={v:#x}' for k,v in sorted(asm_defines().items())]]
     with tempfile.TemporaryDirectory(prefix='nikon-patch-compile-') as folder:
         obj = Path(folder)/'patch.o'
-        cmd = [compiler,*spec['flags'],'-c',str(ROOT/spec['source']),'-o',str(obj)]
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        require(result.returncode==0, 'Compiler failed: '+result.stderr[-5000:])
+        def build(source, flags):
+            include = [x for folder in spec.get('include',()) for x in ('-I',str(ROOT/folder))]
+            result = subprocess.run([compiler,*flags,*include,'-c',str(ROOT/source),'-o',str(obj)], capture_output=True, text=True)
+            require(result.returncode==0, 'Compiler failed: '+result.stderr[-5000:])
+            return obj.read_bytes()
+        raw = build(spec['source'], spec['flags'])
+        if 'more' in spec:
+            raw = join([raw,*(build(*unit) for unit in spec['more'])])
         if 'asm_base' in spec:
             from .asm import link_elf
-            code, entries, relocations=link_elf(obj.read_bytes(),spec['asm_base'])
+            code, entries, relocations=link_elf(raw,spec['asm_base'])
             require(spec['asm_base']+len(code)<=spec['limit'],'Assembly exceeds its reserved area')
             symbols={k:dict(va=hex(v),bytes=0) for k,v in entries.items()}
         elif name=='opengate':
             from patches.z8opengate.linker import link_elf
-            raw, entries, relocations = link_elf(obj.read_bytes())
-            code = bytearray(raw)
+            image, entries, relocations = link_elf(raw)
+            code = bytearray(image)
             offset = 0x40960CBC-0x40960000
             require(code[offset:offset+4]==bytes.fromhex('1f1100b9'), 'D9 display seam differs')
             target = entries['og_leave_display_hook']
@@ -98,7 +111,7 @@ def compile_unit(name, compiler='clang'):
             require(len(code)<0xF000, 'Open-gate code reaches private state')
             symbols = {k:dict(va=hex(v),bytes=0) for k,v in entries.items()}
         else:
-            code, sections, symbols, relocations = link(obj.read_bytes(), spec['cave'], spec['limit'], spec['entry'])
+            code, sections, symbols, relocations = link(raw, spec['cave'], spec['limit'], spec['entry'])
     return code, dict(bytes=len(code),sha256=sha(code),symbols=symbols,source_sha256=source_files(name),
                       compiler=subprocess.check_output([compiler,'--version'],text=True).splitlines()[0],
                       flags=spec['flags'],resource='resources/'+name+'.bin')

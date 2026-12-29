@@ -1,17 +1,17 @@
-> 当前四组版本 v0.5.8 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.9 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.8；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.9；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
 - **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
-- **不含 Bird AF Boost。** 不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md)。
+- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点等不受支持的 AF 区域中，“鸟类”使用它的侦测模型配合原厂逻辑；试用时视频中的鸟类侦测不如照片模式。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
 
-- **C120 NEF 在部分 Adobe 软件中可能无法打开。** Adobe DNG Converter 18.1.1 无法转换本次测试的 C120 高效率和高效率★原片。使用 Lightroom 或 Camera Raw 前，请先用样片确认。可用 NX Studio 1.11.0 将两种样片导出为 4128×2752 的 TIFF，或在安装照片工具的机身上进行单张 NEF 处理。重要拍摄建议选 RAW＋JPEG。
+- **Lightroom 打不开 C120 NEF。** 在一台 Mac 上用 Lightroom 试过 C120 高效率★原片，无法打开；修改文件头标签后的四个副本同样打不开。Adobe DNG Converter 18.1.1 也无法转换高效率和高效率★样片。目前没有固件端的解决办法。可用 NX Studio 1.11.0 将两种样片导出为 4128×2752 的 16 位 TIFF 再导入 Lightroom，或在安装照片工具的机身上进行单张 NEF 处理。需要直接使用 Adobe 软件时，请选 RAW＋JPEG。
 - **C120 机内处理固定为 S。** 拍摄 C120 RAW 只需要 RAW 预拍摄。机内单张 NEF 处理还需要照片工具，输出为 4128×2752，L 和 M 不可选。普通照片保留原先的处理尺寸。
 - **预拍不支持无损压缩。** C15 和 C30 提供 FX/L 或 DX/L，C60 固定 DX/L，C120 固定 FX 视角 S。四档均支持 HE／HE★。普通拍摄的无损设置暂按 HE★ 记录，退出后恢复。高速画面捕捉不支持 HLG、HEIF 或副卡独立 JPEG 尺寸。
 - **近满卡处理仍按 JPEG 计划。** 剩余张数已计入 NEF 及普通 JPEG 品质，但拍摄准入、提交预留、自动溢出换卡和 r／缓冲显示仍沿用原厂高速 JPEG 计划；排队等待写入的 NEF 没有全部预留空间。显示张数不能作为可写 NEF 数量的保证。数据库拒绝登记时会尝试 JPEG 回退，包括 RAW-only 设置；每张目标卡都应留足空间。
@@ -73,16 +73,16 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.8, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.9, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 
 - **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
-- **Bird AF Boost is not included.** `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#english).
+- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in AF-area modes it does not support, such as Single-point; in use, bird detection in video seemed weaker than in photo mode. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture
 
-- **Some Adobe software may not open C120 NEFs.** Adobe DNG Converter 18.1.1 failed to convert the C120 HE and HE★ samples. Test your version of Lightroom or Camera Raw before a shoot. NX Studio 1.11.0 rendered both samples and exported 4128×2752 TIFFs. You can also process individual NEFs in the camera with Still-photo tools. Consider RAW+JPEG for important shoots.
+- **Lightroom does not open C120 NEFs.** A C120 HE★ NEF was tried in Lightroom on one Mac and did not open; neither did four copies with changed header tags. Adobe DNG Converter 18.1.1 also failed to convert the HE and HE★ samples. There is no fix in the firmware at present. NX Studio 1.11.0 exports both as 4128×2752 16-bit TIFFs, which you can import into Lightroom. You can also process individual NEFs in the camera with Still-photo tools. If you work in Adobe software, shoot C120 in RAW+JPEG.
 - **C120 processing is fixed at S.** RAW pre-capture alone records C120 NEFs. Include Still-photo tools to process them individually at 4128×2752. L and M are disabled. Other NEFs retain their previous size setting.
 - Pre-capture supports HE and HE★. C15/C30 offer FX/L or DX/L, C60 uses DX/L and C120 uses S with the FX field of view. A saved lossless setting uses HE★ until ordinary shooting resumes. HLG, HEIF and separate secondary JPEG sizes are unavailable.
 - Admission, reservations, overflow switching and r/buffer display retain the stock JPEG plan, although the remaining-shot estimate includes NEF and ordinary JPEG quality. Queued NEFs are not all reserved. Database refusal attempts JPEG fallback even for RAW-only. Keep space on each destination card; the displayed count is not a guaranteed NEF capacity.

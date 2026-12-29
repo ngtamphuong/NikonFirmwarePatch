@@ -175,7 +175,7 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
     return img, detail, rows
 
 
-AF_OPTIONS = ('single-point','tracking')
+AF_OPTIONS = ('single-point','tracking','bird-boost')
 
 
 def selected_af(names):
@@ -186,6 +186,7 @@ def selected_af(names):
 
 def af_layer(img, chosen, folder, compiler, code_source):
     """AF options, added after the feature groups. Their bytes are pinned in resources/af-layer.json."""
+    from patches.z8bird import patcher as bird
     out = {}
     if 'single-point' in chosen:
         from patches.z8spaf import patcher as spaf
@@ -194,7 +195,13 @@ def af_layer(img, chosen, folder, compiler, code_source):
     if 'tracking' in chosen:
         from patches.z8track import patcher as track
         code,meta = load('track',code_source,compiler)
-        out['tracking'] = track.apply(img,code,{k:int(v['va'],16) for k,v in meta['symbols'].items()})
+        after = {k:int(v['va'],16) for k,v in meta['symbols'].items()}
+        out['tracking'] = track.apply(img,code,after,shared=(bird.PACKET_SITE,) if 'bird-boost' in chosen else ())
+    if 'bird-boost' in chosen:
+        require(folder is not None,'Bird AF Boost needs the folder with its networks')
+        code,meta = load('bird',code_source,compiler)
+        out['bird-boost'] = bird.apply(img,code,{k:int(v['va'],16) for k,v in meta['symbols'].items()},bird.load(folder),
+                                       after['track_packet_hook'] if 'tracking' in chosen else bird.STOCK_PACKET)
     return out
 
 
@@ -207,6 +214,8 @@ def build(eg, version, tag, features, compiler='clang', code_source='prebuilt', 
     # Networks are pinned one by one and touch no feature bytes, so they stay outside the feature recipes.
     from patches.z8subject.patcher import edits as subject_edits, selected_subjects
     subjects = selected_subjects(subjects)
+    # Both put their own network in the place of Nikon's Birds network.
+    require('birds' not in subjects or 'bird-boost' not in selected_af(af),'Bird AF Boost and the Birds model exclude each other; select one of them')
     require(not subjects or models is not None, 'Replacing subject-detection models needs the model folder')
     for e in subject_edits(eg,subjects,models) if subjects else ():
         img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])

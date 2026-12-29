@@ -14,7 +14,7 @@ public sealed record Request(string Input, int Mask, string Version, string Tag,
     public string[] Features => Ids.Where((_, i) => (Mask & (1 << i)) != 0).ToArray();
     public static readonly IReadOnlyList<string> SubjectIds = Array.AsReadOnly(
         new[] { "people", "animals", "birds", "vehicles", "airplanes" });
-    public static readonly IReadOnlyList<string> AfIds = Array.AsReadOnly(new[] { "single-point", "tracking" });
+    public static readonly IReadOnlyList<string> AfIds = Array.AsReadOnly(new[] { "single-point", "tracking", "bird-boost" });
     public string[] Subjects => SubjectIds.Where((_, i) => (SubjectMask & (1 << i)) != 0).ToArray();
     public string[] AfOptions => AfIds.Where((_, i) => (AfMask & (1 << i)) != 0).ToArray();
     // Options that are off are left out for patch.py, which keeps Nikon's models and logic.
@@ -28,7 +28,7 @@ public sealed record Request(string Input, int Mask, string Version, string Tag,
     {
         Require(Mask is >=1 and <=15 && Regex.IsMatch(Version, @"\A[0-9]{2}\.[0-9]{2}\z")
             && Regex.IsMatch(Tag, @"\A[a-z][0-9]\z"), "Request");
-        Require(SubjectMask is >=0 and <=31 && AfMask is >=0 and <=3, "AF options");
+        Require(SubjectMask is >=0 and <=31 && AfMask is >=0 and <=7 && !((SubjectMask & 4) != 0 && (AfMask & 4) != 0), "AF options");
         LocalPath(Input);
         Require(Path.GetFullPath(Destination) == Destination && Path.IsPathFullyQualified(Destination)
                 && Path.GetFileName(Destination).Length > 0, "Destination");

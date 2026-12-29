@@ -116,11 +116,19 @@ final class BuildIntegrationTests: XCTestCase {
     }
 
     func testSubjectModelsAndAFOptions() async throws {
+        try await compareWithCLI("af", SubjectID.allCases, [.singlePoint, .tracking])
+    }
+
+    func testBirdAFBoost() async throws {
+        try await compareWithCLI("boost", SubjectID.allCases.filter { $0 != .birds }, AFOption.allCases)
+    }
+
+    private func compareWithCLI(_ name: String, _ subjects: [SubjectID], _ options: [AFOption]) async throws {
         let env = try env()
-        let dir = try scratch("af")
+        let dir = try scratch(name)
         var r = request(env, FeatureID.allCases, folder: dir.appendingPathComponent("app"))
-        r.subjects = SubjectID.allCases
-        r.afOptions = AFOption.allCases
+        r.subjects = subjects
+        r.afOptions = options
         let outcome = try await BuildPipeline(runner: ToolRunner(layout: env.layout)).run(r) { _ in }
         let cliFolder = dir.appendingPathComponent("cli")
         let out = try await cli(env, [env.stock.path, "--features"] + r.featureArgs + r.afArgs

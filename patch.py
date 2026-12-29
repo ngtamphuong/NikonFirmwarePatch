@@ -25,8 +25,9 @@ def main():
     ap.add_argument('--subject-models', nargs='+', choices=SUBJECTS, default=[],
                     help='Subjects whose detection models are replaced; the others keep Nikon models')
     ap.add_argument('--af-options', nargs='+', choices=AF_OPTIONS, default=[],
-                    help='single-point: subject detection in Single-point AF; tracking: steadier subject tracking')
-    ap.add_argument('--models', type=Path, help='Use the model and single-point AF files in another folder; default: resources/models')
+                    help='single-point: subject detection in Single-point AF; tracking: steadier subject tracking; '
+                         'bird-boost: Bird AF Boost (experimental; not together with --subject-models birds)')
+    ap.add_argument('--models', type=Path, help='Use the model, single-point AF and Bird AF Boost files in another folder; default: resources/models')
     ap.add_argument('--code-source', choices=['prebuilt', 'source'], default='prebuilt',
                     help='Native patch code: reviewed prebuilt Release bytes (default), or explicitly compile from source')
     ap.add_argument('--compiler', help='Clang executable; requires --code-source source; default clang')
@@ -38,8 +39,10 @@ def main():
         ap.error('Building requires --version and --output; use --check for read-only inspection')
     if a.check and (a.subject_models or a.af_options or a.output or a.version or a.tag != 'p0' or a.interactive or a.compiler or a.code_source != 'prebuilt'):
         ap.error('--check cannot be combined with output options')
-    if a.models and not a.subject_models and 'single-point' not in a.af_options:
-        ap.error('--models requires --subject-models or --af-options single-point')
+    if a.models and not a.subject_models and not {'single-point', 'bird-boost'} & set(a.af_options):
+        ap.error('--models requires --subject-models or --af-options single-point or bird-boost')
+    if 'birds' in a.subject_models and 'bird-boost' in a.af_options:
+        ap.error('--subject-models birds and --af-options bird-boost exclude each other; select one of them')
     models = a.models or MODELS
     if a.interactive:
         print('1: Video recording / 视频录制\n2: Log colour / Log 色彩\n3: Still photo tools / SDR HEIF＋照片裁切\n4: RAW pre-capture / RAW 预拍摄\n5: All / 全选')

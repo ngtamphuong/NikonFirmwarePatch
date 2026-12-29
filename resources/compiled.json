@@ -4019,6 +4019,868 @@
         "-mno-outline-atomics"
       ],
       "resource": "resources/track.bin"
+    },
+    "bird": {
+      "bytes": 61652,
+      "sha256": "8b33a1904fb44e3a2c36c4be4c0b01aa45f38955abbb3c0fd51d93b47e27f02d",
+      "symbols": {
+        "$x": {
+          "va": "0x40900dd0",
+          "bytes": 0
+        },
+        "nfp_bird_packet": {
+          "va": "0x408f2000",
+          "bytes": 0
+        },
+        "nfp_packet": {
+          "va": "0x408f2248",
+          "bytes": 4
+        },
+        "nfp_bird_picture": {
+          "va": "0x408f2058",
+          "bytes": 0
+        },
+        "nfp_picture": {
+          "va": "0x408f224c",
+          "bytes": 212
+        },
+        "nfp_bird_core2": {
+          "va": "0x408f20a0",
+          "bytes": 0
+        },
+        "nfp_core2_starts": {
+          "va": "0x408f2320",
+          "bytes": 40
+        },
+        "nfp_bird_hits": {
+          "va": "0x408f20f0",
+          "bytes": 344
+        },
+        "once": {
+          "va": "0x408f2414",
+          "bytes": 128
+        },
+        "tapped": {
+          "va": "0x408f2564",
+          "bytes": 176
+        },
+        "OUTLINED_FUNCTION_4": {
+          "va": "0x408ff270",
+          "bytes": 16
+        },
+        "now_us": {
+          "va": "0x408f2c30",
+          "bytes": 60
+        },
+        "OUTLINED_FUNCTION_0": {
+          "va": "0x408ff234",
+          "bytes": 20
+        },
+        "in_ram": {
+          "va": "0x408f30b4",
+          "bytes": 48
+        },
+        "OUTLINED_FUNCTION_1": {
+          "va": "0x408ff248",
+          "bytes": 20
+        },
+        "cached_plane": {
+          "va": "0x408f2c6c",
+          "bytes": 188
+        },
+        "forget": {
+          "va": "0x408f2d28",
+          "bytes": 40
+        },
+        "dsp_of": {
+          "va": "0x408f2d60",
+          "bytes": 168
+        },
+        "flying": {
+          "va": "0x408f30e4",
+          "bytes": 120
+        },
+        "core2_idle": {
+          "va": "0x408f315c",
+          "bytes": 52
+        },
+        "free_slot": {
+          "va": "0x408f3190",
+          "bytes": 168
+        },
+        "mailbox_idle": {
+          "va": "0x408f37bc",
+          "bytes": 84
+        },
+        "OUTLINED_FUNCTION_3": {
+          "va": "0x408ff268",
+          "bytes": 8
+        },
+        "clear": {
+          "va": "0x408fd034",
+          "bytes": 20
+        },
+        "came_back": {
+          "va": "0x408f3810",
+          "bytes": 24
+        },
+        "OUTLINED_FUNCTION_2": {
+          "va": "0x408ff25c",
+          "bytes": 12
+        },
+        "$d": {
+          "va": "0x40900100",
+          "bytes": 0
+        },
+        "crop_picture": {
+          "va": "0x408f36e0",
+          "bytes": 28
+        },
+        "crop_strip": {
+          "va": "0x408f36fc",
+          "bytes": 64
+        },
+        "crop_flush": {
+          "va": "0x408f373c",
+          "bytes": 12
+        },
+        "memcpy": {
+          "va": "0x408f2350",
+          "bytes": 32
+        },
+        "memset": {
+          "va": "0x408f2370",
+          "bytes": 28
+        },
+        "m1_rom_civac": {
+          "va": "0x408f238c",
+          "bytes": 112
+        },
+        "z8_fp_bird_get_strip_scratch": {
+          "va": "0x408f23fc",
+          "bytes": 24
+        },
+        "z8_fp_bird_get_picture_room": {
+          "va": "0x408f2494",
+          "bytes": 20
+        },
+        "z8_fp_bird_snapshot_l0": {
+          "va": "0x408f24a8",
+          "bytes": 188
+        },
+        "z8_fp_bird_copy_strip_nv12_hd": {
+          "va": "0x408f2614",
+          "bytes": 1564
+        },
+        "z8_c2_hd_dsp_va": {
+          "va": "0x408f2d50",
+          "bytes": 16
+        },
+        "z8_c2_hd_state": {
+          "va": "0x408f2e08",
+          "bytes": 44
+        },
+        "z8_c2_hd_restore_slot29": {
+          "va": "0x408f2e34",
+          "bytes": 4
+        },
+        "z8_c2_hd_open": {
+          "va": "0x408f2e38",
+          "bytes": 636
+        },
+        "z8_xm6_c2_dispatch_neupro_registry": {
+          "va": "0x408f3238",
+          "bytes": 960
+        },
+        "z8_c2_hd_crop": {
+          "va": "0x408f3610",
+          "bytes": 208
+        },
+        "nfp_bird_worker": {
+          "va": "0x408f3748",
+          "bytes": 116
+        },
+        "cells.box": {
+          "va": "0x408f7e7a",
+          "bytes": 12
+        },
+        "share": {
+          "va": "0x408f6cc4",
+          "bytes": 76
+        },
+        "flush": {
+          "va": "0x408f6db8",
+          "bytes": 84
+        },
+        "too_small.least": {
+          "va": "0x408f7f38",
+          "bytes": 6
+        },
+        "nfp_finder": {
+          "va": "0x408f7f40",
+          "bytes": 8
+        },
+        "examiner_task": {
+          "va": "0x408f6e0c",
+          "bytes": 136
+        },
+        "OUTLINED_FUNCTION_5": {
+          "va": "0x408ff280",
+          "bytes": 12
+        },
+        "OUTLINED_FUNCTION_6": {
+          "va": "0x408ff28c",
+          "bytes": 24
+        },
+        "OUTLINED_FUNCTION_7": {
+          "va": "0x408ff2a4",
+          "bytes": 24
+        },
+        "tell": {
+          "va": "0x408f4c88",
+          "bytes": 704
+        },
+        "ask_finder": {
+          "va": "0x408f4f48",
+          "bytes": 152
+        },
+        "fits": {
+          "va": "0x408f6e94",
+          "bytes": 140
+        },
+        "bird_get": {
+          "va": "0x408f8b38",
+          "bytes": 96
+        },
+        "look_up": {
+          "va": "0x408f4fe0",
+          "bytes": 64
+        },
+        "turn": {
+          "va": "0x408f5020",
+          "bytes": 4044
+        },
+        "box_of": {
+          "va": "0x408f6f20",
+          "bytes": 72
+        },
+        "decides": {
+          "va": "0x408f6f68",
+          "bytes": 40
+        },
+        "sure": {
+          "va": "0x408f6f90",
+          "bytes": 124
+        },
+        "remember": {
+          "va": "0x408f700c",
+          "bytes": 92
+        },
+        "bird_put": {
+          "va": "0x408f8630",
+          "bytes": 60
+        },
+        "follow": {
+          "va": "0x408f716c",
+          "bytes": 644
+        },
+        "went": {
+          "va": "0x408f73f0",
+          "bytes": 244
+        },
+        "since": {
+          "va": "0x408f70a4",
+          "bytes": 200
+        },
+        "bring": {
+          "va": "0x408f7698",
+          "bytes": 284
+        },
+        "cut_out": {
+          "va": "0x408f74e4",
+          "bytes": 436
+        },
+        "draw": {
+          "va": "0x408f7800",
+          "bytes": 676
+        },
+        "PART": {
+          "va": "0x40900050",
+          "bytes": 176
+        },
+        "has": {
+          "va": "0x408fbaec",
+          "bytes": 68
+        },
+        "ex": {
+          "va": "0x408fd5b0",
+          "bytes": 172
+        },
+        "lens_says": {
+          "va": "0x408f6b54",
+          "bytes": 72
+        },
+        "lens_on_cells": {
+          "va": "0x408f7b20",
+          "bytes": 264
+        },
+        "lens_reach": {
+          "va": "0x408f6b9c",
+          "bytes": 140
+        },
+        "WAITS": {
+          "va": "0x408f7e70",
+          "bytes": 10
+        },
+        "lens_steps_of": {
+          "va": "0x408f6c28",
+          "bytes": 156
+        },
+        "lens_magnifies": {
+          "va": "0x408f7aa4",
+          "bytes": 124
+        },
+        "z8_bird_decode": {
+          "va": "0x408f38c0",
+          "bytes": 1252
+        },
+        "z8_bird_af_exam": {
+          "va": "0x408f3da4",
+          "bytes": 1716
+        },
+        "z8_bird_af_turn": {
+          "va": "0x408f4458",
+          "bytes": 2000
+        },
+        "z8_bird_lens_order": {
+          "va": "0x408f5fec",
+          "bytes": 2920
+        },
+        "bird_runs_m": {
+          "va": "0x408f82e4",
+          "bytes": 100
+        },
+        "NAMES": {
+          "va": "0x408f88a0",
+          "bytes": 18
+        },
+        "bird_area_current": {
+          "va": "0x408f83a8",
+          "bytes": 120
+        },
+        "OF_PART": {
+          "va": "0x408f88c0",
+          "bytes": 4
+        },
+        "side": {
+          "va": "0x408f866c",
+          "bytes": 216
+        },
+        "z8_bird_hits": {
+          "va": "0x408f7f50",
+          "bytes": 916
+        },
+        "z8_bird_window": {
+          "va": "0x408f8420",
+          "bytes": 528
+        },
+        "z8_bird_lens": {
+          "va": "0x408f8744",
+          "bytes": 300
+        },
+        "z8_bird_af_packet.at": {
+          "va": "0x408f8ba0",
+          "bytes": 4
+        },
+        "z8_bird_af_on": {
+          "va": "0x408f88d0",
+          "bytes": 124
+        },
+        "z8_bird_af_set": {
+          "va": "0x408f894c",
+          "bytes": 28
+        },
+        "z8_bird_af_packet": {
+          "va": "0x408f8968",
+          "bytes": 464
+        },
+        "limit": {
+          "va": "0x408f8fc0",
+          "bytes": 108
+        },
+        "sum": {
+          "va": "0x408f902c",
+          "bytes": 140
+        },
+        "SMALLEST": {
+          "va": "0x40900020",
+          "bytes": 48
+        },
+        "body_of": {
+          "va": "0x408fd98c",
+          "bytes": 452
+        },
+        "cut_off": {
+          "va": "0x408fdb50",
+          "bytes": 116
+        },
+        "takes": {
+          "va": "0x408fdbc4",
+          "bytes": 276
+        },
+        "starter": {
+          "va": "0x408fdfe0",
+          "bytes": 212
+        },
+        "near_bird": {
+          "va": "0x408fe0b4",
+          "bytes": 260
+        },
+        "same_place": {
+          "va": "0x408fe1b8",
+          "bytes": 212
+        },
+        "new_thing": {
+          "va": "0x408fe28c",
+          "bytes": 384
+        },
+        "moved": {
+          "va": "0x408fe450",
+          "bytes": 140
+        },
+        "may_lock": {
+          "va": "0x408fe4dc",
+          "bytes": 192
+        },
+        "lock": {
+          "va": "0x408fe59c",
+          "bytes": 208
+        },
+        "let_go": {
+          "va": "0x408f9a2c",
+          "bytes": 96
+        },
+        "find_head": {
+          "va": "0x408f9a8c",
+          "bytes": 1412
+        },
+        "show": {
+          "va": "0x408fa010",
+          "bytes": 372
+        },
+        "sweep": {
+          "va": "0x408fa184",
+          "bytes": 96
+        },
+        "on_bird": {
+          "va": "0x408fe66c",
+          "bytes": 84
+        },
+        "eye_in": {
+          "va": "0x408fe6c0",
+          "bytes": 200
+        },
+        "eye_says": {
+          "va": "0x408fe788",
+          "bytes": 80
+        },
+        "part_of": {
+          "va": "0x408fe7d8",
+          "bytes": 88
+        },
+        "look_at_bird": {
+          "va": "0x408fa6e4",
+          "bytes": 172
+        },
+        "window": {
+          "va": "0x408fa864",
+          "bytes": 244
+        },
+        "VIEWS": {
+          "va": "0x408ff820",
+          "bytes": 16
+        },
+        "ahead": {
+          "va": "0x408fa958",
+          "bytes": 40
+        },
+        "look_at": {
+          "va": "0x408fa790",
+          "bytes": 212
+        },
+        "OUTLINED_FUNCTION_13": {
+          "va": "0x408ff308",
+          "bytes": 20
+        },
+        "AGAIN": {
+          "va": "0x40900100",
+          "bytes": 32
+        },
+        "found": {
+          "va": "0x408fb340",
+          "bytes": 560
+        },
+        "read_look": {
+          "va": "0x408fafd4",
+          "bytes": 876
+        },
+        "gain": {
+          "va": "0x408fe830",
+          "bytes": 396
+        },
+        "iou": {
+          "va": "0x408fde48",
+          "bytes": 108
+        },
+        "dist": {
+          "va": "0x408fdcd8",
+          "bytes": 72
+        },
+        "on_place": {
+          "va": "0x408fb850",
+          "bytes": 224
+        },
+        "worth_a_try": {
+          "va": "0x408fb930",
+          "bytes": 132
+        },
+        "fold": {
+          "va": "0x408fdeb4",
+          "bytes": 52
+        },
+        "OUTLINED_FUNCTION_10": {
+          "va": "0x408ff2d4",
+          "bytes": 12
+        },
+        "anew": {
+          "va": "0x408fbb94",
+          "bytes": 72
+        },
+        "inside": {
+          "va": "0x408fbd14",
+          "bytes": 44
+        },
+        "cut": {
+          "va": "0x408ff860",
+          "bytes": 1084
+        },
+        "taps": {
+          "va": "0x408fe9bc",
+          "bytes": 356
+        },
+        "on_sensor": {
+          "va": "0x408fcfbc",
+          "bytes": 36
+        },
+        "leans": {
+          "va": "0x408fcfe0",
+          "bytes": 84
+        },
+        "touches": {
+          "va": "0x408feb20",
+          "bytes": 168
+        },
+        "at_share": {
+          "va": "0x408febc8",
+          "bytes": 160
+        },
+        "OUTLINED_FUNCTION_9": {
+          "va": "0x408ff2c8",
+          "bytes": 12
+        },
+        "bent": {
+          "va": "0x408fd048",
+          "bytes": 36
+        },
+        "counts": {
+          "va": "0x408fed50",
+          "bytes": 76
+        },
+        "covered": {
+          "va": "0x408fed9c",
+          "bytes": 280
+        },
+        "sort": {
+          "va": "0x408fec94",
+          "bytes": 188
+        },
+        "ln": {
+          "va": "0x408fdee8",
+          "bytes": 160
+        },
+        "OUTLINED_FUNCTION_12": {
+          "va": "0x408ff2f4",
+          "bytes": 20
+        },
+        "spread_from": {
+          "va": "0x408ff000",
+          "bytes": 416
+        },
+        "aside": {
+          "va": "0x408fef84",
+          "bytes": 124
+        },
+        "goes": {
+          "va": "0x408fd65c",
+          "bytes": 116
+        },
+        "can_be": {
+          "va": "0x408ff1a0",
+          "bytes": 148
+        },
+        "reads": {
+          "va": "0x408fd6d0",
+          "bytes": 140
+        },
+        "returns": {
+          "va": "0x408fd75c",
+          "bytes": 120
+        },
+        "late": {
+          "va": "0x408fd8e8",
+          "bytes": 56
+        },
+        "odd": {
+          "va": "0x408fdd20",
+          "bytes": 296
+        },
+        "speed": {
+          "va": "0x408fdf88",
+          "bytes": 88
+        },
+        "drop": {
+          "va": "0x408fe40c",
+          "bytes": 68
+        },
+        "OUTLINED_FUNCTION_11": {
+          "va": "0x408ff2e0",
+          "bytes": 20
+        },
+        "OUTLINED_FUNCTION_8": {
+          "va": "0x408ff2bc",
+          "bytes": 12
+        },
+        "EYE_EVEN": {
+          "va": "0x408ff830",
+          "bytes": 16
+        },
+        "EYE_NONE": {
+          "va": "0x408ff840",
+          "bytes": 16
+        },
+        "LOW": {
+          "va": "0x408ff850",
+          "bytes": 16
+        },
+        "corner": {
+          "va": "0x408fec68",
+          "bytes": 44
+        },
+        "share_of": {
+          "va": "0x408feeb4",
+          "bytes": 140
+        },
+        "part": {
+          "va": "0x408fef40",
+          "bytes": 68
+        },
+        "bird_window": {
+          "va": "0x408f8bb0",
+          "bytes": 1040
+        },
+        "bird_in_area": {
+          "va": "0x408f90b8",
+          "bytes": 268
+        },
+        "bird_step": {
+          "va": "0x408f91c4",
+          "bytes": 2152
+        },
+        "bird_speed": {
+          "va": "0x408fa1e4",
+          "bytes": 40
+        },
+        "bird_goes": {
+          "va": "0x408fa20c",
+          "bytes": 384
+        },
+        "bird_aim": {
+          "va": "0x408fa38c",
+          "bytes": 856
+        },
+        "bird_between": {
+          "va": "0x408fa980",
+          "bytes": 60
+        },
+        "bird_answer": {
+          "va": "0x408fa9bc",
+          "bytes": 1560
+        },
+        "bird_trial": {
+          "va": "0x408fb570",
+          "bytes": 736
+        },
+        "bird_blur": {
+          "va": "0x408fb9b4",
+          "bytes": 32
+        },
+        "bird_in_sight": {
+          "va": "0x408fb9d4",
+          "bytes": 44
+        },
+        "bird_proven": {
+          "va": "0x408fba00",
+          "bytes": 36
+        },
+        "bird_stays": {
+          "va": "0x408fba24",
+          "bytes": 200
+        },
+        "bird_again": {
+          "va": "0x408fbb30",
+          "bytes": 100
+        },
+        "bird_start": {
+          "va": "0x408fbbdc",
+          "bytes": 196
+        },
+        "bird_patch_cut": {
+          "va": "0x408fbca0",
+          "bytes": 116
+        },
+        "bird_patch_find": {
+          "va": "0x408ffc9c",
+          "bytes": 900
+        },
+        "bird_read": {
+          "va": "0x408fbd40",
+          "bytes": 4732
+        },
+        "bird_follow_start": {
+          "va": "0x408fd06c",
+          "bytes": 12
+        },
+        "bird_follow_as": {
+          "va": "0x408fd078",
+          "bytes": 36
+        },
+        "bird_follow": {
+          "va": "0x408fd09c",
+          "bytes": 1300
+        },
+        "bird_lens": {
+          "va": "0x408fd7d4",
+          "bytes": 64
+        },
+        "bird_in_focus": {
+          "va": "0x408fd814",
+          "bytes": 212
+        },
+        "bird_focus_start": {
+          "va": "0x408fd920",
+          "bytes": 108
+        },
+        "bhc_zero_bytes": {
+          "va": "0x40900c50",
+          "bytes": 20
+        },
+        "bhc_phase_b_convert_and_burst_strip": {
+          "va": "0x40900c64",
+          "bytes": 356
+        },
+        "z8_bhc_validate_dims": {
+          "va": "0x40900120",
+          "bytes": 104
+        },
+        "z8_bhc_required_scratch_bytes": {
+          "va": "0x40900188",
+          "bytes": 152
+        },
+        "z8_bhc_clamp_src_roi": {
+          "va": "0x40900220",
+          "bytes": 140
+        },
+        "z8_bhc_compute_src_roi": {
+          "va": "0x409002ac",
+          "bytes": 96
+        },
+        "z8_bhc_copy_nv12_strip_from_planes": {
+          "va": "0x4090030c",
+          "bytes": 528
+        },
+        "z8_hd_crop_frame": {
+          "va": "0x4090051c",
+          "bytes": 1844
+        },
+        "z8_nv12_strip_to_bgr_planar_luma_neon": {
+          "va": "0x40900dd0",
+          "bytes": 700
+        },
+        "z8_nv12_strip_to_bgr_planar_neon": {
+          "va": "0x4090108c",
+          "bytes": 4
+        },
+        "z8_memcpy64_nc_neon": {
+          "va": "0x40901090",
+          "bytes": 68
+        }
+      },
+      "source_sha256": {
+        "patches/z8bird/bird_entry.c": "ae74d2708abba8722809ba8b3924471f09023e786d5673937f18bb88e8a01962",
+        "patches/z8bird/bird_port.c": "31abdc5da8a876ffd1b300c0d4b289830aec8890afb1bcc8159238674a50e5bf",
+        "patches/z8bird/port/m1/z8_m1_u384_arm64.h": "6dd3b30822409499d2183b7c8434392b7abe3a45192a4218470f4eb463e746c5",
+        "patches/z8bird/port/nfp_state.h": "3cf11e24bb4d8968534336d24f2415d691ca5d398aab2c56c37d0a3fb868a824",
+        "patches/z8bird/port/z8_ai_hub_abi.h": "3c9c556a67edfbc8afcf25c85d12559fc2aed89f6e33826246acd7addaef935b",
+        "patches/z8bird/port/z8_c2_hd.h": "99c18b91ee2270276411e716c13d5efd21a067c49fc3d70b6efb47999b909fa4",
+        "patches/z8bird/port/z8_faceprio_abi.h": "e2b71c27c9a939a9497022d25d1677cab2e543135b0e385d8b374909e4094d49",
+        "patches/z8bird/port/z8_nf_shared.h": "5343e2ba9ba6bbdf9177ad4e63426c88532ebc2396c6fb91add4e357996314a0",
+        "patches/z8bird/port/z8_xm6_c2_probe.h": "faa1b1023bae3d7e3caaf6086a77905bd2231ee1afed2db5f022205c7e658b59",
+        "patches/z8bird/upstream/bird_hooks.c": "de5e257d9918ed3c9790fc977b0e80394bb9695c649be8cfff82f66d8dfdba61",
+        "patches/z8bird/upstream/bird_link.h": "54d6cb006b68026ee23feb71229b31784732c03702c64d11d55124de8da11dad",
+        "patches/z8bird/upstream/bird_packet.c": "c9f97322d8d87f794274d93a5c33431896c0a49579ad8a833453d98275c0aeb4",
+        "patches/z8bird/upstream/bird_task.c": "ceaf31fbd325d3c1855db73b4347bc410155dc7f4f5fe79ff845290f627916b8",
+        "patches/z8bird/upstream/core2/xm6_slot33_reid.c": "09fd6127743a59d899cac9ed628c2c618a29d04204642cdaf104cf3ecf64324f",
+        "patches/z8bird/upstream/core2/xm6_slot36_m1u384_entry.c": "fd9f7bcb9fb73799c03a0b7a87b4c8e18c02dd65e6ca160b5ef37946c6f5d282",
+        "patches/z8bird/upstream/core2/z8_m1_u384_slot36_abi.h": "2d4f9fa1da33b8ae98857ded2a4c3027689dc011a5b3c62c654ef52df2d32730",
+        "patches/z8bird/upstream/core2/z8_m1_u384_xm6_runtime.c": "953b1f56e6b9bdbc0ce4e38a9e131678f65e83decd6ae0ad01309c5f655c1fc3",
+        "patches/z8bird/upstream/core2/z8_m1_u384_xm6_runtime.h": "4d12e123a7c1652edb699bda4cfca6755779ba6fac65e2c00f8dceae77afa18b",
+        "patches/z8bird/upstream/rules/bird.h": "128cef7a2d9a9e2626d4c3a88add3bd166626e241dc8e4b55ab5c050b0fe8d87",
+        "patches/z8bird/upstream/rules/bird_all.c": "259b301a9fb11ea7529710f22e55d964742a0bf85970b1c76dbcd039b50c6864",
+        "patches/z8bird/upstream/rules/bird_focus.c": "75def8699457cf54363bc88767381e07df0be78d04b5e116b6b72971d2b41359",
+        "patches/z8bird/upstream/rules/bird_inside.h": "a21fcb5af6500709ce0e8eb0a138edb5dd9fd2dbceba1d0f89950ecc8054e161",
+        "patches/z8bird/upstream/rules/bird_math.h": "6c4f4679c9e44667c79c41dfb7d54dbe9edb75adecfb83c2dfa4e432d3132479",
+        "patches/z8bird/upstream/rules/bird_motion.c": "159ab0321855382ed3ff4b8896dc3d6f5ac4acff5e5e277ac848bed3303e9874",
+        "patches/z8bird/upstream/rules/bird_rules.c": "7c47dacae2db20dd330a37a4139b4667032b6b0215f291ee437dc950abccd431",
+        "patches/z8bird/upstream/rules/bird_tune.h": "9f0437c6b17b59e8836a4a2e9aa4716b9ded5beb8cba4224825e672b652f9413",
+        "patches/z8bird/upstream/z8_bird_af.h": "75086ba4ad82da9c84cf7041acaf751900a9199eac26bde2b6fbb732716f7da3",
+        "patches/z8bird/upstream/z8_hd_crop.c": "7c4f31a28ce74c7dc9d3c43035e2420120234abdcec8f46d85455201a0494e21",
+        "patches/z8bird/upstream/z8_hd_crop.h": "d558ae3a6c51c5cf83e3055235098ca244d0d37725e872ec88d13e71547acc4e",
+        "patches/z8bird/upstream/z8_hd_crop_neon.c": "999ac3a1c55d5a83be20842ef81df415c3f79f97f192ce0d55ae2f1daa635501",
+        "patches/z8bird/upstream/z8_subject_select_abi.h": "a5550dc9606a67668fafd2814300d855e4373ed9885aaa31070d5dc031796394",
+        "patches/z8bird/upstream/z8_xm6_reid_abi.h": "61a0db8a145da5155c9e06698f00b2c801f0d55d79fc1062b5ca6687decfdbd1"
+      },
+      "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "flags": [
+        "--target=aarch64-none-elf",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-mstrict-align",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Oz",
+        "-mcpu=cortex-a53",
+        "-std=gnu17",
+        "-mno-outline-atomics",
+        "-ffp-contract=off",
+        "-fno-math-errno",
+        "-DZ8_BHC_STANDALONE_NEON",
+        "-mgeneral-regs-only"
+      ],
+      "resource": "resources/bird.bin"
     }
   }
 }

@@ -73,7 +73,7 @@ NEF 使用原厂照片数据库与写入器，写完可直接回放，FX/L 输�
 
 ### 已知问题
 
-- **C120 RAW 的软件兼容性。** Adobe DNG Converter 18.1.1 无法转换测试的 HE 和 HE★ 样片。请先试片，或选择 RAW＋JPEG 保留可直接使用的照片。两种样片都能在 NX Studio 1.11.0 中显影并导出为 4128×2752 的 16 位 TIFF，或在机内单张处理。后者还需安装照片工具。
+- **C120 RAW 的软件兼容性。** Lightroom 打不开 C120 NEF，Adobe DNG Converter 18.1.1 也无法转换测试的 HE 和 HE★ 样片。使用 Adobe 软件时请选择 RAW＋JPEG。两种样片都能在 NX Studio 1.11.0 中显影并导出为 4128×2752 的 16 位 TIFF，或在机内单张处理。后者还需安装照片工具。
 
 - 四档高速画面捕捉中无损选项禁用，普通拍照保存的无损按高效率★记录，退出后恢复该库的无损偏好。实拍 SD 文件确认 DX 预拍使用 5392×3592 有效区。
 - 实际拍摄准入、空间预留、自动溢出和 r／缓冲显示仍按高速 JPEG 计划。数据库拒绝登记或锁失败时尝试 JPEG 回退，包括 RAW-only；该拒绝不创建停止文件。
@@ -154,7 +154,7 @@ Remaining counts include NEF size and refresh with file type, RAW compression, J
 
 ### Known issues
 
-- **C120 RAW compatibility.** Adobe DNG Converter 18.1.1 could not convert the HE or HE★ samples. Test your workflow or choose RAW+JPEG to keep a ready-to-use image. NX Studio 1.11.0 exported both samples as 4128×2752 16-bit TIFFs. You can also process individual files in the camera with Still-photo tools installed.
+- **C120 RAW compatibility.** Lightroom does not open C120 NEFs, and Adobe DNG Converter 18.1.1 could not convert the HE or HE★ samples. If you use Adobe software, choose RAW+JPEG. NX Studio 1.11.0 exported both samples as 4128×2752 16-bit TIFFs. You can also process individual files in the camera with Still-photo tools installed.
 
 - All four modes disable the lossless option; a saved lossless setting is recorded as HE★ and restored afterwards. Camera files confirmed the 5392×3592 active area for DX pre-capture.
 - Admission, reservations, overflow switching and r/buffer display retain the stock high-speed JPEG plan. Database/lock refusal attempts JPEG fallback, even for RAW-only; that refusal does not create a stop marker.

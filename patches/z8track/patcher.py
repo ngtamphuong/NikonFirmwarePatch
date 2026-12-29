@@ -16,9 +16,12 @@ def call(at, to):
     return struct.pack('<I', 0x94000000 | (((to-at)//4) & 0x3FFFFFF))
 
 
-def apply(img, code, entries):
+def apply(img, code, entries, shared=()):
+    """`shared`: sites that another option owns and that lead here from there."""
     require(CODE + len(code) <= LIMIT, 'subject tracking: code exceeds its area')
     img.put(CODE-BASE, code, 'subject tracking: code', expect=bytes(len(code)))
     for site, (original, name, why) in SITES.items():
+        if site in shared:
+            continue
         img.put(site-BASE, call(site, entries[name]), 'subject tracking: '+why, expect=call(site, original))
     return dict(code_at=hex(CODE), code_bytes=len(code), sites=[hex(s) for s in SITES])
