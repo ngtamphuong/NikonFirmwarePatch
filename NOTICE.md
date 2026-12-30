@@ -14,7 +14,7 @@ When distributing covered code, retain applicable copyright, license and warrant
 
 We recommend listing the upstream author, version, date and main changes in a README, release note or About page. For screenshots, illustrations and animations, credit the source in the caption or asset list and identify any edits. These examples supplement the applicable license for each work.
 
-> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.10，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
+> 基于 [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) v0.5.11，原作者 Xinmiao Zhao 及贡献者。由〈修改者〉于〈日期〉修改，主要改动为〈概要〉。补丁代码采用 GPL-3.0-only。对应源码见〈链接〉。
 >
 > Image adapted from [NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) by Xinmiao Zhao and contributors. Original file and license 〈link〉. Changes by 〈name〉, 〈date〉, 〈description〉.
 
@@ -33,9 +33,8 @@ This request describes the project’s preferred attribution. Existing copyright
 ## Subject detection and AF / 拍摄对象侦测与 AF
 
 - **Tracking adjustments**: Copyright (c) 2026 YCX81, from [z8-extended](https://github.com/YCX81/z8-extended) at commit 655781a8528cde2be16ee8b438444090326c40b3, GPL-3.0-only. The unmodified source files are in `patches/z8track/upstream`. NikonFirmwarePatch integrated them on 2026-12-29 through `patches/z8track/track.c` and `patches/z8track/patcher.py`. 跟踪调整来自 YCX81 的 z8-extended，2026-12-29 由本项目整合。
-- **Bird AF Boost**: Copyright (c) 2026 YCX81, module `bird-af` of [z8-extended](https://github.com/YCX81/z8-extended) at the same commit, GPL-3.0-only. The source files are in `patches/z8bird/upstream`, with one marked change in `bird_link.h`. NikonFirmwarePatch integrated them on 2026-12-29 through `patches/z8bird/bird_entry.c`, `patches/z8bird/bird_port.c` and `patches/z8bird/patcher.py`, which keep both networks in the firmware instead of on a memory card. Bird AF Boost 来自 YCX81 的 z8-extended，2026-12-29 由本项目整合，两个模型改为写入固件。
 - **Subject detection in Single-point AF**: [z8-single-point-subject-detection](https://github.com/South-Bridge/z8-single-point-subject-detection) v36-lite by South-Bridge, GPL-3.0. Its unmodified data files are in `resources/models`; `patches/z8spaf/patcher.py` lists how they are applied differently here. 单点 AF 的拍摄对象侦测来自 South-Bridge，未经修改的数据文件位于 `resources/models`。
-- **Detection models**: [expeed7-models](https://github.com/YCX81/expeed7-models) by YCX81 and contributors, CC BY-NC-SA 4.0 with an exception for commercial photography and video production. Nine unmodified files are included in [resources/models](resources/models/README.md) with their license, exception and notice. They may not be sold or included in paid firmware, products or services, and this also applies to firmware built with them. 侦测模型文件未经修改，随附其许可；不得出售或放入收费固件、产品或服务，含有这些模型的固件同样如此。
+- **Detection models**: [expeed7-models](https://github.com/YCX81/expeed7-models) by YCX81 and contributors, CC BY-NC-SA 4.0 with an exception for commercial photography and video production. Seven unmodified files are included in [resources/models](resources/models/README.md) with their license, exception and notice. They may not be sold or included in paid firmware, products or services, and this also applies to firmware built with them. 侦测模型文件未经修改，随附其许可；不得出售或放入收费固件、产品或服务，含有这些模型的固件同样如此。
 
 ## References and dependencies
 

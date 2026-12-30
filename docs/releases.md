@@ -16,7 +16,7 @@
 
 toolkit ZIP 只收构建和核验固件需要的文件：`patch.py`、`verify.py`、`patches/` 下各功能的源码、配方和图标，测试与检查脚本，许可证、更新日志和文字说明（功能指南、已知问题、当前验证），以及由公开 C／汇编源码编译的补丁单元：
 
-`precapture.bin`、`opengate.bin`、`anamorphic.bin`、`h265.bin`、`log.bin`、`quality.bin`、`shared.bin`、`heif-format.bin`、`heif-capture.bin`、`heif-srgb.bin`、`area-sizes.bin`、`area-formula.bin`、`area-quick.bin`、`area-thumbnail.bin`、`heif-drive.bin`、`heif-icc.bin`、`precapture-menu.bin`、`framing-fixes.bin`、`heif-retouch.bin`、`heif-movie.bin`、`area-rawfx.bin`、`area-marks.bin`、`area-hlg-develop.bin`、`area-c120.bin`、`area-overlay.bin`、`area-retouch.bin`、`about.bin`、`track.bin`、`bird.bin`。
+`precapture.bin`、`opengate.bin`、`anamorphic.bin`、`h265.bin`、`log.bin`、`quality.bin`、`shared.bin`、`heif-format.bin`、`heif-capture.bin`、`heif-srgb.bin`、`area-sizes.bin`、`area-formula.bin`、`area-quick.bin`、`area-thumbnail.bin`、`heif-drive.bin`、`heif-icc.bin`、`precapture-menu.bin`、`framing-fixes.bin`、`heif-retouch.bin`、`heif-movie.bin`、`area-rawfx.bin`、`area-marks.bin`、`area-hlg-develop.bin`、`area-c120.bin`、`area-overlay.bin`、`area-retouch.bin`、`about.bin`、`track.bin`。
 
 仓库中的其他文件不进工具包，包括：README 和指南中的截图；色彩报告及其图表、数据和绘图脚本；后期 F LUT（另作附件提供）；旧版本的验证页；仓库配置与发布者工具；Mac 与 Windows 应用源码（应用分别提供 DMG 和 ZIP）。这些文件可以在 GitHub 上查看，或从同一版本的 Source code 归档取得。`tools/check_release.py` 用两张清单把每个已跟踪文件归入“工具包”或“仅仓库”，发布工具拒绝未归类的文件。
 

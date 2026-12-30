@@ -108,7 +108,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     layer=json.loads((HERE/'resources/af-layer.json').read_text(encoding='utf-8'))
     need(layer['schema']==1,'Unsupported AF layer catalog')
     found_af=[]
-    for name in ('single-point','tracking','bird-boost'):
+    for name in ('single-point','tracking'):
         at=int(layer['detect'][name],16)
         if old[at:at+4]!=new[at:at+4]:found_af.append(name)
     need(af_options is None or sorted(af_options)==sorted(found_af),'AF options differ from the request')
@@ -116,11 +116,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     af_rows=[]
     for name in found_af:
         variant=name if name!='single-point' or moved not in expected else 'single-point-open-gate'
-        if name=='bird-boost' and 'tracking' in found_af:variant='bird-boost-tracking'
-        rows=layer['options'][variant]
-        # With both, the boost holds the shared call and leads on to subject tracking.
-        if name=='tracking' and 'bird-boost' in found_af:rows=[e for e in rows if e['offset']!=layer['shared_call']]
-        af_rows+=rows
+        af_rows+=layer['options'][variant]
     if 'single-point' in found_af:expected.pop(moved,None)
     for e in af_rows:
         start=int(e['offset'],16)
@@ -144,8 +140,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         lo=int(row['address'],16)-0x40160000
         hi=lo+row['bytes']
         need(sha(old[lo:hi])==row['stock_sha256'],'Input network differs')
-        # The boost has its own network in this place; its bytes are pinned with the AF options.
-        if old[lo:hi]==new[lo:hi] or (row['subject']=='birds' and 'bird-boost' in found_af):
+        if old[lo:hi]==new[lo:hi]:
             state.setdefault(row['subject'],set()).add(False)
             continue
         need(sha(new[lo:hi])==row['body_sha256'],'Unknown subject-detection network: '+row['name'])
@@ -177,7 +172,7 @@ def main():
     ap.add_argument('candidate',type=Path)
     ap.add_argument('--features', nargs='+', choices=('video-recording','log-colour','still-photo-tools','raw-precapture'), help='Expected new features; otherwise detect changed entry hooks')
     ap.add_argument('--subject-models', nargs='*', choices=('people','animals','birds','vehicles','airplanes'), help='Expected replaced models, empty for none; otherwise report what is found')
-    ap.add_argument('--af-options', nargs='*', choices=('single-point','tracking','bird-boost'), help='Expected AF options, empty for none; otherwise report what is found')
+    ap.add_argument('--af-options', nargs='*', choices=('single-point','tracking'), help='Expected AF options, empty for none; otherwise report what is found')
     ap.add_argument('--version', help='Expected output version NN.NN; otherwise check identity consistency only')
     ap.add_argument('--tag', help='Expected output tag; requires --version; default p0 when --version is set')
     a = ap.parse_args()

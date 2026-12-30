@@ -317,10 +317,10 @@
     "将 Z_8_0311.bin 拖到这里",
     "將 Z_8_0311.bin 拖到這裡"
   ],
-  "Enter NN.NN, e.g. 05.10. Give different selections different versions so they are distinguishable on the camera.": [
-    "Enter NN.NN, e.g. 05.10. Give different selections different versions so they are distinguishable on the camera.",
-    "填写 NN.NN，例如 05.10。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
-    "輸入 NN.NN，例如 05.10。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+  "Enter NN.NN, e.g. 05.11. Give different selections different versions so they are distinguishable on the camera.": [
+    "Enter NN.NN, e.g. 05.11. Give different selections different versions so they are distinguishable on the camera.",
+    "填写 NN.NN，例如 05.11。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
+    "輸入 NN.NN，例如 05.11。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
   ],
   "Enter the version and internal tag": [
     "Enter the version and internal tag",
@@ -878,10 +878,10 @@
     "应为一个小写字母加一位数字，例如 p0",
     "應為一個小寫字母加一位數字，例如 p0"
   ],
-  "Use two digits, a dot and two digits, e.g. 05.10": [
-    "Use two digits, a dot and two digits, e.g. 05.10",
-    "应为两位数字、点、两位数字，例如 05.10",
-    "應為兩位數字、點、兩位數字，例如 05.10"
+  "Use two digits, a dot and two digits, e.g. 05.11": [
+    "Use two digits, a dot and two digits, e.g. 05.11",
+    "应为两位数字、点、两位数字，例如 05.11",
+    "應為兩位數字、點、兩位數字，例如 05.11"
   ],
   "Uses the reviewed prebuilt units in the toolkit; no compiler needed.": [
     "Uses the reviewed prebuilt units in the toolkit; no compiler needed.",
@@ -977,15 +977,5 @@
     "Adds subject detection to Single-point AF, for photo and video: a box marks the subject while your focus point stays visible. The other AF-area modes work as Nikon designed them: Wide-area, 3D-tracking, Subject-tracking and Auto-area AF detect subjects, and Dynamic-area AF does not.",
     "在照片和视频模式中为单点 AF 增加拍摄对象侦测：用方框标出对象，同时保持显示对焦点。其他 AF 区域模式与原厂相同：广域、3D 跟踪、对象跟踪和自动区域 AF 会侦测对象，动态区域 AF 不会。",
     "在照片和影片模式中為單點 AF 加入主體偵測：以方框標示主體，同時保持顯示對焦點。其他 AF 區域模式與原廠相同：廣域、3D 追蹤、主體追蹤和自動區域 AF 會偵測主體，動態區域 AF 不會。"
-  ],
-  "Bird AF Boost": [
-    "Bird AF Boost",
-    "鸟类 AF 增强",
-    "鳥類 AF 增強"
-  ],
-  "Experimental. Finds and follows birds with two dedicated models, and moves the frame and the focus with its own logic. For photos with Subject detection set to Birds, in Wide-area, 3D-tracking, Subject-tracking and Auto-area AF. It takes the place of the Birds model: turning one on turns the other off.": [
-    "Experimental. Finds and follows birds with two dedicated models, and moves the frame and the focus with its own logic. For photos with Subject detection set to Birds, in Wide-area, 3D-tracking, Subject-tracking and Auto-area AF. It takes the place of the Birds model: turning one on turns the other off.",
-    "实验性功能。使用两个专用模型寻找并跟随鸟类，并以自己的逻辑移动对焦框和焦点。用于照片模式，“拍摄对象侦测”设为“鸟类”时，在广域、3D 跟踪、对象跟踪和自动区域 AF 中生效。它会取代“鸟类”模型：开启其中一个会关闭另一个。",
-    "實驗性功能。使用兩個專用模型尋找並跟隨鳥類，並以自己的邏輯移動對焦框和焦點。用於相片模式，「主體偵測」設為「鳥類」時，在廣域、3D 追蹤、主體追蹤和自動區域 AF 中生效。它會取代「鳥類」模型：開啟其中一個會關閉另一個。"
   ]
 }

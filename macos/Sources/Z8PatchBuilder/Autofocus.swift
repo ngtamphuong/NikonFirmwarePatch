@@ -30,17 +30,13 @@ enum SubjectID: String, CaseIterable, Identifiable, Sendable {
 
 /// AF behaviour changes (`patch.py --af-options`).
 enum AFOption: String, CaseIterable, Identifiable, Sendable {
-    case singlePoint = "single-point", tracking, birdBoost = "bird-boost"
+    case singlePoint = "single-point", tracking
     var id: String { rawValue }
-
-    /// On at launch and with Select All. Bird AF Boost is opt-in and excludes the Birds model.
-    static let defaults: Set<AFOption> = [.singlePoint, .tracking]
 
     var name: LocalizedStringResource {
         switch self {
         case .singlePoint: "Subject detection in Single-point AF"
         case .tracking: "Steadier subject tracking"
-        case .birdBoost: "Bird AF Boost"
         }
     }
 
@@ -50,8 +46,6 @@ enum AFOption: String, CaseIterable, Identifiable, Sendable {
             "Adds subject detection to Single-point AF, for photo and video: a box marks the subject while your focus point stays visible. The other AF-area modes work as Nikon designed them: Wide-area, 3D-tracking, Subject-tracking and Auto-area AF detect subjects, and Dynamic-area AF does not."
         case .tracking:
             "Designed to stay on the same subject and its eye or head instead of jumping to another subject, the background or something passing in front. It follows the camera's Subject detection setting. Birds and Off keep Nikon's tracking."
-        case .birdBoost:
-            "Experimental. Finds and follows birds with two dedicated models, and moves the frame and the focus with its own logic. For photos with Subject detection set to Birds, in Wide-area, 3D-tracking, Subject-tracking and Auto-area AF. It takes the place of the Birds model: turning one on turns the other off."
         }
     }
 
@@ -59,16 +53,14 @@ enum AFOption: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .singlePoint: "dot.viewfinder"
         case .tracking: "scope"
-        case .birdBoost: "bird"
         }
     }
 }
 
-/// The bundled model, single-point AF and Bird AF Boost files; the toolkit check verifies their contents.
+/// The bundled model and single-point AF files; the toolkit check verifies their contents.
 struct ModelFiles: Sendable {
     var subjects: [SubjectID: [String]] = [:]
     var singlePoint: [String] = []
-    var birdBoost: [String] = []
 
     /// Reads the file names from the toolkit; nil if a catalog is unreadable or a file is missing.
     static func load(_ toolkit: URL) -> ModelFiles? {
@@ -77,21 +69,18 @@ struct ModelFiles: Sendable {
             return (try? JSONSerialization.jsonObject(with: raw)) as? [String: Any]
         }
         guard let models = object("subject-models.json")?["models"] as? [[String: Any]],
-              let layer = object("af-layer.json"),
-              let files = layer["single_point_files"] as? [String: [String: Any]],
-              let boost = layer["bird_boost_files"] as? [String: [String: Any]] else { return nil }
+              let files = object("af-layer.json")?["single_point_files"] as? [String: [String: Any]] else { return nil }
         var out = ModelFiles()
         for row in models {
             guard let subject = (row["subject"] as? String).flatMap(SubjectID.init(rawValue:)), let name = row["file"] as? String else { return nil }
             out.subjects[subject, default: []].append(name)
         }
         out.singlePoint = files.keys.sorted()
-        out.birdBoost = boost.keys.sorted()
         let folder = toolkit.appendingPathComponent("resources/models")
-        let present = (out.subjects.values.flatMap { $0 } + out.singlePoint + out.birdBoost).allSatisfy {
+        let present = (out.subjects.values.flatMap { $0 } + out.singlePoint).allSatisfy {
             FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path)
         }
-        return out.subjects.count == SubjectID.allCases.count && !out.singlePoint.isEmpty && !out.birdBoost.isEmpty && present ? out : nil
+        return out.subjects.count == SubjectID.allCases.count && !out.singlePoint.isEmpty && present ? out : nil
     }
 }
 

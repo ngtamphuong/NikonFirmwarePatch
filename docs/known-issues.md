@@ -1,13 +1,13 @@
-> 当前四组版本 v0.5.10 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.11 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.10；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.11；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
 - **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
-- **Bird AF Boost 是实验功能，只在一台 Z8 上试用过。** 侦测效果很好，但它控制对焦，仍可能对错焦点或停止响应；长期使用的稳定性和耗电尚未确认。默认关闭，且不能与鸟类模型同时选择。开启后，视频和单点 AF 中，“鸟类”使用它的侦测模型配合原厂逻辑。拍摄视频中的鸟类时，请将“拍摄对象侦测”设为“鸟类”；设为“自动”时鸟类侦测较弱。**v0.5.9 的 Bird AF Boost 不可与 65:24 或 2.39:1 影像区域同时使用：相机可能停止响应，直到取出电池。** v0.5.10 已修正，并在一台 Z8 上试用可用。见[说明](subject-detection.md)。
+- **Bird AF Boost 已在 v0.5.11 中移除。** 请勿使用 v0.5.9 和 v0.5.10 的这一选项：在使用相同代码的测试版固件中，相机曾在连拍时停止响应，原因未确认。鸟类请使用 V4 模型。不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md)。
 
 ## RAW 连拍与预拍摄
 
@@ -73,12 +73,12 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.10, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.11, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 
 - **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
-- **Bird AF Boost is experimental and has been tried on one Z8 only.** Detection works very well, but it controls focusing, so it may still focus wrongly or stop responding; long-term stability and battery use are not established yet. It is off by default and cannot be selected together with the Birds model. With it on, Birds uses its detection model with Nikon's logic in video and in Single-point AF. To film birds, set Subject detection to Birds; with Auto, bird detection is weaker. **Do not use Bird AF Boost of v0.5.9 with the 65:24 or 2.39:1 image area: the camera can stop responding until the battery is removed.** This is fixed in v0.5.10, tried on one Z8. See [the guide](subject-detection.md#english).
+- **Bird AF Boost was removed in v0.5.11.** Do not use this option of v0.5.9 and v0.5.10: in test firmware with the same code, the camera stopped responding during bursts, and the cause was not found. Use the V4 model for birds. `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#english).
 
 ### RAW capture and pre-capture
 

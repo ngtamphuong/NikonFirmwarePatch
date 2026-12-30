@@ -88,7 +88,7 @@ enum Snapshotter {
         }
 
         model.subjects = Set(SubjectID.allCases)
-        model.afOptions = AFOption.defaults
+        model.afOptions = Set(AFOption.allCases)
         await shot("08-autofocus", width: 900) {
             AutofocusSection(model: model).padding(30).frame(width: 900).background(Color.pageBackground)
         }

@@ -120,7 +120,7 @@ internal static partial class Program
         Console.WriteLine($"{name} DPI={dpi} system={SystemParameters.ClientAreaAnimation}");
         Assert(logical?dpi==96:dpi>96,"measured DPI");
         Assert(s.Count==4 && s.SubjectMask==31 && s.AfMask==3,name+" everything starts selected");
-        Assert(s.Identity=="05.10.p0" && ((TextBox)Find("Version")).Text=="05.10" && ((TextBox)Find("Tag")).Text=="p0"
+        Assert(s.Identity=="05.11.p0" && ((TextBox)Find("Version")).Text=="05.11" && ((TextBox)Find("Tag")).Text=="p0"
             && w.Title.Contains(Release.ToolkitTag) && !s.Reduced && App.Appearance==theme && I18n.Lang==lang,name+" defaults");
         Assert(!Visible(w.Header).OfType<TextBlock>().Any(t=>t.Text==I18n.T("Offline"))
             && w.ReleaseLabel.Text.Contains(Release.ToolkitTag) && w.ReleaseLabel.Text.Contains(Release.Revision[..12])

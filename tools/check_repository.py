@@ -105,8 +105,6 @@ WPF_ICONS = {
 
 # Third-party model and AF data, requested as repository assets; exact published files only.
 MODEL_FILES = {
-    "resources/models/BIRDFIND.BIN": "cd2a44c3965b6a6f5eca720b28194cf28fa92a8b2339193443a6a7964de100de",
-    "resources/models/BIRDEXAM.BIN": "52ee1a036913483bfb2e076f8e11887a65ef9761c4cc5e7d7e791c8972e6b23f",
     "resources/models/PCNNP700.BIN": "f5b0800857bbe9aacd9e4ae0ff8da704c2f79c941d11779a7a06bc94450df556",
     "resources/models/PCNNP740.BIN": "7601c2aa6877a81c729c79a21ca12973ab5905f1f440818b9fd9cb29e3d15d1b",
     "resources/models/PCNNP744_V4.BIN": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a",
@@ -115,8 +113,6 @@ MODEL_FILES = {
     "resources/models/QDATA_ANI_V2.BIN": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d",
     "resources/models/QDATA_VEH_V2.BIN": "70e33d0ffe4d7abf89d7da9423f60b15fd84b1ad54a0674fcb9145ac267f9f0e",
     "resources/models/arena_v35.bin": "68f01f1cb9df467ce8a9a8d3dc25545c4d7c3fd85529c8fcf5ffb1fa07b0b86f",
-    # Program for the second accelerator, as published with its source in patches/z8bird/upstream/core2.
-    "patches/z8bird/upstream/core2-slot35.bin": "f34eb90ba69e4cee94b04cee35f720a775a93367596938b301f2b8195a26fe15",
 }
 
 def plain_png(data):

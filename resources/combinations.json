@@ -1268,7 +1268,7 @@
       "bytes": 192,
       "purpose": "About NFP project and patch credits",
       "old_sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
-      "new_sha256": "b1291d7b7cbae0932b5b8c42b5bce1a9d196fb0aec9b074f53d21a80b0455f8e"
+      "new_sha256": "dbba2283b6cab2e213103ec0059f728e3dfe7a7181d1af268b0f44c83024f955"
     },
     {
       "offset": "0xa420dc",

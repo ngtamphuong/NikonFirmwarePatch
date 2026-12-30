@@ -4,7 +4,7 @@ namespace Z8;
 
 public partial class MainWindow
 {
-    static readonly string[] AfSummaries=["Adds subject detection to","Designed to stay on","Experimental. Finds and follows"];
+    static readonly string[] AfSummaries=["Adds subject detection to","Designed to stay on"];
 
     void DrawAutofocus()
     {
@@ -15,14 +15,14 @@ public partial class MainWindow
             int index=i;
             var files=pins?.Subjects[i] ?? [];
             rows.Children.Add(AfRow("Subject"+i,T(Session.SubjectNames[i]),string.Join(" · ",files),true,
-                ()=>State.HasSubject(index),on=>{ State.SetSubject(index,on); if(on && index==Session.Birds) DrawAutofocus(); }));
+                ()=>State.HasSubject(index),on=>State.SetSubject(index,on)));
         }
         rows.Children.Add(Rule(8));
         for(int i=0;i<Session.AfNames.Length;i++)
         {
             int index=i;
             rows.Children.Add(AfRow("Af"+i,T(Session.AfNames[i]),Sentence(AfSummaries[i]),false,
-                ()=>State.HasAf(index),on=>{ State.SetAf(index,on); if(on && index==Session.BirdBoost) DrawAutofocus(); }));
+                ()=>State.HasAf(index),on=>State.SetAf(index,on)));
         }
         rows.Children.Add(Rule(8));
         rows.Children.Add(Txt(Sentence("The files are included"),12.5,"Muted"));

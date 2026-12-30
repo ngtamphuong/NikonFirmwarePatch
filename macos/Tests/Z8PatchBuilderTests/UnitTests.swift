@@ -34,7 +34,6 @@ final class UnitTests: XCTestCase {
         XCTAssertEqual(files.subjects.values.flatMap { $0 }.count, 7)
         XCTAssertEqual(files.subjects[.animals]?.sorted(), ["PCNNP740.BIN", "QDATA_ANI_V2.BIN"])
         XCTAssertEqual(files.singlePoint.count, 3)
-        XCTAssertEqual(files.birdBoost, ["BIRDEXAM.BIN", "BIRDFIND.BIN"])
         let folder = FileManager.default.temporaryDirectory
 
         var r = BuildRequest(input: folder, features: [.videoRecording], version: "00.00", tag: "t0", outputFolder: folder,
@@ -135,35 +134,17 @@ final class UnitTests: XCTestCase {
         let model = BuilderModel(layout: nil)
         XCTAssertEqual(model.orderedSelection, FeatureID.allCases, "Everything starts on")
         XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
-        XCTAssertEqual(model.orderedAF, [.singlePoint, .tracking], "Bird AF Boost is opt-in")
+        XCTAssertEqual(model.orderedAF, AFOption.allCases)
         XCTAssertFalse(model.hasSessionChoices)
         model.selected = [.videoRecording]
         XCTAssertTrue(model.hasSessionChoices)
         model.clearAF()
         model.selectAllAF()
         XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
-        XCTAssertEqual(model.orderedAF, [.singlePoint, .tracking], "Bird AF Boost is opt-in")
+        XCTAssertEqual(model.orderedAF, AFOption.allCases)
         model.clearAF()
         XCTAssertTrue(model.subjects.isEmpty && model.afOptions.isEmpty)
         XCTAssertEqual(model.selected, [.videoRecording], "Feature groups are separate")
-    }
-
-    @MainActor func testBirdBoostAndBirdsModelExcludeEachOther() {
-        let model = BuilderModel(layout: nil)
-        model.set(AFOption.birdBoost, true)
-        XCTAssertEqual(model.orderedAF, AFOption.allCases)
-        XCTAssertEqual(model.orderedSubjects, [.people, .animals, .vehicles, .airplanes])
-        XCTAssertTrue(model.hasSessionChoices)
-        model.set(SubjectID.birds, true)
-        XCTAssertEqual(model.orderedAF, [.singlePoint, .tracking])
-        XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
-        model.set(AFOption.birdBoost, true)
-        model.set(AFOption.birdBoost, false)
-        XCTAssertFalse(model.subjects.contains(.birds), "Turning the boost off selects nothing else")
-        model.set(AFOption.birdBoost, true)
-        model.selectAllAF()
-        XCTAssertEqual(model.orderedAF, [.singlePoint, .tracking])
-        XCTAssertTrue(model.subjects.contains(.birds))
     }
 
     @MainActor func testOutputFolderNamingNeverReusesAFolder() throws {

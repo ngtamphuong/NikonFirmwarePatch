@@ -1,6 +1,20 @@
 # 更新日志 / Changelog
 
-## v0.5.10 — Bird AF Boost 与 C 档调用修正 / Bird AF Boost and C mode recall fixes
+## v0.5.11 — 移除 Bird AF Boost / Bird AF Boost removed
+
+以下为相对 v0.5.10 的变化。示例固件版本为 05.11。**已在一台 Z8 上试用，目前没有出现停止响应。对准鸟头的次数比 Bird AF Boost 少，更常落在翅膀和尾部。**
+
+- **移除实验选项 Bird AF Boost，包括它的两个模型和全部代码。** 在使用相同代码的测试版固件中，相机曾在连拍时停止响应，原因未确认；对焦框也会在鸟的头部、身体和翅膀之间跳动。鸟类使用 V4 模型配合原厂跟踪，两个应用中默认选择。**使用 v0.5.9 或 v0.5.10 且开启了 Bird AF Boost 的用户，请更新固件。**
+- 其他功能不变。v0.5.10 对按钮调用 C 档的修正保留。
+
+### English
+
+Changes since v0.5.10. The example firmware version is 05.11. **It has been tried on one Z8 and has not stopped responding so far. It finds the head of a bird less often than Bird AF Boost did, and lands on the wings or tail more often.**
+
+- **The experimental Bird AF Boost option is removed, with both of its models and all of its code.** In test firmware with the same code, the camera stopped responding during bursts, and the cause was not found; the focus box also jumped between the head, body and wings of a bird. Birds use the V4 model with Nikon's tracking, which is selected by default in both apps. **If you use v0.5.9 or v0.5.10 with Bird AF Boost on, please update the firmware.**
+- Nothing else changes. The C mode recall fixes of v0.5.10 stay.
+
+## [v0.5.10](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.10) — Bird AF Boost 与 C 档调用修正 / Bird AF Boost and C mode recall fixes
 
 以下为相对 v0.5.9 的变化。示例固件版本为 05.10。**C 档调用和 Bird AF Boost 的修正均已在一台 Z8 上试用可用。C 档在相机空闲时可正常调用，连拍后不再迟缓。**
 

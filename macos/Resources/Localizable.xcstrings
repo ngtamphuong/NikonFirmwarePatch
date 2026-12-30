@@ -1110,18 +1110,18 @@
         }
       }
     },
-    "Enter NN.NN, e.g. 05.10. Give different selections different versions so they are distinguishable on the camera." : {
+    "Enter NN.NN, e.g. 05.11. Give different selections different versions so they are distinguishable on the camera." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "填写 NN.NN，例如 05.10。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。"
+            "value" : "填写 NN.NN，例如 05.11。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輸入 NN.NN，例如 05.10。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+            "value" : "輸入 NN.NN，例如 05.11。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
           }
         }
       }
@@ -3076,18 +3076,18 @@
         }
       }
     },
-    "Use two digits, a dot and two digits, e.g. 05.10" : {
+    "Use two digits, a dot and two digits, e.g. 05.11" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应为两位数字、点、两位数字，例如 05.10"
+            "value" : "应为两位数字、点、两位数字，例如 05.11"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "應為兩位數字、點、兩位數字，例如 05.10"
+            "value" : "應為兩位數字、點、兩位數字，例如 05.11"
           }
         }
       }
@@ -3436,38 +3436,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在照片和影片模式中為單點 AF 加入主體偵測：以方框標示主體，同時保持顯示對焦點。其他 AF 區域模式與原廠相同：廣域、3D 追蹤、主體追蹤和自動區域 AF 會偵測主體，動態區域 AF 不會。"
-          }
-        }
-      }
-    },
-    "Bird AF Boost" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "鸟类 AF 增强"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "鳥類 AF 增強"
-          }
-        }
-      }
-    },
-    "Experimental. Finds and follows birds with two dedicated models, and moves the frame and the focus with its own logic. For photos with Subject detection set to Birds, in Wide-area, 3D-tracking, Subject-tracking and Auto-area AF. It takes the place of the Birds model: turning one on turns the other off." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "实验性功能。使用两个专用模型寻找并跟随鸟类，并以自己的逻辑移动对焦框和焦点。用于照片模式，“拍摄对象侦测”设为“鸟类”时，在广域、3D 跟踪、对象跟踪和自动区域 AF 中生效。它会取代“鸟类”模型：开启其中一个会关闭另一个。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "實驗性功能。使用兩個專用模型尋找並跟隨鳥類，並以自己的邏輯移動對焦框和焦點。用於相片模式，「主體偵測」設為「鳥類」時，在廣域、3D 追蹤、主體追蹤和自動區域 AF 中生效。它會取代「鳥類」模型：開啟其中一個會關閉另一個。"
           }
         }
       }
