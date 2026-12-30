@@ -1,6 +1,22 @@
 # 更新日志 / Changelog
 
-## v0.5.11 — 移除 Bird AF Boost / Bird AF Boost removed
+## v0.5.12 — “重新调用拍摄功能”菜单 / Recall shooting functions menu
+
+以下为相对 v0.5.11 的变化。示例固件版本为 05.12。**已在一台 Z8 上测试可用。**
+
+- **照片拍摄菜单中增加“重新调用拍摄功能”，也可添加到“我的菜单”。** 它直接打开该功能的设定，不必再经过自定义设定 f2 和按钮。这些设定由所有按钮共用。将它放在“我的菜单”第一位，并把“访问我的菜单中首项”指定给一个按钮，按一次即可打开。见[说明](docs/raw-precapture.md)。
+- 换用其他固件前，请先从“我的菜单”中删除“重新调用拍摄功能”。
+- 其他功能不变。
+
+### English
+
+Changes since v0.5.11. The example firmware version is 05.12. **Works on a Z8.**
+
+- **Recall shooting functions is now in the photo shooting menu, and can be added to My Menu.** It opens the settings of that function directly, without going through Custom settings f2 and a button. All buttons share these settings. With the item first in My Menu and Access top item in MY MENU assigned to a button, one press opens them. See [the guide](docs/raw-precapture.md#english).
+- Remove Recall shooting functions from My Menu before you install other firmware.
+- Nothing else changes.
+
+## [v0.5.11](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.11) — 移除 Bird AF Boost / Bird AF Boost removed
 
 以下为相对 v0.5.10 的变化。示例固件版本为 05.11。**已在一台 Z8 上试用，目前没有出现停止响应。对准鸟头的次数比 Bird AF Boost 少，更常落在翅膀和尾部。**
 

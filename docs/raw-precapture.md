@@ -32,6 +32,16 @@ v0.5.5 起，在“自定义控制(拍摄)”中指定给按钮的“重新调�
 
 基于 [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)（[@jamesphotography](https://github.com/jamesphotography)）改写。已在 Z8 上测试：各档之间的调用、C 档与单张／低速／高速连拍互相调用、RAW 与 RAW＋JPEG 文件、多重曝光／HDR 合成／间隔拍摄时不切换、“保存当前设定”，以及菜单设定的保存与载入。v0.5.6 的菜单和图标也已在 Z8 上测试。
 
+### 直接打开“重新调用拍摄功能”的设定
+
+v0.5.12 起，照片拍摄菜单中，“像素变化拍摄”和“自动拍摄”之间增加“重新调用拍摄功能”。它打开的设定与“自定义控制(拍摄)”中该功能的设定是同一份：所有指定了“重新调用拍摄功能”的按钮共用，只需修改一次。原厂只能经自定义设定 f2 › 按钮 › 重新调用拍摄功能进入。
+
+- **用一个按钮打开：** 在“我的菜单 › 添加项目 › 照片拍摄菜单”中添加“重新调用拍摄功能”，并放在第一位；再将“访问我的菜单中首项”指定给一个按钮。按下该按钮即可打开这些设定。指定“我的菜单”时，则先显示我的菜单。
+- 从这里打开时，页面顶部显示 f2 的名称；从按钮的功能列表打开时，仍显示按钮名称。
+- 这些设定仍随自定义菜单库保存。
+- 换用其他固件前，请先从“我的菜单”中删除这一项。其他固件没有这个菜单项，未测试会如何显示。
+- 已在一台 Z8 上测试可用。
+
 ### 用一个按钮开关预拍
 
 v0.5.8 起，“自定义控制(拍摄)”（自定义设定 f2）的功能列表中，在“照片闪烁消减”之后增加“预拍开关”。每按一次按钮，“预拍连拍”在“关闭”和上次使用的时长之间切换；从未用过时为 1 秒。菜单和 i 菜单中的“预拍选项”同步改变。可指定的按钮与“照片闪烁消减”相同。
@@ -114,6 +124,16 @@ Since v0.5.5, Release mode in Recall shooting functions and Recall shooting func
 - On other firmware a stored C mode has no effect: the release mode stays as it is, and the menu shows Single frame.
 
 Reworked from [PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72) by [@jamesphotography](https://github.com/jamesphotography). Tested on a Z8: recalls between C modes and in both directions between C modes and Single frame, Continuous L and H; RAW and RAW+JPEG files; no change during multiple exposure, HDR overlay and interval timer shooting; Save current settings; saving and loading menu settings. The v0.5.6 menu and icons were tested on a Z8 too.
+
+### Opening the settings of Recall shooting functions directly
+
+Since v0.5.12, the photo shooting menu has Recall shooting functions between Pixel shift shooting and Auto capture. It opens the same settings as Custom controls (shooting) does: all buttons set to Recall shooting functions share them, so you change them once. In the stock camera the only way in is Custom settings f2 > the button > Recall shooting functions.
+
+- **With one button:** in My Menu > Add items > Photo shooting menu, add Recall shooting functions and put it first. Then assign Access top item in MY MENU to a button; pressing it opens these settings. A button set to MY MENU shows My Menu first.
+- Opened this way, the pages show the title of f2 at the top. Opened from the list of functions of a button, they still show the name of that button.
+- The settings still belong to the Custom settings bank.
+- Remove the item from My Menu before you install other firmware. Other firmware does not have it, and how it would appear there has not been tested.
+- Works on a Z8.
 
 ### Switching pre-release capture with one button
 

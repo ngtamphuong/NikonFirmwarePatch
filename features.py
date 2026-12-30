@@ -139,6 +139,10 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         require(0x409F0000+len(code)<=RSF_DATA,'Pre-capture code reaches the recall release-mode pages')
         rsf=rsf_edits(eg,strings)
         for e in rsf:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+        from patches.z8rsf.shortcut import edits as shortcut_edits
+        shortcut=shortcut_edits(eg)
+        for e in shortcut:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+        detail['recall-settings-menu']=dict(edits=len(shortcut))
         from patches.z8prebtn.patcher import edits as pre_edits, AT as PRE_AT
         pre=pre_edits(eg,strings)
         for e in pre:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])

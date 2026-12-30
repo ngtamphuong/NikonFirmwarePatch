@@ -232,6 +232,7 @@ SOURCE_FILES=(
     'patches/z8relbank/patcher.py',
     'patches/z8rsf/__init__.py',
     'patches/z8rsf/patcher.py',
+    'patches/z8rsf/shortcut.py',
     'docs/subject-detection.md',
     'resources/subject-models.json',
     'resources/af-layer.json',
