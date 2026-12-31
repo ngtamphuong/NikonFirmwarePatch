@@ -198,7 +198,7 @@ def verify_contract(old,new,features):
             fps = [new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le') for i in (0x722,0x979,3280,3281)]
             need(fps == [fps[1].replace('30',n) for n in ('15','30','60','120')] and offsets[3280] > offsets[3279]
                  and 0x40a50000 <= blob+offsets[3279] and blob+offsets[3287] <= tables, 'recall release-mode strings')
-        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.12',
+        for ident, expected in enumerate(('NikonFirmwarePatch','Z8 C 3.11   NFP 0.5.13',
                                           '(C) 2026 Xinmiao Zhao','and contributors','Patch: GPL-3.0-only'), 3271):
             a,b=blob+offsets[ident],blob+offsets[ident+1]
             need(new[a-base:b-base].decode('utf-16le')==expected, 'About project text')

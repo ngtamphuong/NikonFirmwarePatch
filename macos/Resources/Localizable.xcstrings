@@ -1110,18 +1110,18 @@
         }
       }
     },
-    "Enter NN.NN, e.g. 05.12. Give different selections different versions so they are distinguishable on the camera." : {
+    "Enter NN.NN, e.g. 05.13. Give different selections different versions so they are distinguishable on the camera." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "填写 NN.NN，例如 05.12。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。"
+            "value" : "填写 NN.NN，例如 05.13。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輸入 NN.NN，例如 05.12。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+            "value" : "輸入 NN.NN，例如 05.13。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
           }
         }
       }
@@ -3076,18 +3076,18 @@
         }
       }
     },
-    "Use two digits, a dot and two digits, e.g. 05.12" : {
+    "Use two digits, a dot and two digits, e.g. 05.13" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应为两位数字、点、两位数字，例如 05.12"
+            "value" : "应为两位数字、点、两位数字，例如 05.13"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "應為兩位數字、點、兩位數字，例如 05.12"
+            "value" : "應為兩位數字、點、兩位數字，例如 05.13"
           }
         }
       }
@@ -3408,18 +3408,18 @@
         }
       }
     },
-    "Designed to stay on the same subject and its eye or head instead of jumping to another subject, the background or something passing in front. It follows the camera's Subject detection setting. Birds and Off keep Nikon's tracking." : {
+    "Designed to stay on the same subject and its eye or head instead of jumping to another subject, the background or something passing in front. It follows the camera's Subject detection setting, including Birds. Off keeps Nikon's tracking." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "旨在持续锁定同一对象及其眼部或头部，减少跳到其他对象、背景或前方遮挡物的情况。它跟随相机的“拍摄对象侦测”设定；“鸟类”和“关闭”保持原厂跟踪方式。"
+            "value" : "旨在持续锁定同一对象及其眼部或头部，减少跳到其他对象、背景或前方遮挡物的情况。它跟随相机的“拍摄对象侦测”设定，包括“鸟类”；“关闭”保持原厂跟踪方式。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "旨在持續鎖定同一主體及其眼部或頭部，減少跳到其他主體、背景或前方遮擋物的情況。它跟隨相機的「主體偵測」設定；「鳥類」和「關閉」保持原廠追蹤方式。"
+            "value" : "旨在持續鎖定同一主體及其眼部或頭部，減少跳到其他主體、背景或前方遮擋物的情況。它跟隨相機的「主體偵測」設定，包括「鳥類」；「關閉」保持原廠追蹤方式。"
           }
         }
       }

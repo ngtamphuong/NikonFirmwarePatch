@@ -18,7 +18,7 @@
 
 ## 简体中文
 
-Nikon Z8 C 3.11 实验补丁的离线构建工具。提供四组可独立选择的功能，并可一次构建任意组合。本版 **v0.5.12** 可从照片拍摄菜单打开“重新调用拍摄功能”的设定，并可将其添加到“我的菜单”（见[说明](docs/raw-precapture.md)）。v0.5.11 移除实验选项 Bird AF Boost：测试中相机曾在连拍时停止响应；鸟类使用 V4 模型配合原厂跟踪。v0.5.10 修正连拍后用按钮调用 C 档时相机停止响应的问题。v0.5.8 可将预拍开关指定给按钮，也可在按住按钮时使用高速连拍、C30、C60 或 C120（两者均已在一台 Z8 上测试可用，见[说明](docs/raw-precapture.md)）。v0.5.7 可按对象替换侦测模型，并可选单点 AF 的拍摄对象侦测和 z8-extended 的跟踪调整；这些选项已在一台 Z8 上测试可用（见[说明](docs/subject-detection.md)），并移除了像素变化合成。v0.5.6 起，“重新调用拍摄功能”的释放模式中，C15、C30、C60 和 C120 收进一项“扩展高速连拍”（v0.5.7 前名为“高速画面捕捉+”），打开后选择帧速。v0.5.5 增加了这四档（见[说明](docs/raw-precapture.md)）。v0.5.4 使预拍选项和低速／高速连拍速度也随照片拍摄菜单库切换，并把像素变化合成移入“像素变化拍摄”。v0.5.3 合并上游 [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67)，使释放模式随菜单库切换（见[说明](docs/release-mode-banks.md)）。v0.5.2 增加 C60 和 C120 RAW 预拍、RAW 不裁切和机内“关于NFP”，改进预拍 NEF 写入与照片润饰，并新增 Windows 图形界面。详见[更新日志](CHANGELOG.md)。v0.5.0 新增了 N-RAW 4.1K 3:2（最高 120p）、SDR HEIF 和三种照片裁切比例，功能介绍视频见 [B 站](https://www.bilibili.com/video/BV1siygzeEDW/)。[下载工具包与校验清单](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2)。
+Nikon Z8 C 3.11 实验补丁的离线构建工具。提供四组可独立选择的功能，并可一次构建任意组合。本版 **v0.5.13** 将“更稳定的对象跟踪”扩展到鸟类（尚未在相机上测试，见[说明](docs/subject-detection.md)）。v0.5.12 可从照片拍摄菜单打开“重新调用拍摄功能”的设定，并可将其添加到“我的菜单”（见[说明](docs/raw-precapture.md)）。v0.5.11 移除实验选项 Bird AF Boost：测试中相机曾在连拍时停止响应。v0.5.10 修正连拍后用按钮调用 C 档时相机停止响应的问题。v0.5.8 可将预拍开关指定给按钮，也可在按住按钮时使用高速连拍、C30、C60 或 C120（两者均已在一台 Z8 上测试可用，见[说明](docs/raw-precapture.md)）。v0.5.7 可按对象替换侦测模型，并可选单点 AF 的拍摄对象侦测和 z8-extended 的跟踪调整；这些选项已在一台 Z8 上测试可用（见[说明](docs/subject-detection.md)），并移除了像素变化合成。v0.5.6 起，“重新调用拍摄功能”的释放模式中，C15、C30、C60 和 C120 收进一项“扩展高速连拍”（v0.5.7 前名为“高速画面捕捉+”），打开后选择帧速。v0.5.5 增加了这四档（见[说明](docs/raw-precapture.md)）。v0.5.4 使预拍选项和低速／高速连拍速度也随照片拍摄菜单库切换，并把像素变化合成移入“像素变化拍摄”。v0.5.3 合并上游 [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67)，使释放模式随菜单库切换（见[说明](docs/release-mode-banks.md)）。v0.5.2 增加 C60 和 C120 RAW 预拍、RAW 不裁切和机内“关于NFP”，改进预拍 NEF 写入与照片润饰，并新增 Windows 图形界面。详见[更新日志](CHANGELOG.md)。v0.5.0 新增了 N-RAW 4.1K 3:2（最高 120p）、SDR HEIF 和三种照片裁切比例，功能介绍视频见 [B 站](https://www.bilibili.com/video/BV1siygzeEDW/)。[下载工具包与校验清单](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2)。
 
 **使用风险。** 这是实验固件，构建或安装可能造成数据丢失、卡损坏或相机故障。离线检查不等于实机安全保证，请勿用于不可替代的工作。无担保及责任条款见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE.md)。
 
@@ -85,15 +85,15 @@ python patch.py Z_8_0311.bin --check
 
 ```sh
 # 单独构建视频录制组。
-python patch.py Z_8_0311.bin --features video-recording --version 05.12 --tag p0 --output build/video
+python patch.py Z_8_0311.bin --features video-recording --version 05.13 --tag p0 --output build/video
 
 # 全选四组，版本号用于标识本次输出。
-python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.12 --tag p0 --output build/all
-# v0.5.12 四组全选、版本 05.12、tag p0：build/all/Z_8_0512.bin 的 SHA-256
-# fad6930aa2cdf9b7741e7ebdad22c3bd87f3232ab6814f388f97379271a95c3e
+python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.13 --tag p0 --output build/all
+# v0.5.13 四组全选、版本 05.13、tag p0：build/all/Z_8_0513.bin 的 SHA-256
+# d2a076cd0d491a74ffc5e36fe5a299c0c3fba39b8140bee7634464279e4156ec
 
 # 交互选择四组；预编译工具包默认不调用编译器。
-python patch.py Z_8_0311.bin --interactive --version 05.12 --tag p0 --output build/chosen
+python patch.py Z_8_0311.bin --interactive --version 05.13 --tag p0 --output build/chosen
 ```
 
 构建输出为 `.bin`、`manifest.json` 和 `SHA256SUMS.txt`。输出目录必须不存在；输入原件不会被覆盖。不同功能组合可能使用相同文件名；保留各自的输出目录，按 manifest 中的功能清单和 SHA-256 区分。实际上机时建议给不同内容分配不同身份。`00.xx.t0` 仅用于离线测试，不能作为上机包。
@@ -101,7 +101,7 @@ python patch.py Z_8_0311.bin --interactive --version 05.12 --tag p0 --output bui
 独立核验示例：
 
 ```sh
-python verify.py Z_8_0311.bin build/all/Z_8_0512.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.12 --tag p0
+python verify.py Z_8_0311.bin build/all/Z_8_0513.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.13 --tag p0
 ```
 
 `verify.py` 不导入构建器，独立检查封装、输入身份、补丁窗口和未改字节，并检查共享菜单、分组可见性、字符串边界与初始化状态。它不能证明相机上的硬件行为。
@@ -135,7 +135,7 @@ python verify.py Z_8_0311.bin build/all/Z_8_0512.bin --features video-recording 
 
 ## English
 
-This offline toolkit builds experimental patches for the original Nikon Z8 C 3.11 firmware. Select any of four feature groups or combine them in one build. Version **v0.5.12** opens the settings of Recall shooting functions from the photo shooting menu, and lets you add them to My Menu (see [the guide](docs/raw-precapture.md#english)). v0.5.11 removed the experimental Bird AF Boost option, because the camera stopped responding during bursts in tests; birds use the V4 model with Nikon's tracking. v0.5.10 fixed the camera hanging when a button recalls a C mode right after a burst. v0.5.8 can switch pre-release capture on and off with a button, and use Continuous high-speed, C30, C60 or C120 while a button is held (both work on a Z8; see [the guide](docs/raw-precapture.md#english)). v0.5.7 can replace the detection model of each subject, and adds optional subject detection in Single-point AF and z8-extended's tracking adjustments; these options have been tested on one Z8 (see [the guide](docs/subject-detection.md#english)). Pixel shift merge has been removed. In v0.5.6, C15, C30, C60 and C120 share one entry in the Release mode list of Recall shooting functions, Extended high-speed, which opens the frame rates. v0.5.5 added these four modes (see [the guide](docs/raw-precapture.md#english)). In v0.5.4, with Extended menu banks On, the pre-release capture options and the Continuous L/H frame rates also follow the photo shooting menu bank, and Pixel shift merge moved into Pixel shift shooting. v0.5.3 merged upstream [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67), which does this for the release mode (see [the guide](docs/release-mode-banks.md)). v0.5.2 added C60 and C120 RAW pre-capture, Uncropped RAW, About NFP and a Windows builder. It also improves NEF recording and retouching. See the [changelog](CHANGELOG.md). v0.5.0 added N-RAW 4.1K 3:2 up to 120p, SDR HEIF and three still crop ratios. [Download the toolkit and checksums](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2).
+This offline toolkit builds experimental patches for the original Nikon Z8 C 3.11 firmware. Select any of four feature groups or combine them in one build. Version **v0.5.13** extends Steadier subject tracking to birds (not tested on a camera yet; see [the guide](docs/subject-detection.md#english)). v0.5.12 opens the settings of Recall shooting functions from the photo shooting menu, and lets you add them to My Menu (see [the guide](docs/raw-precapture.md#english)). v0.5.11 removed the experimental Bird AF Boost option, because the camera stopped responding during bursts in tests. v0.5.10 fixed the camera hanging when a button recalls a C mode right after a burst. v0.5.8 can switch pre-release capture on and off with a button, and use Continuous high-speed, C30, C60 or C120 while a button is held (both work on a Z8; see [the guide](docs/raw-precapture.md#english)). v0.5.7 can replace the detection model of each subject, and adds optional subject detection in Single-point AF and z8-extended's tracking adjustments; these options have been tested on one Z8 (see [the guide](docs/subject-detection.md#english)). Pixel shift merge has been removed. In v0.5.6, C15, C30, C60 and C120 share one entry in the Release mode list of Recall shooting functions, Extended high-speed, which opens the frame rates. v0.5.5 added these four modes (see [the guide](docs/raw-precapture.md#english)). In v0.5.4, with Extended menu banks On, the pre-release capture options and the Continuous L/H frame rates also follow the photo shooting menu bank, and Pixel shift merge moved into Pixel shift shooting. v0.5.3 merged upstream [PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67), which does this for the release mode (see [the guide](docs/release-mode-banks.md)). v0.5.2 added C60 and C120 RAW pre-capture, Uncropped RAW, About NFP and a Windows builder. It also improves NEF recording and retouching. See the [changelog](CHANGELOG.md). v0.5.0 added N-RAW 4.1K 3:2 up to 120p, SDR HEIF and three still crop ratios. [Download the toolkit and checksums](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2).
 
 **Risk of use.** Building or installing experimental firmware can cause data loss, card corruption or camera malfunction. Offline checks cannot guarantee safe operation on a camera. Avoid using experimental firmware for irreplaceable work. See the warranty and liability terms in [LICENSE](LICENSE) and [NOTICE](NOTICE.md).
 
@@ -202,15 +202,15 @@ The commands below use the toolkit’s default prebuilt mode. When building dire
 
 ```sh
 # Build only the video recording group.
-python patch.py Z_8_0311.bin --features video-recording --version 05.12 --tag p0 --output build/video
+python patch.py Z_8_0311.bin --features video-recording --version 05.13 --tag p0 --output build/video
 
 # Build all four groups; the version identifies the output.
-python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.12 --tag p0 --output build/all
-# SHA-256 of build/all/Z_8_0512.bin with v0.5.12, all four groups, version 05.12 and tag p0
-# fad6930aa2cdf9b7741e7ebdad22c3bd87f3232ab6814f388f97379271a95c3e
+python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.13 --tag p0 --output build/all
+# SHA-256 of build/all/Z_8_0513.bin with v0.5.13, all four groups, version 05.13 and tag p0
+# d2a076cd0d491a74ffc5e36fe5a299c0c3fba39b8140bee7634464279e4156ec
 
 # Choose groups interactively; prebuilt mode runs without a compiler.
-python patch.py Z_8_0311.bin --interactive --version 05.12 --tag p0 --output build/chosen
+python patch.py Z_8_0311.bin --interactive --version 05.13 --tag p0 --output build/chosen
 ```
 
 Each build produces a firmware `.bin`, `manifest.json` and `SHA256SUMS.txt`. Choose an output directory that does not already exist. The original input is preserved. Different selections can produce the same filename. Keep their output directories separate and identify each package by the feature list and SHA-256 in its manifest. Assign distinct identities to different packages for camera use. Reserve `00.xx.t0` for offline testing.
@@ -218,7 +218,7 @@ Each build produces a firmware `.bin`, `manifest.json` and `SHA256SUMS.txt`. Cho
 Independently verify the full-selection example.
 
 ```sh
-python verify.py Z_8_0311.bin build/all/Z_8_0512.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.12 --tag p0
+python verify.py Z_8_0311.bin build/all/Z_8_0513.bin --features video-recording log-colour still-photo-tools raw-precapture --version 05.13 --tag p0
 ```
 
 `verify.py` checks the container, original input identity, patch windows and preserved bytes independently of the builder. It also checks shared menus, feature visibility, string boundaries and initial state. Hardware behaviour requires camera testing.

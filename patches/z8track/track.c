@@ -55,8 +55,9 @@ static void init(void) {
     __atomic_store_n(word(READY_VA), READY, __ATOMIC_RELEASE);
 }
 
-/* z8-extended's scene presets, linked to the camera's Subject detection setting.  Off, Birds and
- * unknown values: Nikon's own logic.  Auto: the preset that prefers no kind of subject. */
+/* z8-extended's scene presets, linked to the camera's Subject detection setting.  Off and unknown
+ * values: Nikon's own logic.  Auto: the preset that prefers no kind of subject.  Birds share the
+ * preset of Animals; z8-extended rests it for Birds only while its Bird AF Boost leads. */
 static void follow_setting(void) {
     volatile z8_subject_policy_state_t *pol = (void *)(uintptr_t)Z8_SUBJ_POLICY_STATE_VA;
     volatile Z8AfB1State *b1 = (void *)(uintptr_t)Z8_AF_B1_STATE_VA;
@@ -67,7 +68,7 @@ static void follow_setting(void) {
     switch (mode) {
     case 1u: profile = Z8_POL_PROFILE_FOREGROUND; break;
     case 2u: profile = Z8_POL_PROFILE_PEOPLE; feat = Z8_B1_FEAT_BIAS_CANCEL | Z8_B1_FEAT_COAST_REFRESH; break;
-    case 3u: profile = Z8_POL_PROFILE_BIRD_ANIMAL; break;
+    case 3u: case 5u: profile = Z8_POL_PROFILE_BIRD_ANIMAL; break;
     case 4u: case 6u: profile = Z8_POL_PROFILE_VEHICLE; break;
     default: on = 0u; break;
     }

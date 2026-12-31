@@ -3310,8 +3310,8 @@
       "resource": "resources/area-retouch.bin"
     },
     "track": {
-      "bytes": 83092,
-      "sha256": "7923a54f87a5531659d61a5d67dcee1d14c455a603bce24849142cd66621ddc0",
+      "bytes": 83060,
+      "sha256": "6ee39b47757b456100bca87af260e2072a1adf701ec791d8cab92c14de96f0d6",
       "symbols": {
         "$x": {
           "va": "0x408e3ed0",
@@ -3330,11 +3330,11 @@
           "bytes": 168
         },
         "OUTLINED_FUNCTION_8": {
-          "va": "0x408dd15c",
+          "va": "0x408dd154",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_46": {
-          "va": "0x408dd3bc",
+          "va": "0x408dd3b4",
           "bytes": 20
         },
         "pol_l2t_begin_frame": {
@@ -3342,19 +3342,19 @@
           "bytes": 1168
         },
         "OUTLINED_FUNCTION_4": {
-          "va": "0x408dd110",
+          "va": "0x408dd108",
           "bytes": 8
         },
         "pol_afb1_state": {
-          "va": "0x408db1c0",
+          "va": "0x408db1b8",
           "bytes": 64
         },
         "OUTLINED_FUNCTION_26": {
-          "va": "0x408dd280",
+          "va": "0x408dd278",
           "bytes": 16
         },
         "OUTLINED_FUNCTION_32": {
-          "va": "0x408dd308",
+          "va": "0x408dd300",
           "bytes": 24
         },
         "pol_l2t_end_frame": {
@@ -3362,23 +3362,23 @@
           "bytes": 296
         },
         "OUTLINED_FUNCTION_50": {
-          "va": "0x408dd404",
+          "va": "0x408dd3fc",
           "bytes": 20
         },
         "OUTLINED_FUNCTION_5": {
-          "va": "0x408dd118",
+          "va": "0x408dd110",
           "bytes": 16
         },
         "pol_valid_dram_ptr": {
-          "va": "0x408dad10",
+          "va": "0x408dad08",
           "bytes": 36
         },
         "pol_extract_cand": {
-          "va": "0x408db200",
+          "va": "0x408db1f8",
           "bytes": 1680
         },
         "pol_sample_cand_depth_bin": {
-          "va": "0x408db890",
+          "va": "0x408db888",
           "bytes": 764
         },
         "k_profile_fam_bonus": {
@@ -3386,87 +3386,87 @@
           "bytes": 40
         },
         "pol_cand_far_out_af_box": {
-          "va": "0x408dbe68",
+          "va": "0x408dbe60",
           "bytes": 92
         },
         "pol_cand_allowed_in_strict_box": {
-          "va": "0x408dbb8c",
+          "va": "0x408dbb84",
           "bytes": 128
         },
         "pol_cand_in_af_box": {
-          "va": "0x408dbc0c",
+          "va": "0x408dbc04",
           "bytes": 100
         },
         "OUTLINED_FUNCTION_2": {
-          "va": "0x408dd0f4",
+          "va": "0x408dd0ec",
           "bytes": 20
         },
         "pol_coldstart_prof_override": {
-          "va": "0x408dbd34",
+          "va": "0x408dbd2c",
           "bytes": 308
         },
         "OUTLINED_FUNCTION_14": {
-          "va": "0x408dd1c0",
+          "va": "0x408dd1b8",
           "bytes": 16
         },
         "pol_apply_part_stabilization": {
-          "va": "0x408dbec4",
+          "va": "0x408dbebc",
           "bytes": 1696
         },
         "OUTLINED_FUNCTION_38": {
-          "va": "0x408dd358",
+          "va": "0x408dd350",
           "bytes": 12
         },
         "pol_is_pre_occl_decoy": {
-          "va": "0x408dbc70",
+          "va": "0x408dbc68",
           "bytes": 64
         },
         "OUTLINED_FUNCTION_36": {
-          "va": "0x408dd344",
+          "va": "0x408dd33c",
           "bytes": 12
         },
         "OUTLINED_FUNCTION_1": {
-          "va": "0x408dd0e4",
+          "va": "0x408dd0dc",
           "bytes": 16
         },
         "pol_seg_oct_dist": {
-          "va": "0x408dbcb0",
+          "va": "0x408dbca8",
           "bytes": 132
         },
         "OUTLINED_FUNCTION_6": {
-          "va": "0x408dd128",
+          "va": "0x408dd120",
           "bytes": 16
         },
         "OUTLINED_FUNCTION_10": {
-          "va": "0x408dd180",
+          "va": "0x408dd178",
           "bytes": 16
         },
         "OUTLINED_FUNCTION_18": {
-          "va": "0x408dd1f8",
+          "va": "0x408dd1f0",
           "bytes": 32
         },
         "OUTLINED_FUNCTION_29": {
-          "va": "0x408dd2c0",
+          "va": "0x408dd2b8",
           "bytes": 24
         },
         "OUTLINED_FUNCTION_21": {
-          "va": "0x408dd228",
+          "va": "0x408dd220",
           "bytes": 28
         },
         "OUTLINED_FUNCTION_35": {
-          "va": "0x408dd338",
+          "va": "0x408dd330",
           "bytes": 12
         },
         "pol_find_group": {
-          "va": "0x408db0f8",
+          "va": "0x408db0f0",
           "bytes": 80
         },
         "pol_l2t_pack_subj": {
-          "va": "0x408dad78",
+          "va": "0x408dad70",
           "bytes": 896
         },
         "OUTLINED_FUNCTION_31": {
-          "va": "0x408dd2f0",
+          "va": "0x408dd2e8",
           "bytes": 24
         },
         "b1_zero_words": {
@@ -3478,7 +3478,7 @@
           "bytes": 2876
         },
         "OUTLINED_FUNCTION_20": {
-          "va": "0x408dd220",
+          "va": "0x408dd218",
           "bytes": 8
         },
         "b1_is_q12_grid": {
@@ -3486,7 +3486,7 @@
           "bytes": 68
         },
         "OUTLINED_FUNCTION_3": {
-          "va": "0x408dd108",
+          "va": "0x408dd100",
           "bytes": 8
         },
         "b1_find_clean_2d_lobe": {
@@ -3506,7 +3506,7 @@
           "bytes": 160
         },
         "OUTLINED_FUNCTION_42": {
-          "va": "0x408dd380",
+          "va": "0x408dd378",
           "bytes": 8
         },
         "b1_apply_l4_rec_update.k_l4_sel": {
@@ -3530,7 +3530,7 @@
           "bytes": 52
         },
         "OUTLINED_FUNCTION_47": {
-          "va": "0x408dd3d0",
+          "va": "0x408dd3c8",
           "bytes": 20
         },
         "b1_subject_db": {
@@ -3542,7 +3542,7 @@
           "bytes": 184
         },
         "OUTLINED_FUNCTION_48": {
-          "va": "0x408dd3e4",
+          "va": "0x408dd3dc",
           "bytes": 20
         },
         "b1_vip_passthrough_only": {
@@ -3570,11 +3570,11 @@
           "bytes": 44
         },
         "OUTLINED_FUNCTION_24": {
-          "va": "0x408dd270",
+          "va": "0x408dd268",
           "bytes": 8
         },
         "b1_gid_is_live": {
-          "va": "0x408dcbac",
+          "va": "0x408dcba4",
           "bytes": 88
         },
         "b1_part_valid": {
@@ -3582,11 +3582,11 @@
           "bytes": 44
         },
         "OUTLINED_FUNCTION_11": {
-          "va": "0x408dd190",
+          "va": "0x408dd188",
           "bytes": 20
         },
         "OUTLINED_FUNCTION_44": {
-          "va": "0x408dd39c",
+          "va": "0x408dd394",
           "bytes": 12
         },
         "b1_l5_eye_rescue": {
@@ -3602,11 +3602,11 @@
           "bytes": 72
         },
         "OUTLINED_FUNCTION_16": {
-          "va": "0x408dd1e8",
+          "va": "0x408dd1e0",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_13": {
-          "va": "0x408dd1b8",
+          "va": "0x408dd1b0",
           "bytes": 8
         },
         "b1_find_reemerged_same_depth_group.k_anim_cats": {
@@ -3626,7 +3626,7 @@
           "bytes": 116
         },
         "OUTLINED_FUNCTION_34": {
-          "va": "0x408dd32c",
+          "va": "0x408dd324",
           "bytes": 12
         },
         "b1_probe_exact_roi": {
@@ -3634,15 +3634,15 @@
           "bytes": 824
         },
         "OUTLINED_FUNCTION_40": {
-          "va": "0x408dd36c",
+          "va": "0x408dd364",
           "bytes": 12
         },
         "b1_count_e0_prior_cells": {
-          "va": "0x408dce90",
+          "va": "0x408dce88",
           "bytes": 288
         },
         "OUTLINED_FUNCTION_45": {
-          "va": "0x408dd3a8",
+          "va": "0x408dd3a0",
           "bytes": 20
         },
         "b1_apply_fg_box": {
@@ -3650,15 +3650,15 @@
           "bytes": 840
         },
         "OUTLINED_FUNCTION_41": {
-          "va": "0x408dd378",
+          "va": "0x408dd370",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_23": {
-          "va": "0x408dd254",
+          "va": "0x408dd24c",
           "bytes": 28
         },
         "OUTLINED_FUNCTION_12": {
-          "va": "0x408dd1a4",
+          "va": "0x408dd19c",
           "bytes": 20
         },
         "b1_has_overlapping_other_subj": {
@@ -3666,7 +3666,7 @@
           "bytes": 408
         },
         "OUTLINED_FUNCTION_9": {
-          "va": "0x408dd164",
+          "va": "0x408dd15c",
           "bytes": 28
         },
         "b1_low_snr_jitter_damper": {
@@ -3674,7 +3674,7 @@
           "bytes": 504
         },
         "OUTLINED_FUNCTION_49": {
-          "va": "0x408dd3f8",
+          "va": "0x408dd3f0",
           "bytes": 12
         },
         "b1_rescue_occluded_prec_roi": {
@@ -3686,7 +3686,7 @@
           "bytes": 2336
         },
         "OUTLINED_FUNCTION_27": {
-          "va": "0x408dd290",
+          "va": "0x408dd288",
           "bytes": 24
         },
         "b1_eye_window_r137": {
@@ -3698,7 +3698,7 @@
           "bytes": 1268
         },
         "OUTLINED_FUNCTION_33": {
-          "va": "0x408dd320",
+          "va": "0x408dd318",
           "bytes": 12
         },
         "b1_pick_active_slot.k_order": {
@@ -3706,19 +3706,19 @@
           "bytes": 6
         },
         "b1_valid_dram_ptr": {
-          "va": "0x408dc6fc",
+          "va": "0x408dc6f4",
           "bytes": 36
         },
         "OUTLINED_FUNCTION_15": {
-          "va": "0x408dd1d0",
+          "va": "0x408dd1c8",
           "bytes": 24
         },
         "OUTLINED_FUNCTION_39": {
-          "va": "0x408dd364",
+          "va": "0x408dd35c",
           "bytes": 8
         },
         "b1_crc32_update": {
-          "va": "0x408dc720",
+          "va": "0x408dc718",
           "bytes": 80
         },
         "b1_find_db_part_for_slot.k_slot_cats": {
@@ -3726,7 +3726,7 @@
           "bytes": 30
         },
         "b1_is_animal_entry": {
-          "va": "0x408dc770",
+          "va": "0x408dc768",
           "bytes": 48
         },
         "b1_cv_box_allowed_in_user_af_area": {
@@ -3734,7 +3734,7 @@
           "bytes": 516
         },
         "b1_is_unknown_entry": {
-          "va": "0x408dcb38",
+          "va": "0x408dcb30",
           "bytes": 24
         },
         "b1_install_override_entry": {
@@ -3746,23 +3746,23 @@
           "bytes": 316
         },
         "b1_build_semantic_entry_from_group": {
-          "va": "0x408dc7a0",
+          "va": "0x408dc798",
           "bytes": 896
         },
         "b1_is_people_entry": {
-          "va": "0x408dcb20",
+          "va": "0x408dcb18",
           "bytes": 24
         },
         "b1_is_vehicle_entry": {
-          "va": "0x408dcb50",
+          "va": "0x408dcb48",
           "bytes": 24
         },
         "b1_profile_allows_subj": {
-          "va": "0x408dcb68",
+          "va": "0x408dcb60",
           "bytes": 68
         },
         "b1_extract_db_part_box": {
-          "va": "0x408dcc04",
+          "va": "0x408dcbfc",
           "bytes": 304
         },
         "b1_resolve_prior_bin": {
@@ -3774,19 +3774,19 @@
           "bytes": 468
         },
         "OUTLINED_FUNCTION_30": {
-          "va": "0x408dd2d8",
+          "va": "0x408dd2d0",
           "bytes": 24
         },
         "b1_cell_center_px": {
-          "va": "0x408dcd34",
+          "va": "0x408dcd2c",
           "bytes": 172
         },
         "OUTLINED_FUNCTION_17": {
-          "va": "0x408dd1f0",
+          "va": "0x408dd1e8",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_19": {
-          "va": "0x408dd218",
+          "va": "0x408dd210",
           "bytes": 8
         },
         "b1_span_cells": {
@@ -3794,7 +3794,7 @@
           "bytes": 184
         },
         "b1_fg_span": {
-          "va": "0x408dcde0",
+          "va": "0x408dcdd8",
           "bytes": 176
         },
         "b1_has_overlapping_other_subj.k_cats": {
@@ -3814,19 +3814,19 @@
           "bytes": 4436
         },
         "OUTLINED_FUNCTION_25": {
-          "va": "0x408dd278",
+          "va": "0x408dd270",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_51": {
-          "va": "0x408dd418",
+          "va": "0x408dd410",
           "bytes": 20
         },
         "OUTLINED_FUNCTION_52": {
-          "va": "0x408dd42c",
+          "va": "0x408dd424",
           "bytes": 20
         },
         "OUTLINED_FUNCTION_7": {
-          "va": "0x408dd138",
+          "va": "0x408dd130",
           "bytes": 36
         },
         "init.absent": {
@@ -3834,7 +3834,7 @@
           "bytes": 80
         },
         "pol_seen_add": {
-          "va": "0x408dad34",
+          "va": "0x408dad2c",
           "bytes": 68
         },
         "k_part_pref_order": {
@@ -3842,11 +3842,11 @@
           "bytes": 14
         },
         "pol_get_part": {
-          "va": "0x408db148",
+          "va": "0x408db140",
           "bytes": 84
         },
         "pol_l2t_sat_age": {
-          "va": "0x408db19c",
+          "va": "0x408db194",
           "bytes": 36
         },
         "k_geom_part_order": {
@@ -3854,7 +3854,7 @@
           "bytes": 10
         },
         "OUTLINED_FUNCTION_22": {
-          "va": "0x408dd244",
+          "va": "0x408dd23c",
           "bytes": 16
         },
         "k_cat_to_tier": {
@@ -3862,27 +3862,27 @@
           "bytes": 14
         },
         "pol_part_get_rect_safe": {
-          "va": "0x408dc564",
+          "va": "0x408dc55c",
           "bytes": 204
         },
         "pol_extract_cand.k_eye_cats": {
-          "va": "0x408e4490",
+          "va": "0x408e4470",
           "bytes": 4
         },
         "pol_hist_percentile_bin": {
-          "va": "0x408dc6b8",
+          "va": "0x408dc6b0",
           "bytes": 68
         },
         "OUTLINED_FUNCTION_28": {
-          "va": "0x408dd2a8",
+          "va": "0x408dd2a0",
           "bytes": 24
         },
         "OUTLINED_FUNCTION_37": {
-          "va": "0x408dd350",
+          "va": "0x408dd348",
           "bytes": 8
         },
         "z8_part_get_rect": {
-          "va": "0x408dc630",
+          "va": "0x408dc628",
           "bytes": 136
         },
         "b1_build_semantic_entry_from_group.k_sem": {
@@ -3890,11 +3890,11 @@
           "bytes": 39
         },
         "OUTLINED_FUNCTION_0": {
-          "va": "0x408dd0c8",
+          "va": "0x408dd0c0",
           "bytes": 28
         },
         "b1_lead_pos_ok": {
-          "va": "0x408dcfb0",
+          "va": "0x408dcfa8",
           "bytes": 280
         },
         "b1_pdaf_ab_step": {
@@ -3902,11 +3902,11 @@
           "bytes": 472
         },
         "OUTLINED_FUNCTION_43": {
-          "va": "0x408dd388",
+          "va": "0x408dd380",
           "bytes": 20
         },
         "$d": {
-          "va": "0x408e4490",
+          "va": "0x408e4470",
           "bytes": 0
         },
         "track_commit_hook": {
@@ -3915,14 +3915,14 @@
         },
         "track_commit": {
           "va": "0x408dab38",
-          "bytes": 392
+          "bytes": 384
         },
         "track_packet_hook": {
           "va": "0x408d0074",
           "bytes": 0
         },
         "track_packet": {
-          "va": "0x408dacc0",
+          "va": "0x408dacb8",
           "bytes": 40
         },
         "track_copied_hook": {
@@ -3930,7 +3930,7 @@
           "bytes": 0
         },
         "track_copied": {
-          "va": "0x408dace8",
+          "va": "0x408dace0",
           "bytes": 40
         },
         "z8_subject_policy_cat_to_family": {
@@ -3987,7 +3987,7 @@
         }
       },
       "source_sha256": {
-        "patches/z8track/track.c": "4c9a04f4c31b6cba1beaab588df2b937be8e7e537d26eff5f0bc0a8825aa81ee",
+        "patches/z8track/track.c": "186608ea7942e389e4a0aac251e218d2d3f0609b23fafe8afe0add265944745d",
         "patches/z8track/upstream/z8_af_b1_abi.h": "e41512b0c98ca2e4876695b9257ae73a8fdf0877af4ef7e355df8d1ddb637c55",
         "patches/z8track/upstream/z8_ai_hub_abi.h": "7ad07380232249955c0351e3b63c9f776f64e15becdd6d31cc814daef4714ba0",
         "patches/z8track/upstream/z8_ai_res_guard.h": "a4b1d6349dbc7a3cfb2865892c13ac393a2f3986aa09e14ea01bd7e8c9463347",

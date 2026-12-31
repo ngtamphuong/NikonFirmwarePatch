@@ -27,13 +27,13 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测�
   - 对象短暂被遮挡或出现其他对象时，仍保持同一对象；
   - 减少在眼部、头部和身体之间来回切换；
   - 用相位差深度信息避开背景和前方遮挡物；
-  - 对动物和交通工具，把 AF 目标收紧到对象本身。
+  - 对动物、鸟类和交通工具，把 AF 目标收紧到对象本身。
 
-  它跟随相机的“拍摄对象侦测”设定；“自动”使用不偏向某类对象的通用参数，“鸟类”和“关闭”使用原厂跟踪。
+  它跟随相机的“拍摄对象侦测”设定；“自动”使用不偏向某类对象的通用参数，“关闭”使用原厂跟踪。v0.5.13 起，“鸟类”使用与“动物”相同的参数（尚未在相机上测试）；此前的版本使用原厂跟踪。
 
   它与自定义设定 a3“锁定跟踪”不冲突：跟踪调整决定跟随哪个对象和部位，a3 仍决定对焦距离突然变化时相机多快作出反应。跟踪调整不读取也不更改 a3。两者都会在物体从前方经过时延迟反应，因此 a3 设得较高时，有意切换对象可能显得较慢。
 
-z8-extended 的 Bird AF Boost（`BIRDFIND` 和 `BIRDEXAM`）是 v0.5.9 和 v0.5.10 的实验选项，**已在 v0.5.11 中移除**：测试中相机曾在连拍时停止响应，对焦框也会在鸟的头部、身体和翅膀之间跳动。请勿再使用那两版中的这一选项。鸟类使用原厂逻辑，可配合 V4 模型。
+z8-extended 的 Bird AF Boost（`BIRDFIND` 和 `BIRDEXAM`）是 v0.5.9 和 v0.5.10 的实验选项，**已在 v0.5.11 中移除**：测试中相机曾在连拍时停止响应，对焦框也会在鸟的头部、身体和翅膀之间跳动。请勿再使用那两版中的这一选项。鸟类请使用 V4 模型，可配合上面的跟踪调整。
 
 ### 随附文件
 
@@ -45,7 +45,7 @@ z8-extended 的 Bird AF Boost（`BIRDFIND` 和 `BIRDEXAM`）是 v0.5.9 和 v0.5.
 ```sh
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture \
   --subject-models people animals birds vehicles airplanes --af-options single-point tracking \
-  --version 05.12 --tag p0 --output build/af
+  --version 05.13 --tag p0 --output build/af
 ```
 
 ## English
@@ -73,13 +73,13 @@ The two QDATA files are the animal and vehicle networks the camera uses in photo
   - keep the same subject when it is briefly hidden or another one appears;
   - switch less between eye, head and body;
   - use phase-detection depth to avoid the background and objects in front;
-  - fit the AF target more tightly to animals and vehicles.
+  - fit the AF target more tightly to animals, birds and vehicles.
 
-  They follow the camera's Subject detection setting. Auto uses general settings that favour no kind of subject; Birds and Off use Nikon's tracking.
+  They follow the camera's Subject detection setting. Auto uses general settings that favour no kind of subject; Off uses Nikon's tracking. Since v0.5.13, Birds uses the same settings as Animals (not tested on a camera yet); earlier versions used Nikon's tracking for Birds.
 
   They do not conflict with Custom Setting a3, Focus tracking with lock-on. They decide which subject and part to follow; a3 still decides how quickly the camera reacts when the focus distance suddenly changes. They neither read nor change a3. Both delay a reaction to something passing in front, so with a high a3 setting a deliberate change of subject may feel slower.
 
-z8-extended's Bird AF Boost (`BIRDFIND` and `BIRDEXAM`) was an experimental option of v0.5.9 and v0.5.10 and **was removed in v0.5.11**: in tests the camera stopped responding during bursts, and the focus box jumped between the head, body and wings of a bird. Do not use the option in those two versions any more. Birds use Nikon's logic, with the V4 model if chosen.
+z8-extended's Bird AF Boost (`BIRDFIND` and `BIRDEXAM`) was an experimental option of v0.5.9 and v0.5.10 and **was removed in v0.5.11**: in tests the camera stopped responding during bursts, and the focus box jumped between the head, body and wings of a bird. Do not use the option in those two versions any more. For birds, use the V4 model, with the tracking adjustments above if you like.
 
 ### Included files
 

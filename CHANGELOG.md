@@ -1,6 +1,20 @@
 # 更新日志 / Changelog
 
-## v0.5.12 — “重新调用拍摄功能”菜单 / Recall shooting functions menu
+## v0.5.13 — 鸟类使用更稳定的对象跟踪 / Steadier subject tracking for birds
+
+以下为相对 v0.5.12 的变化。示例固件版本为 05.13。**鸟类的跟踪尚未在相机上测试。**
+
+- **“更稳定的对象跟踪”现在也用于“鸟类”。** 照片和视频中，“拍摄对象侦测”设为“鸟类”时，使用与“动物”相同的跟踪调整；此前使用原厂跟踪。目的是减少对焦框在头部、身体和翅膀之间的跳动，并在鸟短暂被遮挡时保持跟踪。它不改变侦测模型：如果侦测落在翅膀或尾部，对焦框可能在那里停留更久。见[说明](docs/subject-detection.md)。
+- 其他对象和其他功能不变。不选“更稳定的对象跟踪”时，鸟类仍使用原厂跟踪。
+
+### English
+
+Changes since v0.5.12. The example firmware version is 05.13. **Tracking of birds has not been tested on a camera yet.**
+
+- **Steadier subject tracking now also works for Birds.** With Subject detection set to Birds, photo and video use the same tracking adjustments as Animals; earlier versions used Nikon's tracking. The aim is a focus box that jumps less between head, body and wings, and holds when the bird is briefly hidden. The detection model is the same: if it lands on a wing or the tail, the box may stay there longer. See [the guide](docs/subject-detection.md#english).
+- Other subjects and other features do not change. Without Steadier subject tracking, birds still use Nikon's tracking.
+
+## [v0.5.12](https://github.com/ngtamphuong/NikonFirmwarePatch/releases/tag/v0.5.12) — “重新调用拍摄功能”菜单 / Recall shooting functions menu
 
 以下为相对 v0.5.11 的变化。示例固件版本为 05.12。**已在一台 Z8 上测试可用。**
 
