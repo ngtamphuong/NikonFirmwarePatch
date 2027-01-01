@@ -12,7 +12,7 @@ Build 行显示输出版本和后缀。为避免中文等字体缺字，后缀 j
 |---|---|---|
 | `video-recording` | N-RAW 12位 3:2（8.3K 30／25／24p，4.1K 120p 至 24p）、N-RAW 四档画质、反挤压显示、ProRes 四档与 HQ 星标、H.265 五档码率 | 视频文件类型、画面尺寸／帧频、视频品质、变形镜头还原显示 |
 | `log-colour` | N-Log、S-Log3、Log3G10 选择及相关显示与标签 | Log 设定 |
-| `still-photo-tools` | RAW 不裁切、SDR HEIF、4:3／2.39:1／65:24 照片裁切 | 色调模式 › SDR文件格式、图像区域 › 选择图像区域或 RAW 不裁切 |
+| `still-photo-tools` | RAW 不裁切、SDR HEIF、4:3／2.39:1／65:24 照片裁切、焦点偏移拍摄期间的取景画面 | 色调模式 › SDR文件格式、图像区域 › 选择图像区域或 RAW 不裁切 |
 | `raw-precapture` | C15／C30／C60／C120 RAW 预拍，HE／HE★，C60 固定 DX/L，C120 固定 FX 视角 S；释放模式、预拍选项和连拍速度随照片拍摄菜单库切换；“重新调用拍摄功能”可选 C15 至 C120，其设定可从照片拍摄菜单打开；预拍开关和仅在按住时生效的释放模式可指定给按钮 | 释放模式、图像品质、RAW录制、自定义控制(拍摄) › 重新调用拍摄功能 |
 
 每组都可以单独从原厂 C 3.11 构建，也可一次选择多组，共 15 种非空组合。构建选项决定安装哪些功能，机内菜单决定每项功能如何使用。先选好所需的组，再从原厂包一次构建完整固件；不要在已经修改的固件上继续叠加。
@@ -31,7 +31,7 @@ C120 拍 RAW 只需要预拍组。要在机内对这类文件进行单张 NEF �
 
 v0.4.0 及更早的组名不能用于 v0.5.0，当前 CLI 会拒绝，不会自动换成新组。复现旧包时使用对应版本的源码或工具包。
 
-功能指南：[N-RAW 3:2](opengate-nraw.md)、[反挤压](anamorphic.md)、[ProRes](prores.md)、[H.265](h265.md)、[Log](log-colour.md)、[SDR HEIF](sdr-heif.md)、[照片裁切](photo-crop.md)、[RAW 预拍](raw-precapture.md)、[释放模式随菜单库切换](release-mode-banks.md)。
+功能指南：[N-RAW 3:2](opengate-nraw.md)、[反挤压](anamorphic.md)、[ProRes](prores.md)、[H.265](h265.md)、[Log](log-colour.md)、[SDR HEIF](sdr-heif.md)、[照片裁切](photo-crop.md)、[焦点偏移](focus-shift.md)、[RAW 预拍](raw-precapture.md)、[释放模式随菜单库切换](release-mode-banks.md)。
 
 ## English
 
@@ -43,7 +43,7 @@ Build shows the output version and tag. For font coverage the page displays j an
 |---|---|---|
 | `video-recording` | N-RAW 12-bit 3:2 (8.3K 30/25/24p, 4.1K 120p to 24p), four N-RAW tiers, anamorphic desqueeze, four ProRes grades with an HQ star, five H.265 bitrates | Video file type, Frame size/frame rate, Video quality, Anamorphic desqueeze |
 | `log-colour` | N-Log, S-Log3 and Log3G10 with matching display and labels | Log settings |
-| `still-photo-tools` | Uncropped RAW, SDR HEIF, 4:3 / 2.39:1 / 65:24 still crops | Tone mode › SDR file format, Image area › Choose image area or Uncropped RAW |
+| `still-photo-tools` | Uncropped RAW, SDR HEIF, 4:3 / 2.39:1 / 65:24 still crops, the picture during focus shift shooting | Tone mode › SDR file format, Image area › Choose image area or Uncropped RAW |
 | `raw-precapture` | C15/C30/C60/C120 RAW pre-capture (HE/HE★, C60 DX/L, C120 FX field of view at S); release mode, pre-release capture options and continuous frame rates per photo shooting menu bank; C15 to C120 in Recall shooting functions, and its settings in the photo shooting menu; pre-release capture on/off, and release modes while held, on a button | Release mode, Image quality, RAW recording, Custom controls (shooting) › Recall shooting functions |
 
 Each group builds on its own from the original C 3.11 image, and several groups can be combined in one build: 15 nonempty combinations. Build options decide which features are installed; camera menus decide how each one is used. Choose the groups first and build the complete firmware once from the original package; do not layer patches onto modified firmware.
@@ -62,4 +62,4 @@ RAW pre-capture alone records C120 NEFs. Include Still-photo tools as well to pr
 
 Group names from v0.4.0 and earlier are not accepted by v0.5.0; the CLI rejects them rather than substituting new groups. Use the matching release's source or toolkit to reproduce an older package.
 
-Guides: [N-RAW 3:2](opengate-nraw.md), [desqueeze](anamorphic.md), [ProRes](prores.md), [H.265](h265.md), [Log](log-colour.md), [SDR HEIF](sdr-heif.md), [still crops](photo-crop.md), [RAW pre-capture](raw-precapture.md), [release mode per bank](release-mode-banks.md).
+Guides: [N-RAW 3:2](opengate-nraw.md), [desqueeze](anamorphic.md), [ProRes](prores.md), [H.265](h265.md), [Log](log-colour.md), [SDR HEIF](sdr-heif.md), [still crops](photo-crop.md), [focus shift](focus-shift.md), [RAW pre-capture](raw-precapture.md), [release mode per bank](release-mode-banks.md).

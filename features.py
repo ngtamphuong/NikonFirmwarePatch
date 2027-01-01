@@ -156,6 +156,10 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         from patches.z8area.patcher import build_main as crop
         part, detail['photo-areas'] = crop(eg,strings,unit,star_entries if joint else None)
         merge('photo-areas',part)
+        from patches.z8focusview.patcher import edits as focus_edits, AT as FOCUS_AT
+        focus=focus_edits(eg)
+        for e in focus:img.put(e['offset'],e['new'],e['purpose'],expect=e['old'])
+        detail['focus-shift-view']=dict(edits=len(focus),at=hex(FOCUS_AT),bytes=len(focus[0]['new']))
         if joint:
             from patches.z8patch.photo_shared import emit_condition
             emit_condition(img,condition_sources)

@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Z8</RootNamespace>
-    <Version>0.5.13</Version>
+    <Version>0.5.14</Version>
     <AssemblyName>Z8.Builder</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\Z8.ico</ApplicationIcon>

@@ -1,8 +1,8 @@
-> 当前四组版本 v0.5.13 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.14 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.13；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.14；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
@@ -39,6 +39,10 @@
 
 档位、菜单库和文件编码标识见 [ProRes 指南](prores.md)。
 
+## 焦点偏移拍摄
+
+- **v0.5.14 在整组拍摄期间保持显示取景画面。** 已在一台 Z8 上测试，但并非每种间隔都测试过。间隔很短时，画面可能停顿或闪烁。自定义设定 a13 开启时显示峰值对焦；平滑的表面可能没有颜色。见[说明](focus-shift.md)。
+
 ## SDR HEIF
 
 - **HLG 单项 D-Lighting 处理可能较慢。** 对 HLG 原片单独应用 D-Lighting 时，输出保留 HLG 色彩。请等写入完成再继续操作。
@@ -74,7 +78,7 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.13, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.14, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 
@@ -106,6 +110,10 @@ Applies to the current four-group release, v0.5.13, built from official Nikon Z8
 
 - Resetting the movie menu does not reset the added grade; select the desired grade again.
 - Dimensions and frame rates remain those of stock ProRes 422. ProRes RAW and 3:2 are not added.
+
+### Focus shift shooting
+
+- **v0.5.14 keeps the screen on during the whole series.** This works on one Z8, but not every interval was tested. With very short intervals the picture may pause or flicker. Focus peaking is shown when Custom Setting a13 is on; smooth surfaces may show no color. See [the guide](focus-shift.md#english).
 
 ### SDR HEIF
 

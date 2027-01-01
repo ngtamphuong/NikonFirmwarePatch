@@ -1,5 +1,19 @@
 # 更新日志 / Changelog
 
+## v0.5.14 — 焦点偏移拍摄期间显示画面和峰值 / Picture and focus peaking during focus shift
+
+以下为相对 v0.5.13 的变化。示例固件版本为 05.14。已在一台 Z8 上测试可用，但并非每种间隔都测试过。
+
+- **焦点偏移拍摄期间保持显示取景画面。** 原厂固件从开始到结束一直黑屏。任何间隔均有效。拍摄时刻不变。开启自定义设定 a13“峰值对焦”后，峰值随每一张显示当前对焦平面。见[说明](docs/focus-shift.md)。
+- 属于“照片工具”。不选该组时，与原厂相同。其他功能不变。
+
+### English
+
+Changes since v0.5.13. The example firmware version is 05.14. It works on one Z8, but not every interval was tested.
+
+- **The screen stays on during focus shift shooting.** Nikon's firmware keeps it black from start to end. This applies to every interval. The time of each shot does not change. With Custom Setting a13 Focus peaking on, peaking shows the plane of focus of each shot. See [the guide](docs/focus-shift.md#english).
+- It belongs to Still-photo tools. Without that group, focus shift works as in Nikon's firmware. Everything else is unchanged.
+
 ## v0.5.13 — 鸟类使用更稳定的对象跟踪 / Steadier subject tracking for birds
 
 以下为相对 v0.5.12 的变化。示例固件版本为 05.13。**鸟类的跟踪尚未在相机上测试。**

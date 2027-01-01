@@ -458,6 +458,11 @@
           "zh-Hant": "RAW \u4e0d\u88c1\u526a\u9069\u7528\u65bc DX\u30011:1\u30014:3\u300116:9\u30012.39:1 \u53ca 65:24"
         },
         {
+          "en": "Focus shift: the screen stays on during the whole series, with focus peaking",
+          "zh-Hans": "\u7126\u70b9\u504f\u79fb\u62cd\u6444\uff1a\u6574\u7ec4\u62cd\u6444\u671f\u95f4\u4fdd\u6301\u663e\u793a\u53d6\u666f\u753b\u9762\uff0c\u5e76\u53ef\u663e\u793a\u5cf0\u503c\u5bf9\u7126",
+          "zh-Hant": "\u7126\u9ede\u504f\u79fb\u62cd\u651d\uff1a\u6574\u7d44\u62cd\u651d\u671f\u9593\u4fdd\u6301\u986f\u793a\u53d6\u666f\u756b\u9762\uff0c\u4e26\u53ef\u986f\u793a\u5cf0\u503c\u5c0d\u7126"
+        },
+        {
           "en": "In-camera retouch support for NEF processing, Trim, D-Lighting and image overlay",
           "zh-Hans": "\u673a\u5185\u6da6\u9970\u9002\u914d\uff0c\u5305\u62ec NEF \u5904\u7406\u3001\u88c1\u5207\u3001D-Lighting \u548c\u56fe\u50cf\u53e0\u52a0",
           "zh-Hant": "\u6a5f\u5167\u4fee\u98fe\u652f\u63f4 NEF \u8655\u7406\u3001\u88c1\u526a\u3001D-Lighting \u548c\u5f71\u50cf\u91cd\u758a"
@@ -690,6 +695,14 @@
             "zh-Hant": "\u76f8\u7247\u88c1\u5207\u6307\u5357"
           },
           "path": "docs/photo-crop.md"
+        },
+        {
+          "title": {
+            "en": "Focus shift guide",
+            "zh-Hans": "\u7126\u70b9\u504f\u79fb\u62cd\u6444\u6307\u5357",
+            "zh-Hant": "\u7126\u9ede\u504f\u79fb\u62cd\u651d\u6307\u5357"
+          },
+          "path": "docs/focus-shift.md"
         }
       ],
       "guide": [
