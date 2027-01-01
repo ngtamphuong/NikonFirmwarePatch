@@ -7,7 +7,7 @@ using static Z8.Backend.Release;
 namespace Z8.Backend;
 
 public sealed record Request(string Input, int Mask, string Version, string Tag, string Destination,
-    int SubjectMask = 0, int AfMask = 0)
+    int SubjectMask = 0, int AfMask = 0, bool MergeLog = false)
 {
     public static readonly IReadOnlyList<string> Ids = Array.AsReadOnly(
         new[] { "video-recording", "log-colour", "still-photo-tools", "raw-precapture" });
@@ -19,9 +19,10 @@ public sealed record Request(string Input, int Mask, string Version, string Tag,
     public string[] AfOptions => AfIds.Where((_, i) => (AfMask & (1 << i)) != 0).ToArray();
     // Options that are off are left out for patch.py, which keeps Nikon's models and logic.
     internal string[] BuildOptions => [..(SubjectMask != 0 ? new[] { "--subject-models" } : []), ..Subjects,
-        ..(AfMask != 0 ? new[] { "--af-options" } : []), ..AfOptions];
+        ..(AfMask != 0 ? new[] { "--af-options" } : []), ..AfOptions, ..(MergeLog ? new[] { "--merge-log" } : [])];
     // Always stated for verify.py, so an unrequested model or option is an error too.
-    internal string[] VerifyOptions => ["--subject-models", ..Subjects, "--af-options", ..AfOptions];
+    internal string[] VerifyOptions => ["--subject-models", ..Subjects, "--af-options", ..AfOptions,
+        "--merge-log", MergeLog ? "on" : "off"];
     public string Identity => Version + "." + Tag;
     public string Filename => "Z_8_" + Version.Replace(".", "") + ".bin";
     internal void Validate()
@@ -29,6 +30,7 @@ public sealed record Request(string Input, int Mask, string Version, string Tag,
         Require(Mask is >=1 and <=15 && Regex.IsMatch(Version, @"\A[0-9]{2}\.[0-9]{2}\z")
             && Regex.IsMatch(Tag, @"\A[a-z][0-9]\z"), "Request");
         Require(SubjectMask is >=0 and <=31 && AfMask is >=0 and <=3, "AF options");
+        Require(!MergeLog || (Mask & 4) != 0, "Merge log");
         LocalPath(Input);
         Require(Path.GetFullPath(Destination) == Destination && Path.IsPathFullyQualified(Destination)
                 && Path.GetFileName(Destination).Length > 0, "Destination");
@@ -158,6 +160,7 @@ public sealed class Pipeline(Configuration configuration)
             .Order(StringComparer.Ordinal).SequenceEqual(expected.Order(StringComparer.Ordinal)), key);
         Same("subject_models", r.Subjects);
         Same("af_options", r.AfOptions);
+        Require(data.GetProperty("merge_log").GetBoolean() == r.MergeLog, "merge_log");
     }
     static void Verify(JsonElement data, Request r, string hash)
     {

@@ -1,18 +1,24 @@
 # 更新日志 / Changelog
 
-## v0.5.14 — 焦点偏移拍摄期间显示画面和峰值 / Picture and focus peaking during focus shift
+## v0.5.14 — 像素变化合成回归，焦点偏移显示画面 / Pixel shift merge is back, picture during focus shift
 
-以下为相对 v0.5.13 的变化。示例固件版本为 05.14。已在一台 Z8 上测试可用，但并非每种间隔都测试过。
+以下为相对 v0.5.13 的变化。示例固件版本为 05.14。**两项均已在一台 Z8 上测试可用。**
 
+- **机内像素变化合成重新加入，并支持相机的全部菜单语言。** 位置仍是照片拍摄菜单 › 像素变化拍摄 › 像素变化合成。v0.5.7 移除它，是因为界面只有英文和中文。合成代码与 v0.5.6 相同。见[说明](docs/pixelshift.md)。
+- **合成页面按原厂菜单的样式重做。** 页面只列出照片组；“全部”“选择”和“合成”是底栏按键。合成前以对话框确认，随后只显示张数、百分比和进度条；合成期间按键无效。对话框的外观和按键与原厂相同。不能合成的组会注明原因。像素变化照片须以 FX 拍摄，并将“RAW录制”设为“无损压缩”；高效 RAW 的组不能合成。对话框最后的外观和按键调整只在模拟器中检查过。
+- **合成日志改为可选，默认关闭。** 存储卡上不再出现 `PSMERGE.LOG`。需要时在构建工具的“高级”中勾选，或使用 `--merge-log`。
 - **焦点偏移拍摄期间保持显示取景画面。** 原厂固件从开始到结束一直黑屏。任何间隔均有效。拍摄时刻不变。开启自定义设定 a13“峰值对焦”后，峰值随每一张显示当前对焦平面。见[说明](docs/focus-shift.md)。
-- 属于“照片工具”。不选该组时，与原厂相同。其他功能不变。
+- 两项都属于“照片工具”。不选该组时，这两处与原厂相同。
 
 ### English
 
-Changes since v0.5.13. The example firmware version is 05.14. It works on one Z8, but not every interval was tested.
+Changes since v0.5.13. The example firmware version is 05.14. **Both changes work on one Z8.**
 
+- **Pixel shift merge in the camera is back, in every menu language.** It is in Photo shooting menu › Pixel shift shooting › Pixel shift merge, as before. v0.5.7 removed it because its screens were only in English and Chinese. The merge code is that of v0.5.6. See [the guide](docs/pixelshift.md#english).
+- **New merge screens in the style of Nikon's menus.** The page lists only the groups. Select all, Select and Merge are buttons in the bottom bar. The question before a merge is a dialog. The progress shows only a percentage and a bar, and the keys do nothing until the merge ends. The dialogs look and respond to the keys like Nikon's own. Groups that cannot be merged say why. Pixel shift pictures must be taken in FX with RAW recording set to Lossless compression; groups in high efficiency RAW cannot be merged. The last changes to the look and keys of the dialogs were checked in an emulator only.
+- **The merge log is optional and off by default.** `PSMERGE.LOG` no longer appears on the card. Tick it under Advanced in the builder, or use `--merge-log`, when you need it.
 - **The screen stays on during focus shift shooting.** Nikon's firmware keeps it black from start to end. This applies to every interval. The time of each shot does not change. With Custom Setting a13 Focus peaking on, peaking shows the plane of focus of each shot. See [the guide](docs/focus-shift.md#english).
-- It belongs to Still-photo tools. Without that group, focus shift works as in Nikon's firmware. Everything else is unchanged.
+- Both belong to Still-photo tools. Without that group, both work as in Nikon's firmware.
 
 ## v0.5.13 — 鸟类使用更稳定的对象跟踪 / Steadier subject tracking for birds
 

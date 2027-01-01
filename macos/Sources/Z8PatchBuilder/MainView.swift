@@ -625,6 +625,12 @@ struct ExportSection: View {
                 Divider().padding(.leading, 18)
                 DisclosureGroup(isExpanded: $model.showAdvanced) {
                     VStack(alignment: .leading, spacing: 10) {
+                        Toggle(lang.t("Write a log of pixel shift merge to the memory card"), isOn: $model.mergeLog)
+                            .disabled(!model.selected.contains(.stillPhotoTools))
+                        Text(lang.t("The camera adds each merge to PSMERGE.LOG. Only needed to find problems."))
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .padding(.bottom, 6)
                         Picker(lang.t("Patch code"), selection: $model.codeSource) {
                             Text(lang.t("Prebuilt units (recommended)")).tag(CodeSource.prebuilt)
                             Text(lang.t("Compile from source")).tag(CodeSource.source)

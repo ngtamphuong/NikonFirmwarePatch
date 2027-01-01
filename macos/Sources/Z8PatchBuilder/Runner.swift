@@ -161,19 +161,22 @@ struct BuildRequest: Sendable {
     var expected: InputFacts
     var subjects: [SubjectID] = []
     var afOptions: [AFOption] = []
+    var mergeLog = false
 
     var fileName: String { "Z_8_" + version.replacingOccurrences(of: ".", with: "") + ".bin" }
     var featureArgs: [String] { features.map(\.rawValue) }
     /// patch.py: options that are off are left out, which keeps Nikon's models and logic.
-    var afArgs: [String] {
+    var optionArgs: [String] {
         var args: [String] = []
         if !subjects.isEmpty { args += ["--subject-models"] + subjects.map(\.rawValue) }
         if !afOptions.isEmpty { args += ["--af-options"] + afOptions.map(\.rawValue) }
+        if mergeLog { args.append("--merge-log") }
         return args
     }
     /// verify.py: always stated, so an unrequested model or option is an error too.
-    var afClaims: [String] {
+    var optionClaims: [String] {
         ["--subject-models"] + subjects.map(\.rawValue) + ["--af-options"] + afOptions.map(\.rawValue)
+            + ["--merge-log", mergeLog ? "on" : "off"]
     }
 }
 
@@ -186,6 +189,7 @@ struct BuildOutcome: Sendable {
     var features: [FeatureID]
     var subjects: [SubjectID] = []
     var afOptions: [AFOption] = []
+    var mergeLog = false
 }
 
 /// Failure with the step it happened in and the toolkit's own message.
@@ -232,7 +236,7 @@ struct BuildPipeline {
         guard !fm.fileExists(atPath: r.outputFolder.path) else {
             throw fail(2, "Output folder already exists: " + r.outputFolder.path)
         }
-        var args = [r.input.path, "--features"] + r.featureArgs + r.afArgs + ["--version", r.version, "--tag", r.tag]
+        var args = [r.input.path, "--features"] + r.featureArgs + r.optionArgs + ["--version", r.version, "--tag", r.tag]
         if r.codeSource == .source { args += ["--code-source", "source", "--compiler", r.compiler] }
         args += ["--output", r.outputFolder.path]
         log("$ patch.py " + args.map { $0.contains(" ") ? "'\($0)'" : $0 }.joined(separator: " "))
@@ -255,7 +259,7 @@ struct BuildPipeline {
         do {
             // 3. Independent verification in a separate process; verify.py never imports the builder.
             events(.started(3))
-            let vargs = [r.input.path, bin.path, "--features"] + r.featureArgs + r.afClaims
+            let vargs = [r.input.path, bin.path, "--features"] + r.featureArgs + r.optionClaims
                 + ["--version", r.version, "--tag", r.tag]
             log("$ verify.py " + vargs.joined(separator: " "))
             let verified = try await runner.python("verify.py", vargs, onLine: { log("  " + $0) })
@@ -263,7 +267,8 @@ struct BuildPipeline {
                   vj["output_sha256"] as? String == sha,
                   (vj["features"] as? [String])?.sorted() == r.featureArgs.sorted(),
                   (vj["subject_models"] as? [String])?.sorted() == r.subjects.map(\.rawValue).sorted(),
-                  (vj["af_options"] as? [String])?.sorted() == r.afOptions.map(\.rawValue).sorted() else {
+                  (vj["af_options"] as? [String])?.sorted() == r.afOptions.map(\.rawValue).sorted(),
+                  vj["merge_log"] as? Bool == r.mergeLog else {
                 throw fail(3, verified.errorLine ?? "verify.py did not report PASS for this build")
             }
             events(.finished(3))
@@ -291,7 +296,7 @@ struct BuildPipeline {
             log("  sha256 \(sha) == manifest.json == SHA256SUMS.txt")
             events(.finished(4))
             return BuildOutcome(folder: r.outputFolder, fileName: r.fileName, bytes: back.bytes, sha256: sha,
-                                identity: identity, features: r.features, subjects: r.subjects, afOptions: r.afOptions)
+                                identity: identity, features: r.features, subjects: r.subjects, afOptions: r.afOptions, mergeLog: r.mergeLog)
         } catch let failure as BuildFailure {
             var failure = failure
             failure.cleanup = quarantine(bin)

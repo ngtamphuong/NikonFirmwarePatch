@@ -74,6 +74,11 @@
     "选择影像区域",
     "選擇影像區域"
   ],
+  "Merge": [
+    "Pixel shift merge",
+    "像素变化合成",
+    "像素位移合成"
+  ],
   "Burst": [
     "Image quality",
     "图像品质",

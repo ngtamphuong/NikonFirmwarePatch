@@ -9,7 +9,7 @@ internal enum Flow { Closed, Confirm, Running, Cancelled, Failed, Success }
 
 internal sealed class Session
 {
-    readonly Dictionary<string,(int Mask,int Subjects,int Af)> history = new();
+    readonly Dictionary<string,(int Mask,int Subjects,int Af,bool Log)> history = new();
     public Input File { get; set; }
     public int Mask { get; private set; } = 15;   // everything is on unless turned off
     public int Focus { get; private set; }
@@ -20,6 +20,9 @@ internal sealed class Session
     public static readonly string[] AfNames = ["Subject detection in Single-point AF", "Steadier subject tracking"];
     public int SubjectMask { get; private set; } = (1 << SubjectNames.Length) - 1;
     public int AfMask { get; private set; } = (1 << AfNames.Length) - 1;
+    // Pixel shift merge writes PSMERGE.LOG. Only for finding problems, so it starts off.
+    public bool MergeLog { get; set; }
+    public bool UsesMergeLog => MergeLog && Has(2);
     public ModelFiles? Models { get; set; }
     public bool HasSubject(int i) => (SubjectMask & (1 << i)) != 0;
     public bool HasAf(int i) => (AfMask & (1 << i)) != 0;
@@ -55,9 +58,9 @@ internal sealed class Session
     public string Identity => (ValidVersion ? Version : "NN.NN") + "." + Tag;
     public string Filename => $"Z_8_{(ValidVersion ? Version.Replace(".", "") : "NNNN")}.bin";
     public string FolderName => $"Z8-{Identity}" + (Count == 0 ? "" : "-" + string.Join("+",Selected.Select(i => Catalog.Tokens[i]))
-        + (SubjectMask == 0 && AfMask == 0 ? "" : "+af"));
+        + (SubjectMask == 0 && AfMask == 0 ? "" : "+af") + (UsesMergeLog ? "+mergelog" : ""));
     public string Destination => Folder.TrimEnd('\\') + "\\" + FolderName;
-    public bool Reused => Count != 0 && history.TryGetValue(Identity, out var earlier) && earlier != (Mask, SubjectMask, AfMask);
+    public bool Reused => Count != 0 && history.TryGetValue(Identity, out var earlier) && earlier != (Mask, SubjectMask, AfMask, UsesMergeLog);
     public string Readiness => !ToolkitOk ? T("Unavailable")
         : File != Input.Valid ? T("Add the original C 3.11 firmware to begin")
         : Count == 0 ? T("Select at least one feature group")
@@ -69,7 +72,7 @@ internal sealed class Session
     public void Toggle(int i) { Mask ^= 1 << i; Inspect(i); }
     public void All(bool select) => Mask = select ? 15 : 0;
     Request Snapshot() => new(PathName, Mask, Version, Tag, Destination,
-        SubjectMask, AfMask);
+        SubjectMask, AfMask, UsesMergeLog);
     public void Close() { Frozen = null; Acknowledged = false; Stage = Flow.Closed; }
     public void Confirm()
     {
@@ -88,7 +91,7 @@ internal sealed class Session
     {
         if (Stage != Flow.Running) throw new InvalidOperationException();
         Stage = outcome.Failure is {} error ? error.Cancelled ? Flow.Cancelled : Flow.Failed : Flow.Success;
-        if (outcome.Result is {} result) history[result.Request.Identity] = (result.Request.Mask, result.Request.SubjectMask, result.Request.AfMask);
+        if (outcome.Result is {} result) history[result.Request.Identity] = (result.Request.Mask, result.Request.SubjectMask, result.Request.AfMask, result.Request.MergeLog);
         if (outcome.Blocked || outcome.Failure?.Cause is SetupException) Kit = null;
         if (outcome.Failure is { Step: Phase.Input, Cancelled: false, Cause: not OutputExistsException and not TimeoutException })
         {

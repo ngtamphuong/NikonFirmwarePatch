@@ -12,12 +12,12 @@ Build 行显示输出版本和后缀。为避免中文等字体缺字，后缀 j
 |---|---|---|
 | `video-recording` | N-RAW 12位 3:2（8.3K 30／25／24p，4.1K 120p 至 24p）、N-RAW 四档画质、反挤压显示、ProRes 四档与 HQ 星标、H.265 五档码率 | 视频文件类型、画面尺寸／帧频、视频品质、变形镜头还原显示 |
 | `log-colour` | N-Log、S-Log3、Log3G10 选择及相关显示与标签 | Log 设定 |
-| `still-photo-tools` | RAW 不裁切、SDR HEIF、4:3／2.39:1／65:24 照片裁切、焦点偏移拍摄期间的取景画面 | 色调模式 › SDR文件格式、图像区域 › 选择图像区域或 RAW 不裁切 |
+| `still-photo-tools` | RAW 不裁切、SDR HEIF、4:3／2.39:1／65:24 照片裁切、像素位移合成、焦点偏移拍摄期间的取景画面 | 色调模式 › SDR文件格式、图像区域 › 选择图像区域或 RAW 不裁切、像素变化拍摄 › 像素变化合成 |
 | `raw-precapture` | C15／C30／C60／C120 RAW 预拍，HE／HE★，C60 固定 DX/L，C120 固定 FX 视角 S；释放模式、预拍选项和连拍速度随照片拍摄菜单库切换；“重新调用拍摄功能”可选 C15 至 C120，其设定可从照片拍摄菜单打开；预拍开关和仅在按住时生效的释放模式可指定给按钮 | 释放模式、图像品质、RAW录制、自定义控制(拍摄) › 重新调用拍摄功能 |
 
 每组都可以单独从原厂 C 3.11 构建，也可一次选择多组，共 15 种非空组合。构建选项决定安装哪些功能，机内菜单决定每项功能如何使用。先选好所需的组，再从原厂包一次构建完整固件；不要在已经修改的固件上继续叠加。
 
-照片菜单、i 菜单和指定的 Fn 键均可选择七种画幅。2.39:1 在各画质使用同一套几何参数。C15 至 C120 会临时切到 JPEG 并禁用 HEIF，退出后恢复当前菜单库的偏好。选择无损 RAW 时，C15/C30/C60/C120 显示高效率★；C15/C30/C60/C120 支持 RAW 预拍。
+照片菜单、i 菜单和指定的 Fn 键均可选择七种画幅。2.39:1 在各画质使用同一套几何参数。C15 至 C120 会临时切到 JPEG 并禁用 HEIF，退出后恢复当前菜单库的偏好。选择无损 RAW 时，C15/C30/C60/C120 显示高效率★；C15/C30/C60/C120 支持 RAW 预拍。像素位移合成需要无损压缩的源文件。
 
 C120 拍 RAW 只需要预拍组。要在机内对这类文件进行单张 NEF 处理，请同时勾选照片工具。处理尺寸固定为 S。
 
@@ -27,11 +27,11 @@ C120 拍 RAW 只需要预拍组。要在机内对这类文件进行单张 NEF �
 |---|---|
 | `framing`、`video-quality` | 合并为 `video-recording`，并新增 4.1K 3:2 |
 | `log-colour` | `log-colour`（不变） |
-| `photo-tools` | 拆为 `still-photo-tools`（SDR HEIF 与照片裁切；其中的像素位移合成已在 v0.5.7 移除）和 `raw-precapture`（预拍） |
+| `photo-tools` | 拆为 `still-photo-tools`（像素位移合成、SDR HEIF 与照片裁切；像素位移合成在 v0.5.7 至 v0.5.13 中没有）和 `raw-precapture`（预拍） |
 
 v0.4.0 及更早的组名不能用于 v0.5.0，当前 CLI 会拒绝，不会自动换成新组。复现旧包时使用对应版本的源码或工具包。
 
-功能指南：[N-RAW 3:2](opengate-nraw.md)、[反挤压](anamorphic.md)、[ProRes](prores.md)、[H.265](h265.md)、[Log](log-colour.md)、[SDR HEIF](sdr-heif.md)、[照片裁切](photo-crop.md)、[焦点偏移](focus-shift.md)、[RAW 预拍](raw-precapture.md)、[释放模式随菜单库切换](release-mode-banks.md)。
+功能指南：[N-RAW 3:2](opengate-nraw.md)、[反挤压](anamorphic.md)、[ProRes](prores.md)、[H.265](h265.md)、[Log](log-colour.md)、[SDR HEIF](sdr-heif.md)、[照片裁切](photo-crop.md)、[像素位移](pixelshift.md)、[焦点偏移](focus-shift.md)、[RAW 预拍](raw-precapture.md)、[释放模式随菜单库切换](release-mode-banks.md)。
 
 ## English
 
@@ -43,12 +43,12 @@ Build shows the output version and tag. For font coverage the page displays j an
 |---|---|---|
 | `video-recording` | N-RAW 12-bit 3:2 (8.3K 30/25/24p, 4.1K 120p to 24p), four N-RAW tiers, anamorphic desqueeze, four ProRes grades with an HQ star, five H.265 bitrates | Video file type, Frame size/frame rate, Video quality, Anamorphic desqueeze |
 | `log-colour` | N-Log, S-Log3 and Log3G10 with matching display and labels | Log settings |
-| `still-photo-tools` | Uncropped RAW, SDR HEIF, 4:3 / 2.39:1 / 65:24 still crops, the picture during focus shift shooting | Tone mode › SDR file format, Image area › Choose image area or Uncropped RAW |
+| `still-photo-tools` | Uncropped RAW, SDR HEIF, 4:3 / 2.39:1 / 65:24 still crops, pixel-shift merge, the picture during focus shift shooting | Tone mode › SDR file format, Image area › Choose image area or Uncropped RAW, Pixel shift shooting › Pixel shift merge |
 | `raw-precapture` | C15/C30/C60/C120 RAW pre-capture (HE/HE★, C60 DX/L, C120 FX field of view at S); release mode, pre-release capture options and continuous frame rates per photo shooting menu bank; C15 to C120 in Recall shooting functions, and its settings in the photo shooting menu; pre-release capture on/off, and release modes while held, on a button | Release mode, Image quality, RAW recording, Custom controls (shooting) › Recall shooting functions |
 
 Each group builds on its own from the original C 3.11 image, and several groups can be combined in one build: 15 nonempty combinations. Build options decide which features are installed; camera menus decide how each one is used. Choose the groups first and build the complete firmware once from the original package; do not layer patches onto modified firmware.
 
-The photo menu, i menu and assigned Fn button offer the same seven image areas. The 2.39:1 crop uses the same geometry at every quality. C15 through C120 select JPEG and disable HEIF until an ordinary release mode restores the active bank’s preference. Lossless RAW is shown as HE★ at C15, C30, C60 and C120, which support RAW pre-capture.
+The photo menu, i menu and assigned Fn button offer the same seven image areas. The 2.39:1 crop uses the same geometry at every quality. C15 through C120 select JPEG and disable HEIF until an ordinary release mode restores the active bank’s preference. Lossless RAW is shown as HE★ at C15, C30, C60 and C120, which support RAW pre-capture. Pixel-shift merge requires losslessly compressed source groups.
 
 RAW pre-capture alone records C120 NEFs. Include Still-photo tools as well to process them individually in the camera at S.
 
@@ -58,8 +58,8 @@ RAW pre-capture alone records C120 NEFs. Include Still-photo tools as well to pr
 |---|---|
 | `framing`, `video-quality` | merged into `video-recording`, with 4.1K 3:2 added |
 | `log-colour` | `log-colour` (unchanged) |
-| `photo-tools` | split into `still-photo-tools` (SDR HEIF and still crops; its pixel-shift merge was removed in v0.5.7) and `raw-precapture` |
+| `photo-tools` | split into `still-photo-tools` (pixel-shift merge, SDR HEIF and still crops; v0.5.7 to v0.5.13 have no pixel-shift merge) and `raw-precapture` |
 
 Group names from v0.4.0 and earlier are not accepted by v0.5.0; the CLI rejects them rather than substituting new groups. Use the matching release's source or toolkit to reproduce an older package.
 
-Guides: [N-RAW 3:2](opengate-nraw.md), [desqueeze](anamorphic.md), [ProRes](prores.md), [H.265](h265.md), [Log](log-colour.md), [SDR HEIF](sdr-heif.md), [still crops](photo-crop.md), [focus shift](focus-shift.md), [RAW pre-capture](raw-precapture.md), [release mode per bank](release-mode-banks.md).
+Guides: [N-RAW 3:2](opengate-nraw.md), [desqueeze](anamorphic.md), [ProRes](prores.md), [H.265](h265.md), [Log](log-colour.md), [SDR HEIF](sdr-heif.md), [still crops](photo-crop.md), [pixel shift](pixelshift.md), [focus shift](focus-shift.md), [RAW pre-capture](raw-precapture.md), [release mode per bank](release-mode-banks.md).

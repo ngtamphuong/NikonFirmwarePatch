@@ -6,7 +6,7 @@
 
 ### 功能
 
-`--features still-photo-tools` 在照片的“选择图像区域”中增加 **4:3、2.39:1 和 65:24（XPan）** 三种画幅，照片拍摄菜单、i 菜单和指定的 Fn 键都可以选择。取景按所选比例显示，默认按所选比例写入 JPEG／HEIF 和 NEF。同一组还包含 [SDR HEIF](sdr-heif.md)。
+`--features still-photo-tools` 在照片的“选择图像区域”中增加 **4:3、2.39:1 和 65:24（XPan）** 三种画幅，照片拍摄菜单、i 菜单和指定的 Fn 键都可以选择。取景按所选比例显示，默认按所选比例写入 JPEG／HEIF 和 NEF。同一组还包含 [SDR HEIF](sdr-heif.md) 和[像素位移合成](pixelshift.md)。
 
 ### 支持范围
 
@@ -60,7 +60,7 @@ C15 至 C120 暂停 RAW 不裁切。回到普通拍摄后恢复先前设置。
 
 ### Overview
 
-`--features still-photo-tools` adds three photo image areas to Choose image area: **4:3, 2.39:1 and 65:24 (XPan)**, selectable from the photo shooting menu, the i menu and an assigned Fn button. Live view shows the selected crop, and by default JPEG/HEIF and NEF files are cropped. The same group installs [SDR HEIF](sdr-heif.md).
+`--features still-photo-tools` adds three photo image areas to Choose image area: **4:3, 2.39:1 and 65:24 (XPan)**, selectable from the photo shooting menu, the i menu and an assigned Fn button. Live view shows the selected crop, and by default JPEG/HEIF and NEF files are cropped. The same group installs [SDR HEIF](sdr-heif.md) and [pixel-shift merge](pixelshift.md).
 
 ### Supported modes
 

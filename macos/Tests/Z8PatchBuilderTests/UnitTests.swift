@@ -38,12 +38,15 @@ final class UnitTests: XCTestCase {
 
         var r = BuildRequest(input: folder, features: [.videoRecording], version: "00.00", tag: "t0", outputFolder: folder,
                              codeSource: .prebuilt, compiler: "clang", expected: InputFacts(bytes: 0, sha256: ""))
-        XCTAssertEqual(r.afArgs, [])
-        XCTAssertEqual(r.afClaims, ["--subject-models", "--af-options"])
+        XCTAssertEqual(r.optionArgs, [])
+        XCTAssertEqual(r.optionClaims, ["--subject-models", "--af-options", "--merge-log", "off"])
         r.afOptions = [.tracking]
-        XCTAssertEqual(r.afArgs, ["--af-options", "tracking"])
+        XCTAssertEqual(r.optionArgs, ["--af-options", "tracking"])
         r.subjects = [.people, .birds]
-        XCTAssertEqual(r.afArgs, ["--subject-models", "people", "birds", "--af-options", "tracking"])
+        XCTAssertEqual(r.optionArgs, ["--subject-models", "people", "birds", "--af-options", "tracking"])
+        r.mergeLog = true
+        XCTAssertEqual(r.optionArgs.last, "--merge-log")
+        XCTAssertEqual(r.optionClaims.suffix(2), ["--merge-log", "on"])
     }
 
     func testToolOutputParsing() {
@@ -135,8 +138,12 @@ final class UnitTests: XCTestCase {
         XCTAssertEqual(model.orderedSelection, FeatureID.allCases, "Everything starts on")
         XCTAssertEqual(model.orderedSubjects, SubjectID.allCases)
         XCTAssertEqual(model.orderedAF, AFOption.allCases)
+        XCTAssertFalse(model.mergeLog, "The merge log is the one option that starts off")
         XCTAssertFalse(model.hasSessionChoices)
+        model.mergeLog = true
+        XCTAssertTrue(model.usesMergeLog)
         model.selected = [.videoRecording]
+        XCTAssertFalse(model.usesMergeLog, "It needs Still-photo tools")
         XCTAssertTrue(model.hasSessionChoices)
         model.clearAF()
         model.selectAllAF()

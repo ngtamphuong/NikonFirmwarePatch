@@ -5,6 +5,7 @@ namespace Z8;
 public partial class MainWindow
 {
     TextBlock versionHint=null!, tagHint=null!, nameHint=null!, folderHint=null!, fileHint=null!;
+    StackPanel? mergeLog;
     StackPanel exportWarnings=null!;
 
     void DrawExport()
@@ -46,12 +47,15 @@ public partial class MainWindow
         foreach(var item in new[]{fileHint,Txt("manifest.json",11.5),Txt("SHA256SUMS.txt",11.5)})
             chips.Children.Add(Box(item.Space(0,0,5,5),"Soft",12,3,"Line").Space(5,right:6));
         var controls=Stack();
+        mergeLog=null;
         var advanced=Btn(Row(Glyph(State.Advanced?"\uE70D":"\uE76C",11).Space(right:7),
             Txt(T("Advanced"),12.5,"Ink",true)),()=>{ State.Advanced=!State.Advanced; DrawExport(); },bare:true).Id("Advanced");
         advanced.HorizontalAlignment=HorizontalAlignment.Left;
         controls.Children.Add(advanced);
         if(State.Advanced)
         {
+            controls.Children.Add(mergeLog=AfRow("MergeLog",T("Write a log of pixel shift merge to the memory card"),
+                T("The camera adds each merge to PSMERGE.LOG. Only needed to find problems."),false,()=>State.MergeLog,value=>State.MergeLog=value));
             controls.Children.Add(Line("Patch code",Txt(Sentence("Uses the reviewed"),12.5,"Muted")));
         }
         ExportBox.Child=Stack(Line("export.version",Docked(version,versionHint=Txt("",12.5))),
@@ -64,6 +68,7 @@ public partial class MainWindow
     void SyncExport()
     {
         if(versionHint==null)return;
+        if(mergeLog!=null)mergeLog.IsEnabled=State.Has(2);
         versionHint.Text=State.Version.Length==0 ? Sentence("Enter NN.NN") : State.ValidVersion
             ? Sentence("Format NN.NN") : Sentence("Use two digits");
         versionHint.Foreground=B(State.ValidVersion || State.Version.Length==0 ? "Muted":"Error");

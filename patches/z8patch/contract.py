@@ -1,9 +1,10 @@
 """Independent structural checks, using fixed firmware facts and group semantics.
 
-No composer, assembler, linker or resource-generator imports; translations.py is a table of texts.
+No composer, assembler, linker or resource-generator imports; translations.py and z8pixelshift/texts.py are tables of texts.
 """
 import struct
 from . import translations
+from patches.z8pixelshift import texts as merge_texts
 STRING_TABLES = 0x40A7C000   # shared language offset tables (E2: moved up from 0x40A70000)
 STRING_TABLES_PHOTO = 0x40A88000   # with still-photo-tools (12-09 photo-resize labels: 48 KiB more text)
 
@@ -158,11 +159,13 @@ def verify_contract(old,new,features):
         need(new[0xEB62EC:0xEB62F0]==old[0xEB62EC:0xEB62F0],'photo-only bank preservation')
     # 36 offset arrays: native text offsets are byte-for-byte retained, added IDs
     # are present exactly for their selected modules. String IDs stay fixed across masks.
-    ranges=[(3137,3142,framing),(3142,3147,False),(3147,3153,quality),
+    ranges=[(3137,3142,framing),(3142,3147,photo),(3147,3153,quality),
             (3153,3161,framing),(3161,3217,quality),(3217,3225,log),(3225,3234,framing),(3234,3238,photo),(3238,3250,photo),(3250,3251,photo),(3251,3263,photo)]
     selected = (framing, log, photo, raw, raw)
     verify_about(old, new, selected)
-    entries=3288 if raw else 3279     # last: three strings of the recall release-mode pages, five button functions
+    # last: three strings of the recall release-mode pages and five button functions, three messages of the merge
+    reason_ids=3279+(8 if raw else 0)
+    entries=reason_ids+(4 if photo else 1 if raw else 0)
     tables=STRING_TABLES_PHOTO if photo else STRING_TABLES
     for language in range(36):
         table=read(new,'<Q',0x311C5A0+8*language)[0]
@@ -206,7 +209,13 @@ def verify_contract(old,new,features):
         if raw:
             added[3279] = row[translations.HIGH_SPEED]
             added.update(enumerate(translations.functions(language), 3282))
-        if photo: added.update({3236:row[translations.SDR_FORMAT], 3250:row[translations.UNCROPPED]})
+        if photo:
+            name, help_text = merge_texts.MENU[translations.slot(language)]
+            every, merge, question, *reasons = merge_texts.SCREENS[translations.slot(language)]
+            mark = '\u200f' if language==34 else ''
+            added.update({3142:name, 3143:help_text, 3144:mark+'\uedd0\uedd1'+every, 3145:mark+'\uefff'+merge, 3146:question})
+            added.update(enumerate(reasons, reason_ids))
+            added.update({3236:row[translations.SDR_FORMAT], 3250:row[translations.UNCROPPED]})
         if log and language in translations.LOG_SETTINGS: added[3218] = translations.LOG_SETTINGS[language]
         if framing and language in translations.DESQUEEZE: added[3153] = translations.DESQUEEZE[language]
         shown = lambda i: new[blob+offsets[i]-base:blob+offsets[i+1]-base].decode('utf-16le')
@@ -274,10 +283,26 @@ def verify_contract(old,new,features):
             need(read(new,'<I',0x40B80000-base+44*row+20)[0]==icon,'still menu icon')
         need(read(new,'<H',0x40B84000-base+0x140)[0]==0x100,'still icon descriptors')
         need(read(new,'<H',0x4BD79D0+32)[0]==7,'crop menu row count')
-    # Pixel shift merge was removed in v0.5.7: its code area stays empty and the stock page keeps its six rows.
-    need(not any(new[0x40990000-base:0x409F0000-base]),'removed pixel shift merge code area')
+        need(new[0x409ED000-base:0x409F0000-base]==bytes(0x3000),'pixel shift merge initial worker state')
+    # Pixel shift shooting: with the photo group the merge is a seventh row after the six stock rows.
     page=0x4B13000+0xA028CF7C0-0xA02808000
-    need(new[page:page+80]==old[page:page+80],'stock Pixel shift shooting page')
+    if photo:
+        rows,events,count=struct.unpack_from('<QQH',new,page+16)
+        need(count==7 and new[page:page+16]+new[page+34:page+80]==old[page:page+16]+old[page+34:page+80],'Pixel shift shooting page')
+        need(new[rows-base:rows-base+264]==old[0x43DFAE20-base:0x43DFAE20-base+264]
+             and new[events-base:events-base+48]==old[0x43DFAF28-base:0x43DFAF28-base+48],'stock rows of Pixel shift shooting')
+        need(struct.unpack_from('<3I',new,rows-base+264)==(3142,3143,3142),'Pixel shift merge row')
+        # Footer of the group list: an unused group and two unreachable entries of the key table, for strings 3144 and 3145.
+        keys=[list(struct.iter_unpack('<2I',image[0x42AD0110-base:0x42AD0110-base+1312])) for image in (old,new)]
+        need({i:k for i,(was,k) in enumerate(zip(*keys)) if was!=k}=={106:(3145,0x2AE),119:(3144,0x2B0)}
+             and all(keys[0][i][0]==0x43A and (0x43A,0x28B) in keys[0][:i] for i in (106,119)),'merge footer keys')
+        group,=read(new,'<Q',0x42AC1C58-base+8*148)
+        need(struct.unpack_from('<4I',new,group-base)==(3144,0xAFB,3145,0xFFFF),'merge footer buttons')
+        for state in (0x1D,0xC5,0x4E7):
+            need(new[0x4BFFCC0+96*state:0x4BFFCC0+96*state+96]==old[0x4BFFCC0+96*state:0x4BFFCC0+96*state+96],'merge page states')
+    else:
+        need(not any(new[0x40990000-base:0x409F0000-base]),'pixel shift merge without the photo group')
+        need(new[page:page+80]==old[page:page+80],'stock Pixel shift shooting page')
     need(new[0x43DFAE20-base:0x43DFAF28-base+48]==old[0x43DFAE20-base:0x43DFAF28-base+48],'stock Pixel shift shooting rows')
     if log:need(end>=0x40B50000 and not any(new[0x40B0E000-base:0x40B0F100-base]),'Log private state initialized')
     if quality:need(new[0x40A40000-base]==0,'star force initially clear')

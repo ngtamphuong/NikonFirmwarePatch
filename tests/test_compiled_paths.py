@@ -15,8 +15,8 @@ sys.path.insert(0, str(ROOT))
 from patches.z8patch import compiled
 from tools.check_release import TAG
 
-UNITS = ('about','precapture','opengate','anamorphic','h265','log','quality','shared','heif-format','heif-capture','heif-srgb','area-sizes','area-formula','framing-fixes')
-FOLDERS = {'about':'patches/z8patch/about/','precapture':'patches/z8precapture/', 'opengate':'patches/z8opengate/src/', 'anamorphic':'patches/z8anamorphic/', 'h265':'patches/z8h265/', 'log':'patches/z8log/', 'quality':'patches/z8quality/', 'shared':'patches/z8patch/src/','heif-format':'patches/z8heif/format/','heif-capture':'patches/z8heif/capture/','heif-srgb':'patches/z8heif/srgb/','area-sizes':'patches/z8area/sizes/','area-formula':'patches/z8area/formula/','framing-fixes':'patches/z8opengate/fixes/'}
+UNITS = ('about','precapture','pixelshift','pixelshift-af','pixelshift-ui','opengate','anamorphic','h265','log','quality','shared','heif-format','heif-capture','heif-srgb','area-sizes','area-formula','framing-fixes')
+FOLDERS = {'about':'patches/z8patch/about/','precapture':'patches/z8precapture/', 'pixelshift':'patches/z8pixelshift/src/', 'pixelshift-af':'patches/z8pixelshift/src/', 'pixelshift-ui':'patches/z8pixelshift/ui/', 'opengate':'patches/z8opengate/src/', 'anamorphic':'patches/z8anamorphic/', 'h265':'patches/z8h265/', 'log':'patches/z8log/', 'quality':'patches/z8quality/', 'shared':'patches/z8patch/src/','heif-format':'patches/z8heif/format/','heif-capture':'patches/z8heif/capture/','heif-srgb':'patches/z8heif/srgb/','area-sizes':'patches/z8area/sizes/','area-formula':'patches/z8area/formula/','framing-fixes':'patches/z8opengate/fixes/'}
 
 
 class WindowsPathView:
@@ -53,6 +53,10 @@ class CompiledPathTests(unittest.TestCase):
         self.sources = {
             'patches/z8precapture/firmware.c': b'/* test fixture, not firmware */\r\n',
             'patches/z8precapture/crc32_table.inc': b'0, 1, 2,\n',
+            'patches/z8pixelshift/src/ps8.c': b'/* pixel-shift fixture */\n',
+            'patches/z8pixelshift/src/af_unit.c': b'/* AF fixture */\n',
+            'patches/z8pixelshift/src/fixture.h': b'#define FIXTURE 1\n',
+            'patches/z8pixelshift/ui/ui.c': b'/* screens fixture */\n',
             'patches/z8opengate/src/d10_hooks.S': b'/* assembly fixture */\n',
             'patches/z8opengate/src/fixture.inc': b'/* include fixture */\n',
             'patches/z8anamorphic/src/hooks.S': b'/* geometry fixture */\n',

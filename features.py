@@ -150,6 +150,12 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         detail['recall-release-modes']=dict(edits=len(rsf),code_at=hex(RSF_AT),code_bytes=len(rsf[0]['new']))
         detail['release-mode-banks']=dict(edits=len(rb),code_at=hex(RB_AT),code_bytes=len(rb[0]['new']))
     if photo:
+        from patches.z8pixelshift.patcher import build_main
+        code,meta=load('pixelshift',code_source,compiler)
+        af,_=load('pixelshift-af',code_source,compiler)
+        screens,entries=unit('pixelshift-ui')
+        part,detail['pixelshift']=build_main(eg,code,meta['symbols'],af,screens,entries,strings)
+        merge('pixelshift',part)
         from patches.z8heif.patcher import build_main as heif
         part, detail['sdr-heif'] = heif(eg,strings,unit)
         merge('sdr-heif',part)
@@ -206,12 +212,16 @@ def af_layer(img, chosen, folder, compiler, code_source):
     return out
 
 
-def build(eg, version, tag, features, compiler='clang', code_source='prebuilt', subjects=(), models=None, af=()):
+def build(eg, version, tag, features, compiler='clang', code_source='prebuilt', subjects=(), models=None, af=(), merge_log=False):
     chosen = selected_features(features)
     profiles, old_identity = compatibility(eg,chosen)
     public_words(version)
     require(re.fullmatch(r'[a-z][0-9]',tag), 'Tag must be a lowercase letter and digit')
+    require(not merge_log or 'still-photo-tools' in chosen, 'The merge log needs still-photo-tools')
     img, detail, _ = compose(eg,chosen,compiler,code_source)
+    if merge_log:
+        from patches.z8pixelshift.patcher import write_log
+        write_log(img)
     # Networks are pinned one by one and touch no feature bytes, so they stay outside the feature recipes.
     from patches.z8subject.patcher import edits as subject_edits, selected_subjects
     subjects = selected_subjects(subjects)
@@ -238,6 +248,6 @@ def build(eg, version, tag, features, compiler='clang', code_source='prebuilt', 
                          before_sha256=sha(e['old']),after_sha256=sha(e['new'])))
         end=e['end']
     require(result[end:]==eg[end:],'Unlisted final change')
-    return result,dict(features=chosen,subject_models=subjects,af_options=selected_af(af),input_identity=old_identity,output_identity=text.decode(),
+    return result,dict(features=chosen,subject_models=subjects,af_options=selected_af(af),merge_log=bool(merge_log),input_identity=old_identity,output_identity=text.decode(),
                        profiles={k:v['id'] for k,v in profiles.items()},edits=rows,preserved_ranges=preserved,
                        all_bytes_outside_edits_preserved=True,details=detail)

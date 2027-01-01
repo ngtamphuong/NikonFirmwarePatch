@@ -184,6 +184,56 @@
     "文件格式",
     "檔案格式"
   ],
+  "psMerge": [
+    "Pixel shift merge",
+    "像素变化合成",
+    "像素位移合成"
+  ],
+  "psAll": [
+    "Select all",
+    "全部",
+    "全部"
+  ],
+  "psSelect": [
+    "Select",
+    "选择",
+    "選擇"
+  ],
+  "psRun": [
+    "Merge",
+    "合成",
+    "合成"
+  ],
+  "psQuestion": [
+    "Merge the selected groups?",
+    "是否合成所选组？",
+    "合成所選的組？"
+  ],
+  "psYes": [
+    "Yes",
+    "是",
+    "是"
+  ],
+  "psNo": [
+    "No",
+    "否",
+    "否"
+  ],
+  "psNew": [
+    "new",
+    "未合成",
+    "未合成"
+  ],
+  "psMerged": [
+    "merged",
+    "已合成",
+    "已合成"
+  ],
+  "psShots": [
+    " shots ",
+    "张",
+    "張"
+  ],
   "uncroppedRaw": [
     "Uncropped RAW",
     "RAW不裁切",

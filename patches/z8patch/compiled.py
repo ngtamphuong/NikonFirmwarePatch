@@ -16,6 +16,8 @@ FLAGS = ['--target=aarch64-none-elf','-O2','-ffreestanding','-fno-builtin','-fno
          '-Wall','-Wextra','-Werror']
 SPECS = {
     'precapture': dict(source='patches/z8precapture/firmware.c', flags=FLAGS, cave=0x409F0000, limit=0x40A00000, entry='precapture_history_entry'),
+    'pixelshift': dict(source='patches/z8pixelshift/src/ps8.c', flags=FLAGS+['-DPS11_REVIEW_LAYOUT=0x409ec800ull'], cave=0x40990000, limit=0x409D8000, entry='psm_menu_action'),
+    'pixelshift-af': dict(source='patches/z8pixelshift/src/af_unit.c', flags=[f for f in FLAGS if f!='-mgeneral-regs-only']+['-ffp-contract=off'], cave=0x409D8000, limit=0x409DA000, entry='ps8_af_one_batch'),
     'opengate': dict(source='patches/z8opengate/src/d10_hooks.S', flags=['-target','aarch64-none-elf','-x','assembler-with-cpp','-DFULL_OUTPUT=1','-DWITH_Q3=1','-DQ3_STASH_RAM=0xa0ff50000','-DQ3_FINE_TABLE=0x40953000','-DQ3_BASIC_TABLE=0x409533f0','-DOG_TIER_DELTA=0x4000']),
 }
 SPECS.update({
@@ -55,6 +57,8 @@ for _name, _folder, _base, _limit in (
 
 SPECS['track'] = dict(source='patches/z8track/track.c', cave=0x408D0000, limit=0x408F0000, entry='track_commit_hook',
                       flags=['-Oz' if f=='-O2' else f for f in FLAGS]+['-mcpu=cortex-a53','-std=gnu11','-mno-outline-atomics'])
+SPECS['pixelshift-ui'] = dict(source='patches/z8pixelshift/ui/ui.c', cave=0x409B8000, limit=0x409C0000, entry='ui_open',
+                              flags=SPECS['track']['flags']+['-DUI_DATA=0x409de000ull'])
 
 
 def source_files(name):
@@ -65,7 +69,8 @@ def source_files(name):
         folder=ROOT/SPECS[name]['folder']
         return {p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(folder.rglob('*'))
                 if p.is_file() and p.suffix in ('.py','.S','.json','.png')}
-    folder = ROOT/('patches/z8precapture' if name=='precapture' else 'patches/z8opengate/src')
+    folder = ROOT/('patches/z8precapture' if name=='precapture' else 'patches/z8opengate/src' if name=='opengate' else
+                   'patches/z8pixelshift/ui' if name=='pixelshift-ui' else 'patches/z8pixelshift/src')
     return {p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(folder.iterdir()) if p.suffix in ('.c','.h','.inc','.S')}
 
 

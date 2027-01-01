@@ -135,7 +135,7 @@
       {
         "id": "still-photo-tools",
         "tint": "teal",
-        "duration": 16,
+        "duration": 24,
         "steps": [
           {
             "index": 1,
@@ -160,6 +160,18 @@
             "from": 12,
             "to": 16,
             "keyTime": 15.55
+          },
+          {
+            "index": 5,
+            "from": 16,
+            "to": 20,
+            "keyTime": 19.55
+          },
+          {
+            "index": 6,
+            "from": 20,
+            "to": 24,
+            "keyTime": 23.55
           }
         ]
       },

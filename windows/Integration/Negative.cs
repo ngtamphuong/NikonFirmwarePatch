@@ -75,7 +75,7 @@ internal static partial class Program
         bool Accepted(string[] features,string identity)
         {
             try { Pipeline.Identity(JsonSerializer.SerializeToElement(new{features,output_identity=identity,
-                subject_models=Array.Empty<string>(),af_options=Array.Empty<string>()}),r);return true; }
+                subject_models=Array.Empty<string>(),af_options=Array.Empty<string>(),merge_log=false}),r);return true; }
             catch(InvalidDataException) {return false;}
         }
         Assert(Accepted(r.Features.Reverse().ToArray(),r.Identity) && !Accepted([..r.Features,r.Features[0]],r.Identity)

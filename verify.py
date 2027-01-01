@@ -57,7 +57,11 @@ def decode(raw):
     return b
 
 
-def verify_pair(original, candidate, features=None, *, expected_version=None, expected_tag=None, subject_models=None, af_options=None):
+# Pixel shift merge: the first instruction of the log writer, "return" in the pinned bytes or the one that writes the log
+MERGE_LOG_AT, MERGE_LOG_ON = 0x409AAA58-0x40160000, bytes.fromhex('ff8301d1')
+
+
+def verify_pair(original, candidate, features=None, *, expected_version=None, expected_tag=None, subject_models=None, af_options=None, merge_log=None):
     # Trusted published data only: do not accept a candidate's own manifest as its specification.
     requested_features = features is not None
     source = json.loads((HERE / 'resources/input.json').read_text(encoding='utf-8'))
@@ -123,9 +127,11 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         need(sha(old[start:start+e['bytes']])==e['old_sha256'],'Input AF bytes differ')
         need(sha(new[start:start+e['bytes']])==e['new_sha256'],'Output differs from the pinned AF option bytes')
         spans.append((start,start+e['bytes']))
+    log_found = MERGE_LOG_AT in expected and new[MERGE_LOG_AT:MERGE_LOG_AT+4] == MERGE_LOG_ON
+    need(merge_log is None or merge_log == log_found, 'Merge log differs from the request')
     for start, e in expected.items():
         size = e['bytes']
-        need(sha(new[start:start+size]) == e['new_sha256'], 'Output differs from reviewed feature patch bytes')
+        need(sha(new[start:start+size]) == e['new_sha256'] or log_found and start == MERGE_LOG_AT and size == 4, 'Output differs from reviewed feature patch bytes')
         spans.append((start,start+size))
     tag_text = identity.decode('ascii').replace('j','J').replace('q','Q')
     about = 'Build ' + tag_text
@@ -157,7 +163,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     from patches.z8patch.contract import verify_contract
     contract=verify_contract(old,new,features)
     return dict(status='PASS',composition_contract=contract, input_sha256=sha(original), output_sha256=sha(candidate),
-                output_identity=identity.decode(), features=sorted(features), subject_models=found, af_options=found_af, patch_matches_reviewed_profile=True,
+                output_identity=identity.decode(), features=sorted(features), subject_models=found, af_options=found_af, merge_log=log_found, patch_matches_reviewed_profile=True,
                 official_input_verified=True, requested_identity_checked=expected_version is not None,
                 requested_features_checked=requested_features,
                 all_non_patch_EG_bytes_preserved=True, other_modules_preserved=True,
@@ -173,6 +179,7 @@ def main():
     ap.add_argument('--features', nargs='+', choices=('video-recording','log-colour','still-photo-tools','raw-precapture'), help='Expected new features; otherwise detect changed entry hooks')
     ap.add_argument('--subject-models', nargs='*', choices=('people','animals','birds','vehicles','airplanes'), help='Expected replaced models, empty for none; otherwise report what is found')
     ap.add_argument('--af-options', nargs='*', choices=('single-point','tracking'), help='Expected AF options, empty for none; otherwise report what is found')
+    ap.add_argument('--merge-log', choices=('on','off'), help='Expected state of the log of pixel shift merge; otherwise report what is found')
     ap.add_argument('--version', help='Expected output version NN.NN; otherwise check identity consistency only')
     ap.add_argument('--tag', help='Expected output tag; requires --version; default p0 when --version is set')
     a = ap.parse_args()
@@ -180,7 +187,8 @@ def main():
     need(a.original.stat().st_size == a.candidate.stat().st_size == 99051117, 'Wrong file lengths')
     print(json.dumps(verify_pair(a.original.read_bytes(),a.candidate.read_bytes(),a.features,
                                 expected_version=a.version, expected_tag=a.tag,
-                                subject_models=a.subject_models, af_options=a.af_options),indent=2))
+                                subject_models=a.subject_models, af_options=a.af_options,
+                                merge_log=None if a.merge_log is None else a.merge_log=='on'),indent=2))
 
 
 if __name__ == '__main__':

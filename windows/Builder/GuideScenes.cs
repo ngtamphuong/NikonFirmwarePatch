@@ -104,7 +104,7 @@ internal sealed partial class CameraFrame
             });
         else if(t<12)
             Menu("imageArea",Areas(),5*P(8.6,9.4),Flash(11),0,header:"chooseImageArea",scroll:P(8.6,9.4));
-        else{
+        else if(t<16){
             double ratio=1.5+.89*P(12.25,13.05)+(65.0/24-2.39)*P(13.15,13.95);
             var (label,badge)=ratio<1.95?("FX · 8256×5504","FX"):ratio<2.55?("2.39:1 · 8256×3456","2.39"):("65:24 · 8256×3048","XPan");
             double reveal=P(14.25,15.35),h=480/ratio;
@@ -126,6 +126,48 @@ internal sealed partial class CameraFrame
                 Chip("NEF   FX · 8256×5504",next,284);
             });
         }
+        else if(t<20){
+            bool ticked=t>=17.35;
+            Item Set(string name,int n,bool merged,bool check)=>
+                new(name,n+S("psShots")+S(merged?"psMerged":"psNew"),false,Checked:check);
+            Menu("psMerge",[Set("DSC_4676",4,true,false),Set("DSC_4660",16,false,ticked)],
+                Glide(16.5,0,1,.5),Math.Max(Flash(17.3),Flash(18.3)),0,footer:true);
+            if(t>=18.4)MergeQuestion();
+        }else Merge();
+    }
+    // Question before the merge: Yes under the cursor, pressed at 19.3.
+    void MergeQuestion()
+    {
+        Layer(.35,()=>Fill(0,0,480,320,Black));
+        Fill(92,86,344,152,Paint("#2B2B2B"),6);
+        Border(92,86,344,152,Paint("#666666"),1,6);
+        Label(S("psQuestion"),104,111,21,Ink,320);
+        Label("DSC_4660",104,137,21,Ink,320);
+        Fill(104,156,320,34,Gold);
+        Layer(Flash(19.3)*.45,()=>Fill(104,156,320,34,Brushes.White));
+        Label(S("psYes"),112,173,21,Black,300);
+        Fill(104,192,320,34,Paint("#9E9E9E"));
+        Label(S("psNo"),112,209,21,Black,300);
+    }
+    void Merge()
+    {
+        double k=P(20.3,21.6),done=P(21.8,22.3);
+        for(int i=0;i<4;i++){
+            double off=i*22*(1-k),x=65+off+35*k,y=50+off*.6+20*k;
+            Layer(i==0?1:1-k*.9,()=>{
+                Land(x,y,210,140);
+                Border(x,y,210,140,Paint("#595959"),1.5);
+            });
+        }
+        Layer(1-done,()=>{
+            Fill(90,258,300,8,Paint("#404040"),4);
+            Fill(90,258,300*P(20.2,21.8),8,Gold,4);
+        });
+        Layer(done,()=>{
+            Fill(155,271,54,23,Gold,3);
+            Label("NEFX",182,282,18,Black,46,Font.Mono,true);
+            Label("16512×11008",217,282,18,Ink,150,Font.Mono);
+        });
     }
 
     void Raw()

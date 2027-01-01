@@ -24,6 +24,7 @@ SCREENSHOTS = {
     'docs/images/tone-mode-heif.png',
     'docs/images/image-area-crops.png',
     'docs/images/photo-menu-values.png',
+    'docs/images/pixelshift-groups.png',
 }
 SCREENSHOTS.update({
     'patches/z8area/icons/0-7100_menu_36x36_2.39x1.png',

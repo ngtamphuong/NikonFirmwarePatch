@@ -3439,6 +3439,38 @@
           }
         }
       }
+    },
+    "Write a log of pixel shift merge to the memory card" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在存储卡上写入像素变化合成日志"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在記憶卡上寫入像素位移合成記錄"
+          }
+        }
+      }
+    },
+    "The camera adds each merge to PSMERGE.LOG. Only needed to find problems." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机将每次合成记录到 PSMERGE.LOG。仅在排查问题时需要。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機會將每次合成記錄到 PSMERGE.LOG。僅在排查問題時需要。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -68,6 +68,13 @@ def main():
             need(suffix.upper() in label['details']['about']['line'],'CJK tag fallback')
             del alt,pkt
         rows.append(dict(test='CJK tag fallback without changing package identity',result='PASS'))
+        photo=['still-photo-tools']
+        logs,_=pkg.replace_eg(build(pkg.eg,'00.00','t0',photo,merge_log=True)[0],'eg2070_0000t0.bi')
+        need(verify_pair(original,logs,photo,merge_log=True)['merge_log'] and not verify_pair(original,packet)['merge_log'],'Merge log detection')
+        rows.append(dict(test='merge log switched on',result='PASS',package_sha256=sha(logs)))
+        reject('merge log claimed off',lambda:verify_pair(original,logs,photo,merge_log=False))
+        reject('merge log claimed on',lambda:verify_pair(original,packet,merge_log=True))
+        reject('merge log without still-photo-tools',lambda:build(pkg.eg,'00.00','t0',['raw-precapture'],merge_log=True))
         reject('empty selection',lambda:selected_features([]))
         reject('duplicate selection',lambda:selected_features(['raw-precapture','raw-precapture']))
         reject('unknown selection',lambda:selected_features(['unknown']))

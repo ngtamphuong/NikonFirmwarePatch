@@ -6,7 +6,7 @@
 
 ### 功能
 
-`--features still-photo-tools` 让普通照片在 SDR 色调下也能保存为 10 位 HEIF。原厂只有选择 HLG 才能拍 HEIF；本功能为“色调模式”的 SDR 行增加文件格式选择 **JPEG／HEIF**。同一组还包含[照片裁切比例](photo-crop.md)。
+`--features still-photo-tools` 让普通照片在 SDR 色调下也能保存为 10 位 HEIF。原厂只有选择 HLG 才能拍 HEIF；本功能为“色调模式”的 SDR 行增加文件格式选择 **JPEG／HEIF**。同一组还包含[照片裁切比例](photo-crop.md)和[像素位移合成](pixelshift.md)。
 
 ### 支持范围
 
@@ -57,7 +57,7 @@
 
 ### Overview
 
-`--features still-photo-tools` lets ordinary photos be saved as 10-bit HEIF in the SDR tone mode. Stock firmware records HEIF only with HLG. This feature adds a **JPEG/HEIF** file format choice to the SDR row of Tone mode. The same group installs the [still crop ratios](photo-crop.md).
+`--features still-photo-tools` lets ordinary photos be saved as 10-bit HEIF in the SDR tone mode. Stock firmware records HEIF only with HLG. This feature adds a **JPEG/HEIF** file format choice to the SDR row of Tone mode. The same group installs the [still crop ratios](photo-crop.md) and [pixel-shift merge](pixelshift.md).
 
 ### Supported modes
 

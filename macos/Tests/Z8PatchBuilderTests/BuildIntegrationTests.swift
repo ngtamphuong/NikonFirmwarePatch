@@ -121,9 +121,10 @@ final class BuildIntegrationTests: XCTestCase {
         var r = request(env, FeatureID.allCases, folder: dir.appendingPathComponent("app"))
         r.subjects = SubjectID.allCases
         r.afOptions = AFOption.allCases
+        r.mergeLog = true
         let outcome = try await BuildPipeline(runner: ToolRunner(layout: env.layout)).run(r) { _ in }
         let cliFolder = dir.appendingPathComponent("cli")
-        let out = try await cli(env, [env.stock.path, "--features"] + r.featureArgs + r.afArgs
+        let out = try await cli(env, [env.stock.path, "--features"] + r.featureArgs + r.optionArgs
                                 + ["--version", "00.00", "--tag", "t0", "--output", cliFolder.path])
         XCTAssertEqual(out.status, 0, out.stderr)
         XCTAssertEqual(sha256Hex(try Data(contentsOf: cliFolder.appendingPathComponent("Z_8_0000.bin"))), outcome.sha256)

@@ -57,7 +57,7 @@ The colour-space figure also includes a calibration-matrix reference derived fro
 We thank the following contributors, **in no particular order**:
 
 - [@Mei-MingLe (日月)](https://github.com/Mei-MingLe) for research ideas and analysis.
-- [@heavensabove (pai)](https://github.com/heavensabove) for the foundational pixel-shift merge work and base code in v0.5.6 and earlier.
+- [@heavensabove (pai)](https://github.com/heavensabove) for the foundational pixel-shift merge work and base code.
 - [@Born2Ski](https://github.com/Born2Ski), co-author of the C60 RAW pre-capture and NEF recording improvements in v0.5.2, for [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61). This includes the NEF layout, correction metadata, RAW-only burst grouping and aligned writes. In v0.5.3, release mode per photo shooting menu bank ([PR #67](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/67)). 感谢 Born2Ski 对 C60 RAW 预拍、机内 NEF 处理和连拍写入的贡献。
 - [@jamesphotography](https://github.com/jamesphotography), author of C15 to C120 in Recall shooting functions ([PR #72](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/72)), the basis of the reworked version in v0.5.6. “重新调用拍摄功能”中 C15 至 C120 的原始实现。
 - [@y-g-jiang (Jiang Yaogeng)](https://github.com/y-g-jiang) and “地上相机AAA” for research ideas, suggestions and technical discussions that helped refine the approach.

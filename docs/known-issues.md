@@ -39,6 +39,17 @@
 
 档位、菜单库和文件编码标识见 [ProRes 指南](prores.md)。
 
+## 像素位移合成
+
+- **v0.5.14 重新加入合成，并支持相机的全部菜单语言。** 合成代码与 v0.5.6 相同；已在一台 Z8 上测试可用；对话框最后的外观和按键调整只在模拟器中检查过。
+- **v0.3.0／v0.3.0-r1 只识别起始文件编号为 `0001`、`2049`、`4097`、`6145`、`8193` 的组**，其他组列表为空（[issue #17](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/17)）。v0.4.0 起已修复；机身上从 4660 和 4664 起拍的 4 张与 16 张组均合成成功。
+- **不能合成的组会注明原因**：高效 RAW（HE RAW）、DX、不全或重复。拍摄信息不符合要求的单张照片仍不会列出。若相机拍出的完整组不出现，请保留原片并报告。
+- **输入限完整的 4／8／16／32 张 FX/L、8256×5504、14-bit 无损压缩 NEF 组。** HE／HE★、DX、残缺或重复组不能合成，RAW 预拍生成的 HE／HE★ NEF 也不适用。
+- **机内缩略图只显示首帧。** 合成输出为 NEFX，需在电脑上查看；机内回放不能用来查看最终合成结果。
+- 4／8 张组输出 8256×5504，16／32 张组输出 16512×11008。重复合成另起文件名，不覆盖原片或旧输出。
+
+组选择、输出与取消操作见[像素位移指南](pixelshift.md)。
+
 ## 焦点偏移拍摄
 
 - **v0.5.14 在整组拍摄期间保持显示取景画面。** 已在一台 Z8 上测试，但并非每种间隔都测试过。间隔很短时，画面可能停顿或闪烁。自定义设定 a13 开启时显示峰值对焦；平滑的表面可能没有颜色。见[说明](focus-shift.md)。
@@ -110,6 +121,15 @@ Applies to the current four-group release, v0.5.14, built from official Nikon Z8
 
 - Resetting the movie menu does not reset the added grade; select the desired grade again.
 - Dimensions and frame rates remain those of stock ProRes 422. ProRes RAW and 3:2 are not added.
+
+### Pixel shift
+
+- **v0.5.14 brings the merge back in every menu language of the camera.** The merge code is that of v0.5.6. It works on one Z8; the last changes to the look and keys of the dialogs were checked in an emulator only.
+- **v0.3.0/v0.3.0-r1 recognize only groups whose first file number is `0001`, `2049`, `4097`, `6145` or `8193`**; other groups give an empty list ([issue #17](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/17)). v0.4.0 fixed group recognition. On camera, 4- and 16-frame groups starting at 4660 and 4664 merged successfully.
+- The list says why a group cannot be merged: HE RAW, DX, missing or duplicate. Single pictures whose shooting data does not meet the requirements are still left out. If a complete group from the camera does not appear, keep the originals and report it.
+- Requires complete 4/8/16/32-frame FX/L 8256×5504 14-bit lossless NEF groups. HE/HE★, DX, incomplete and duplicate groups are unsupported.
+- Thumbnails show the first frame. View the merged NEFX on a computer; camera playback does not display the merged result.
+- Output is 8256×5504 for 4/8 frames and 16512×11008 for 16/32. Repeated merges use new filenames without overwriting inputs or earlier outputs.
 
 ### Focus shift shooting
 

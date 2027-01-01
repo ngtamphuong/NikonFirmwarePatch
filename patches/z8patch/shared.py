@@ -3,7 +3,7 @@ import struct
 from patches.z8prores.package import require
 from patches.z8patch.image import BASE, branch
 
-STRING_IDS = {'opengate-nraw': (3137,5), 'prores': (3147,6),
+STRING_IDS = {'opengate-nraw': (3137,5), 'pixelshift': (3142,5), 'prores': (3147,6),
               'anamorphic': (3153,8), 'h265': (3161,56), 'log': (3217,8),
               'opengate-e1': (3225,9), 'sdr-heif': (3234,4), 'photo-areas': (3238,12),
               'photo-raw': (3250,1), 'photo-resize': (3251,12), 'about': (3263,7)}
@@ -15,9 +15,6 @@ STRING_END = 3225                 # without the open-gate E1 strings (v0.4.0 lay
 BANK, CONFIG = 0x40980000, 0x40980F00
 ROWS, EVENTS, PAGE, CALLBACK = 0x3AA4758, 0x3AA4EE8, 0x4BCC2B0, 0x4BF3A80
 VIDEO_ROWS, VIDEO_EVENTS = 0x40A30000, 0x40A31000
-
-
-# 3142..3146 belonged to Pixel shift merge (removed in v0.5.7); they stay empty so that the other IDs do not move.
 
 
 class Strings:

@@ -28,6 +28,8 @@ def main():
                     help='Subjects whose detection models are replaced; the others keep Nikon models')
     ap.add_argument('--af-options', nargs='+', choices=AF_OPTIONS, default=[],
                     help='single-point: subject detection in Single-point AF; tracking: steadier subject tracking')
+    ap.add_argument('--merge-log', action='store_true',
+                    help='Pixel shift merge writes PSMERGE.LOG to the memory card, for finding problems; needs still-photo-tools')
     ap.add_argument('--models', type=Path, help='Use the model and single-point AF files in another folder; default: resources/models')
     ap.add_argument('--code-source', choices=['prebuilt', 'source'], default='prebuilt',
                     help='Native patch code: reviewed prebuilt Release bytes (default), or explicitly compile from source')
@@ -38,13 +40,13 @@ def main():
         ap.error('--compiler requires --code-source source')
     if not a.check and (not a.version or not a.output):
         ap.error('Building requires --version and --output; use --check for read-only inspection')
-    if a.check and (a.subject_models or a.af_options or a.output or a.version or a.tag != 'p0' or a.interactive or a.compiler or a.code_source != 'prebuilt'):
+    if a.check and (a.subject_models or a.af_options or a.merge_log or a.output or a.version or a.tag != 'p0' or a.interactive or a.compiler or a.code_source != 'prebuilt'):
         ap.error('--check cannot be combined with output options')
     if a.models and not a.subject_models and 'single-point' not in a.af_options:
         ap.error('--models requires --subject-models or --af-options single-point')
     models = a.models or MODELS
     if a.interactive:
-        print('1: Video recording / 视频录制\n2: Log colour / Log 色彩\n3: Still photo tools / SDR HEIF＋照片裁切\n4: RAW pre-capture / RAW 预拍摄\n5: All / 全选')
+        print('1: Video recording / 视频录制\n2: Log colour / Log 色彩\n3: Still photo tools / SDR HEIF＋照片裁切＋像素位移\n4: RAW pre-capture / RAW 预拍摄\n5: All / 全选')
         choice=input('Select numbers separated by commas / 用逗号分隔 [1,2,3,4 or 5]: ').strip()
         parts=[v.strip() for v in choice.split(',')]
         require(parts and len(parts)==len(set(parts)) and (parts==['5'] or all(p in ('1','2','3','4') for p in parts)), 'Select 1,2,3,4 or 5 for all')
@@ -65,13 +67,13 @@ def main():
                               profiles={f:p['id'] for f,p in profiles.items()}, modules=package.modules), indent=2))
         return
     eg, report = build(package.eg, a.version, a.tag, selected, a.compiler or 'clang', a.code_source,
-                       a.subject_models, models, a.af_options)
+                       a.subject_models, models, a.af_options, a.merge_log)
     module_name = 'eg2070_' + a.version.replace('.', '') + a.tag + '.bi'
     packet, checked = package.replace_eg(eg, module_name)
     name = 'Z_8_' + a.version.replace('.', '') + '.bin'
     from verify import verify_pair
     independent = verify_pair(data, packet, selected, expected_version=a.version, expected_tag=a.tag,
-                              subject_models=a.subject_models, af_options=a.af_options)
+                              subject_models=a.subject_models, af_options=a.af_options, merge_log=a.merge_log)
     root=Path(__file__).resolve().parent
     release=root/'release-manifest.json'
     provenance={'source_commit':None, 'source_tree_clean':None}
@@ -119,7 +121,7 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write('\n')
     print(json.dumps(dict(status=report['status'], output=str(a.output / name), sha256=report['output_sha256'],
-                          features=selected, subject_models=report['subject_models'], af_options=report['af_options'], input_identity=identity, output_identity=report['output_identity']), ensure_ascii=False, indent=2))
+                          features=selected, subject_models=report['subject_models'], af_options=report['af_options'], merge_log=report['merge_log'], input_identity=identity, output_identity=report['output_identity']), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

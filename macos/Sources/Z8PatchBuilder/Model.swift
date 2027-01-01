@@ -61,6 +61,9 @@ final class BuilderModel {
     var subjects = Set(SubjectID.allCases)
     var afOptions = Set(AFOption.allCases)
 
+    /// Pixel shift merge writes PSMERGE.LOG. Only for finding problems, so it starts off.
+    var mergeLog = false { didSet { refreshOutputName() } }
+
     var version: String { didSet { if version != oldValue { refreshOutputName() } } }
     var tag: String { didSet { if tag != oldValue { refreshOutputName() } } }
     var outputParent: URL? { didSet { refreshOutputName() } }
@@ -139,6 +142,8 @@ final class BuilderModel {
     var orderedSubjects: [SubjectID] { SubjectID.allCases.filter { subjects.contains($0) } }
     var orderedAF: [AFOption] { AFOption.allCases.filter { afOptions.contains($0) } }
 
+    var usesMergeLog: Bool { mergeLog && selected.contains(.stillPhotoTools) }
+
     var orderedSelection: [FeatureID] { FeatureID.allCases.filter { selected.contains($0) } }
 
     var isBuilding: Bool { showFlow && stage == .running }
@@ -147,7 +152,7 @@ final class BuilderModel {
     var hasSessionChoices: Bool {
         if case .empty = input {
             return selected.count != FeatureID.allCases.count || subjects.count != SubjectID.allCases.count
-                || afOptions.count != AFOption.allCases.count
+                || afOptions.count != AFOption.allCases.count || mergeLog
         }
         return true
     }
@@ -169,12 +174,12 @@ final class BuilderModel {
     var identityReusedForOtherSelection: Bool {
         guard versionValid, tagValid, !selected.isEmpty,
               let earlier = (defaults.dictionary(forKey: "identityHistory") as? [String: String])?[identity] else { return false }
-        return earlier != Self.historyKey(orderedSelection, orderedSubjects, orderedAF)
+        return earlier != Self.historyKey(orderedSelection, orderedSubjects, orderedAF, mergeLog: usesMergeLog)
     }
 
-    /// Builds without subject or AF options keep the key earlier releases stored.
-    static func historyKey(_ features: [FeatureID], _ subjects: [SubjectID], _ options: [AFOption]) -> String {
-        (features.map(\.rawValue) + subjects.map(\.rawValue) + options.map(\.rawValue)).joined(separator: "+")
+    /// Builds without subject or AF options and without the merge log keep the key earlier releases stored.
+    static func historyKey(_ features: [FeatureID], _ subjects: [SubjectID], _ options: [AFOption], mergeLog: Bool = false) -> String {
+        (features.map(\.rawValue) + subjects.map(\.rawValue) + options.map(\.rawValue) + (mergeLog ? ["merge-log"] : [])).joined(separator: "+")
     }
 
     var outputFileName: String {
@@ -182,7 +187,7 @@ final class BuilderModel {
     }
 
     private var baseFolderName: String {
-        let parts = orderedSelection.map(\.short) + (subjects.isEmpty && afOptions.isEmpty ? [] : ["af"])
+        let parts = orderedSelection.map(\.short) + (subjects.isEmpty && afOptions.isEmpty ? [] : ["af"]) + (usesMergeLog ? ["mergelog"] : [])
         return "Z8-\(versionValid ? version : "NN.NN").\(tag)" + (parts.isEmpty ? "" : "-" + parts.joined(separator: "+"))
     }
 
@@ -327,7 +332,7 @@ final class BuilderModel {
         let request = BuildRequest(input: info.url, features: orderedSelection, version: version, tag: tag,
                                    outputFolder: folder, codeSource: codeSource,
                                    compiler: compiler.trimmingCharacters(in: .whitespaces), expected: toolkit.input,
-                                   subjects: orderedSubjects, afOptions: orderedAF)
+                                   subjects: orderedSubjects, afOptions: orderedAF, mergeLog: usesMergeLog)
         let runner = ToolRunner(layout: layout)
         self.runner = runner
         let sink = MainSink(self)
@@ -370,7 +375,7 @@ final class BuilderModel {
         defaults.set(BuilderModel.defaultVersion, forKey: "lastVersionDefault")
         defaults.set(tag, forKey: "lastTag")
         var history = (defaults.dictionary(forKey: "identityHistory") as? [String: String]) ?? [:]
-        history[identity] = Self.historyKey(outcome.features, outcome.subjects, outcome.afOptions)
+        history[identity] = Self.historyKey(outcome.features, outcome.subjects, outcome.afOptions, mergeLog: outcome.mergeLog)
         defaults.set(history, forKey: "identityHistory")
         refreshOutputName()
         runner = nil
@@ -431,6 +436,7 @@ final class BuilderModel {
         selected = Set(FeatureID.allCases)
         subjects = Set(SubjectID.allCases)
         afOptions = Set(AFOption.allCases)
+        mergeLog = false
         focused = .videoRecording
         version = BuilderModel.defaultVersion
         tag = "p0"

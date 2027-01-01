@@ -107,7 +107,7 @@ internal static partial class Program
             }
         }
         Save("signals.json",extra);
-        Check(rows.Count==16,"48 LCD-only samples, 32 adjacent differences, 48 deterministic controls");
+        Check(rows.Count==18,"54 LCD-only samples, 36 adjacent differences, 54 deterministic controls");
         return Task.CompletedTask;
     }
 }
