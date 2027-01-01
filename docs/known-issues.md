@@ -1,8 +1,8 @@
-> 当前四组版本 v0.5.14 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.15 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.14；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.15；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
@@ -89,7 +89,7 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.14, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.15, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 

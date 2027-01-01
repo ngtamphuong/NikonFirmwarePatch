@@ -72,7 +72,7 @@
 #define SLOT_COUNTER 24u
 #define SLOT_STATUS 25u
 #define NAME_X 96
-#define STATUS_X 254
+#define STATUS_X 274
 #define NODE_COUNTER 0x1405u
 #define NODE_MESSAGE 0x1406u
 #define NODE_BAR 0x1334u
@@ -285,8 +285,13 @@ int ui_list_refresh(void *page){
         if(c)fw_content(c,b->selected[k/32]>>(k%32)&1u?0x126cu:0x126du);
         l.n=0;l.text[0]=0;group_name(&l,g);show(n,i,&l,STATUS_X-8-NAME_X,rebuild);fw_dirty(n,1);
         if((c=fw_child(page,ROW_ITEM+i,CHILD_STATUS))){
-            const int16_t *r=(const int16_t *)((const uint8_t *)c+0xc0);
-            status_line(&l,g);show(c,SLOT_STATUS+i,&l,r[2]-r[0],rebuild);fw_dirty(c,1);
+            /* The node centres its text, as the checkbox it was copied from: with the width of the text it starts at the
+               left, in one column with the others. */
+            int16_t r[4],row[4],size[2]={0,0};memcpy(r,(uint8_t *)c+0xc0,8);memcpy(row,(uint8_t *)n+0x10,8);
+            int width=row[2]-84-r[0];
+            status_line(&l,g);show(c,SLOT_STATUS+i,&l,width,rebuild);
+            if(fw_text_size(c,size)&&size[0]>0&&size[0]<width)width=size[0];
+            place(c,r[0],r[1],r[0]+width,r[3]);fw_dirty(c,1);
         }
     }
     void *n=fw_container(NODE_MESSAGE,(uint8_t *)page+0x18);

@@ -4992,187 +4992,187 @@
       "resource": "resources/track.bin"
     },
     "pixelshift-ui": {
-      "bytes": 9788,
-      "sha256": "497d9d6bfb747988a2b83ed93db711b135bef3dc621babbbf1bf7b5f09dee87d",
+      "bytes": 9884,
+      "sha256": "3eb8496001e58db908f75c43b096ca7e83965d517ed460d20edbb8b8e9d8e482",
       "symbols": {
         "$x": {
           "va": "0x409b8000",
           "bytes": 0
         },
         "visible": {
-          "va": "0x409b8a9c",
+          "va": "0x409b8b0c",
           "bytes": 84
         },
+        "OUTLINED_FUNCTION_5": {
+          "va": "0x409ba5a8",
+          "bytes": 8
+        },
         "group_at": {
-          "va": "0x409b8af0",
+          "va": "0x409b8b60",
           "bytes": 108
         },
         "nothing": {
-          "va": "0x409ba2f4",
+          "va": "0x409ba3b0",
           "bytes": 8
         },
         "OUTLINED_FUNCTION_3": {
-          "va": "0x409ba524",
+          "va": "0x409ba594",
           "bytes": 12
         },
-        "OUTLINED_FUNCTION_4": {
-          "va": "0x409ba530",
-          "bytes": 8
-        },
-        "OUTLINED_FUNCTION_12": {
-          "va": "0x409ba598",
+        "OUTLINED_FUNCTION_13": {
+          "va": "0x409ba608",
           "bytes": 12
         },
         "OUTLINED_FUNCTION_7": {
-          "va": "0x409ba550",
-          "bytes": 16
+          "va": "0x409ba5c0",
+          "bytes": 8
         },
-        "OUTLINED_FUNCTION_15": {
-          "va": "0x409ba5bc",
+        "OUTLINED_FUNCTION_16": {
+          "va": "0x409ba62c",
           "bytes": 12
         },
         "place": {
-          "va": "0x409ba2fc",
-          "bytes": 76
+          "va": "0x409b8e94",
+          "bytes": 72
         },
         "group_name": {
-          "va": "0x409b8b5c",
+          "va": "0x409b8bcc",
           "bytes": 200
         },
-        "show": {
-          "va": "0x409b8c24",
-          "bytes": 512
+        "OUTLINED_FUNCTION_8": {
+          "va": "0x409ba5c8",
+          "bytes": 8
         },
-        "OUTLINED_FUNCTION_9": {
-          "va": "0x409ba570",
+        "OUTLINED_FUNCTION_10": {
+          "va": "0x409ba5e0",
           "bytes": 8
         },
         "status_line.he": {
-          "va": "0x409ba5ea",
+          "va": "0x409ba64a",
           "bytes": 14
         },
         "number": {
-          "va": "0x409b8e58",
+          "va": "0x409b8f10",
           "bytes": 116
         },
         "status_line.dx": {
-          "va": "0x409ba5f8",
+          "va": "0x409ba658",
           "bytes": 6
         },
         "OUTLINED_FUNCTION_2": {
-          "va": "0x409ba518",
+          "va": "0x409ba588",
           "bytes": 12
         },
         "add": {
-          "va": "0x409b8e24",
+          "va": "0x409b8edc",
           "bytes": 52
         },
-        "OUTLINED_FUNCTION_10": {
-          "va": "0x409ba578",
-          "bytes": 12
-        },
         "OUTLINED_FUNCTION_14": {
-          "va": "0x409ba5b0",
+          "va": "0x409ba614",
           "bytes": 12
         },
-        "OUTLINED_FUNCTION_5": {
-          "va": "0x409ba538",
+        "OUTLINED_FUNCTION_4": {
+          "va": "0x409ba5a0",
           "bytes": 8
         },
+        "show": {
+          "va": "0x409b8c94",
+          "bytes": 512
+        },
         "show.smaller": {
-          "va": "0x409ba5e0",
+          "va": "0x409ba640",
           "bytes": 10
         },
         "OUTLINED_FUNCTION_1": {
-          "va": "0x409ba50c",
+          "va": "0x409ba57c",
           "bytes": 12
         },
         "stop_worker": {
-          "va": "0x409b90c4",
+          "va": "0x409b917c",
           "bytes": 140
         },
         "OUTLINED_FUNCTION_6": {
-          "va": "0x409ba540",
+          "va": "0x409ba5b0",
           "bytes": 16
         },
         "OUTLINED_FUNCTION_0": {
-          "va": "0x409ba4fc",
+          "va": "0x409ba56c",
           "bytes": 16
         },
-        "OUTLINED_FUNCTION_8": {
-          "va": "0x409ba560",
+        "OUTLINED_FUNCTION_9": {
+          "va": "0x409ba5d0",
           "bytes": 16
         },
-        "OUTLINED_FUNCTION_13": {
-          "va": "0x409ba5a4",
+        "OUTLINED_FUNCTION_12": {
+          "va": "0x409ba5fc",
           "bytes": 12
         },
         "OUTLINED_FUNCTION_11": {
-          "va": "0x409ba584",
+          "va": "0x409ba5e8",
           "bytes": 20
         },
         "leave": {
-          "va": "0x409b918c",
+          "va": "0x409b9244",
           "bytes": 144
         },
         "wait_scan": {
-          "va": "0x409b921c",
+          "va": "0x409b92d4",
           "bytes": 88
         },
         "show_list": {
-          "va": "0x409b9274",
+          "va": "0x409b932c",
           "bytes": 108
         },
         "list_poll": {
-          "va": "0x409b9658",
+          "va": "0x409b9710",
           "bytes": 528
         },
-        "OUTLINED_FUNCTION_16": {
-          "va": "0x409ba5c8",
+        "OUTLINED_FUNCTION_15": {
+          "va": "0x409ba620",
           "bytes": 12
         },
         "reason": {
-          "va": "0x409b9630",
+          "va": "0x409b96e8",
           "bytes": 40
         },
         "dialog": {
-          "va": "0x409b95cc",
+          "va": "0x409b9684",
           "bytes": 100
         },
         "watch_claim": {
-          "va": "0x409ba348",
+          "va": "0x409ba3b8",
           "bytes": 184
         },
         "dialog_text": {
-          "va": "0x409b9884",
+          "va": "0x409b993c",
           "bytes": 340
         },
         "dialog_line": {
-          "va": "0x409ba400",
+          "va": "0x409ba470",
           "bytes": 252
         },
         "merge_text": {
-          "va": "0x409b9ca8",
-          "bytes": 456
+          "va": "0x409b9d60",
+          "bytes": 460
         },
         "merge_poll": {
-          "va": "0x409b9e70",
+          "va": "0x409b9f2c",
           "bytes": 308
         },
         "bytes_at": {
-          "va": "0x409ba16c",
+          "va": "0x409ba228",
           "bytes": 168
         },
         "le": {
-          "va": "0x409ba2cc",
+          "va": "0x409ba388",
           "bytes": 40
         },
         "find_tag": {
-          "va": "0x409ba214",
+          "va": "0x409ba2d0",
           "bytes": 184
         },
         "$d": {
-          "va": "0x409ba5e0",
+          "va": "0x409ba640",
           "bytes": 0
         },
         "memcpy": {
@@ -5185,14 +5185,14 @@
         },
         "ui_list_refresh": {
           "va": "0x409b80dc",
-          "bytes": 2496
+          "bytes": 2608
         },
         "ui_list_entry": {
-          "va": "0x409b8ecc",
+          "va": "0x409b8f84",
           "bytes": 504
         },
         "ui_list_exit": {
-          "va": "0x409b9150",
+          "va": "0x409b9208",
           "bytes": 60
         },
         "ui_open": {
@@ -5200,46 +5200,46 @@
           "bytes": 160
         },
         "ui_list_event": {
-          "va": "0x409b92e0",
+          "va": "0x409b9398",
           "bytes": 748
         },
         "ui_dialog_refresh": {
-          "va": "0x409b9868",
+          "va": "0x409b9920",
           "bytes": 28
         },
         "ui_dialog_exit": {
-          "va": "0x409b99d8",
+          "va": "0x409b9a90",
           "bytes": 36
         },
         "ui_dialog_entry": {
-          "va": "0x409b99fc",
+          "va": "0x409b9ab4",
           "bytes": 36
         },
         "ui_dialog_event": {
-          "va": "0x409b9a20",
+          "va": "0x409b9ad8",
           "bytes": 396
         },
         "ui_merge_entry": {
-          "va": "0x409b9bac",
+          "va": "0x409b9c64",
           "bytes": 252
         },
         "ui_merge_refresh": {
-          "va": "0x409b9fa4",
+          "va": "0x409ba060",
           "bytes": 52
         },
         "ui_merge_exit": {
-          "va": "0x409b9fd8",
+          "va": "0x409ba094",
           "bytes": 52
         },
         "ui_probe": {
-          "va": "0x409ba00c",
+          "va": "0x409ba0c8",
           "bytes": 352
         }
       },
       "source_sha256": {
         "patches/z8pixelshift/ui/engine.h": "7fcb0e48bdb093b13baf17e33c37557f901c3d2d113af59f9adc58d66db4d8ee",
         "patches/z8pixelshift/ui/runtime.h": "f6b1418c9b04428cd9d2191efccecd3d654b24eed852e62bf0f507fc9771fc5d",
-        "patches/z8pixelshift/ui/ui.c": "94d4979e067f1f2e58ef3b4afd9e08344f33c5549bd7994d20f99062a1e1a7e2"
+        "patches/z8pixelshift/ui/ui.c": "bfd3138c6d17ca3e83b967c44297b83b4db33138d90d3a0ae36ad25848ad4414"
       },
       "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
       "flags": [

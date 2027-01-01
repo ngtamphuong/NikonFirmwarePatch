@@ -19,6 +19,10 @@ the focus ring is turned in autofocus; focus shift needs autofocus.
            then, and setting or clearing the bit makes the camera ask again.  Custom Setting a13 still decides whether
            peaking is shown, its level and its color, and the other stock conditions stay.
 
+The i menu tile Focus peaking takes its value from the state "peaking is showing now" (2300h).  In autofocus that is off, so
+the tile says OFF although a13 is on.
+404DC3D4h: that value, used by this tile only (photo 2Eh and 7Dh, movie CDh).  Becomes the setting a13 itself (07001A80h).
+
 The time of the shots is not touched.  Interval timer and time-lapse photography are not changed.
 """
 import struct
@@ -40,6 +44,7 @@ ASK, SCREEN, ASKED = 0x40410798, 0xA7, 0xA032D0660
 WAS_SHOWN, BLANKED, MODE = 0xA032CFB7C, 0xA032F68A4, 0xA0282C174
 PEAKING, SERIES_BIT = 0x40F09CF8, 9              # ldrb w8,[sp,#10h]: the focus ring is in use; w1 = state 40000100h
 NOT_COMBINED_TABLE = 0xA03B985B0                # 0400056Ah in the table of this rule
+TILE, PEAKING_SETTING = 0x404DC3D4, 0x07001A80  # mov w0,#2300h before a jump to GET; setting a13
 PICTURE, PICTURE_PLAIN = 9, 4                   # live view display modes of the stock picture
 SLEEP, BLANK = 2, 4
 
@@ -143,6 +148,11 @@ def code():
     b.mov_w(8, 1)
     b.label('rule')
     b.b(PEAKING + 4)
+    # 404DC3D4h: the value of the i menu tile
+    at[TILE] = b.here
+    b.mov_w(0, PEAKING_SETTING & 0xFFFF)
+    b.movk_w16(0, PEAKING_SETTING >> 16)
+    b.b(GET)
     raw = b.bytes()
     require(AT + len(raw) <= END, 'Focus shift code exceeds its area')
     return raw, at
@@ -156,10 +166,13 @@ def edits(eg):
              (OFF, 0xF81F0FFE, 0x14000000, 'the screens stay on before a shot'),
              (MESSAGE, 0x0A0C016B, 0x14000000, 'state message with the picture on'),
              (SITE, 0x94000000 | ((HANDLER - SITE) // 4 & 0x3FFFFFF), 0x94000000, 'message of the shooting screen'),
-             (PEAKING, 0x394043E8, 0x14000000, 'focus peaking during the series'))
+             (PEAKING, 0x394043E8, 0x14000000, 'focus peaking during the series'),
+             (TILE, 0x52846000, 0x14000000, 'i menu tile Focus peaking shows a13'))
     require(eg[SITE - BASE - 8:SITE - BASE] == bytes.fromhex('600e40b961424039'), 'Focus shift message: stock arguments')
     require(eg[OFF + 4 - BASE:OFF + 8 - BASE] == bytes.fromhex('e0030032'), 'Focus shift screens off: stock code')
     require(eg[PEAKING + 4 - BASE:PEAKING + 8 - BASE] == bytes.fromhex('68000037'), 'Focus peaking rule: stock code')
+    require(eg[TILE + 4 - BASE:TILE + 8 - BASE] == struct.pack('<I', 0x14000000 | ((GET - TILE - 4) // 4 & 0x3FFFFFF)),
+            'Focus peaking tile: stock code')
     require(not any(eg[offset:offset + END - AT]), 'Focus shift code area is not empty')
     out = [dict(offset=offset, new=raw, old=bytes(len(raw)), purpose='focus shift shooting: live view during the series')]
     for site, old, op, purpose in sites:

@@ -1,5 +1,21 @@
 # 更新日志 / Changelog
 
+## v0.5.15 — i 菜单的峰值对焦项目显示 a13，合成列表左对齐 / The Focus peaking tile of the i menu shows a13, merge list left-aligned
+
+以下为相对 v0.5.14 的变化。示例固件版本为 05.15。**两项均已在一台 Z8 上测试可用。**
+
+- ***i* 菜单的“峰值对焦”项目始终显示自定义设定 a13。** 原厂显示的是“当前是否正在显示峰值”，因此在自动对焦时，即使 a13 已开启也显示 PEAK OFF。照片和视频的 *i* 菜单均适用。峰值本身的显示时机不变。见[说明](docs/focus-shift.md)。
+- **像素变化合成的列表中，各组的状态左对齐。** 张数、“HE RAW”等状态此前居中显示，各行的起点不一致。
+- 两项都属于“照片工具”。不选该组时，与原厂相同。
+
+### English
+
+Changes since v0.5.14. The example firmware version is 05.15. **Both changes work on one Z8.**
+
+- **The Focus peaking tile of the *i* menu always shows Custom Setting a13.** Nikon's tile shows whether peaking is on the screen at that moment, so in autofocus it says PEAK OFF although a13 is on. This applies to the *i* menu of photo and video. When peaking itself is shown does not change. See [the guide](docs/focus-shift.md#english).
+- **The status of each group in the Pixel shift merge list is left-aligned.** The number of shots, "HE RAW" and the other texts were centred, so they started at a different place in each row.
+- Both belong to Still-photo tools. Without that group, the camera works as with Nikon's firmware.
+
 ## v0.5.14 — 像素变化合成回归，焦点偏移显示画面 / Pixel shift merge is back, picture during focus shift
 
 以下为相对 v0.5.13 的变化。示例固件版本为 05.14。**两项均已在一台 Z8 上测试可用。**

@@ -11,7 +11,7 @@ internal static partial class Program
         var start=new ProcessStartInfo(path){UseShellExecute=false,WorkingDirectory=AppContext.BaseDirectory};
         using var app=Process.Start(start)!;
         try{
-            await Wait(()=>{app.Refresh();return app.MainWindowHandle!=0 && app.MainWindowTitle.Contains("v0.5.14");},"EXE startup");
+            await Wait(()=>{app.Refresh();return app.MainWindowHandle!=0 && app.MainWindowTitle.Contains("v0.5.15");},"EXE startup");
             var hwnd=app.MainWindowHandle;
             var main=AutomationElement.FromHandle(hwnd);
             AutomationElement? Find(string id)=>main.FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.AutomationIdProperty,id));
