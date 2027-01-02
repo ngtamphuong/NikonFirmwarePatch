@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## v0.5.16 — 新的鸟类侦测模型与鸟类跟踪规则 / New detection model and tracking rule for birds
+
+以下为相对 v0.5.15 的变化。示例固件版本为 05.16。**停着的鸟已在一台 Z8 上测试可用；飞行中的跟踪尚未在相机上确认。**
+
+- **鸟类模型改为 `BIRDFIND.BIN`，取代 `PCNNP744_V4.BIN`。** 在 600 mm 镜头的试拍中，它能找到很小、很远或部分被遮挡的麻雀，V4 在同类场景中几乎找不到。它来自同一项目 [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models)，许可相同。其他对象的模型不变。
+- **“更稳定的对象跟踪”对鸟类使用新规则（自动区域 AF）。** 从相机选择的鸟开始；其他侦测结果只有在移动时才能接管对焦框，因此灯具、屋檐等静止物体不会再抢走它。此规则不会自行取消对焦框。其他对象和其他 AF 区域模式的跟踪与 v0.5.15 完全相同。见[说明](docs/subject-detection.md#鸟类)。
+- 已知限制：被大部分遮挡的鸟可能找不到；对焦框起初在灯具上时，不会转到旁边静止的鸟。
+- 不包含已移除的 Bird AF Boost 的代码，只使用其中的一个模型文件。
+
+### English
+
+Changes since v0.5.15. The example firmware version is 05.16. **Sitting birds work on one Z8; following birds in flight has not been confirmed on a camera yet.**
+
+- **The Birds model is now `BIRDFIND.BIN` instead of `PCNNP744_V4.BIN`.** In test photos with a 600 mm lens it found very small, distant and partly hidden sparrows; V4 found almost none in similar scenes. It comes from the same project, [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models), under the same licence. The models of the other subjects are unchanged.
+- **Steadier subject tracking has a new rule for Birds in Auto-area AF.** It starts with the bird the camera chooses, and another detection can take over the focus box only when it moves. Lamps, roof ends and other still objects no longer take the box away. The rule never removes the focus box by itself. Tracking of the other subjects and in the other AF-area modes is exactly as in v0.5.15. See [the guide](docs/subject-detection.md#birds).
+- Known limits: a bird that is mostly hidden may not be found, and a focus box that starts on a lamp does not move to a bird sitting still next to it.
+- None of the code of the removed Bird AF Boost is included, only one of its model files.
+
 ## v0.5.15 — i 菜单的峰值对焦项目显示 a13，合成列表左对齐 / The Focus peaking tile of the i menu shows a13, merge list left-aligned
 
 以下为相对 v0.5.14 的变化。示例固件版本为 05.15。**两项均已在一台 Z8 上测试可用。**

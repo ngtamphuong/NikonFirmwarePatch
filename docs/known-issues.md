@@ -1,14 +1,14 @@
-> 当前四组版本 v0.5.15 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.16 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.15；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.16；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## 拍摄对象侦测与 AF
 
-- **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用，但鸟类的效果不如人物；没有做过与原厂的对比测量。
-- **鸟类的跟踪调整（v0.5.13）尚未在相机上测试。** 如果侦测落在翅膀或尾部，对焦框可能在那里停留更久；切换到另一只鸟也可能更慢。要恢复原厂跟踪，请在不选“更稳定的对象跟踪”的情况下重新构建，其他对象也随之恢复。
-- **Bird AF Boost 已在 v0.5.11 中移除。** 请勿使用 v0.5.9 和 v0.5.10 的这一选项：在使用相同代码的测试版固件中，相机曾在连拍时停止响应，原因未确认。鸟类请使用 V4 模型。不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md)。
+- **v0.5.7 的侦测模型和 AF 选项只在一台 Z8 上试用过。** 可正常使用；没有做过与原厂的对比测量。
+- **跟随飞行中的鸟（v0.5.16）尚未在相机上确认。** 停着的鸟已在一台 Z8 上测试可用。被大部分遮挡的鸟可能找不到；对焦框起初在灯具上时，不会转到旁边静止的鸟。要恢复原厂跟踪，请在不选“更稳定的对象跟踪”的情况下重新构建，其他对象也随之恢复。
+- **Bird AF Boost 已在 v0.5.11 中移除。** 请勿使用 v0.5.9 和 v0.5.10 的这一选项：在使用相同代码的测试版固件中，相机曾在连拍时停止响应，原因未确认。v0.5.16 的鸟类模型来自同一项目，但不包含该选项的代码。不读取存储卡上的 `BIRDFIND` 和 `BIRDEXAM`。见[说明](subject-detection.md#鸟类)。
 
 ## RAW 连拍与预拍摄
 
@@ -89,13 +89,13 @@
 
 ## English
 
-Applies to the current four-group release, v0.5.15, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.16, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### Subject detection and AF
 
-- **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work, but birds do not work as well as people. No measured comparison with Nikon's firmware has been made.
-- **The tracking adjustments for Birds (v0.5.13) have not been tested on a camera yet.** If detection lands on a wing or the tail, the focus box may stay there longer, and moving to another bird may be slower. To get Nikon's tracking back, build again without Steadier subject tracking; this also applies to the other subjects.
-- **Bird AF Boost was removed in v0.5.11.** Do not use this option of v0.5.9 and v0.5.10: in test firmware with the same code, the camera stopped responding during bursts, and the cause was not found. Use the V4 model for birds. `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#english).
+- **The detection models and AF options of v0.5.7 have been tried on one Z8 only.** They work. No measured comparison with Nikon's firmware has been made.
+- **Following birds in flight (v0.5.16) has not been confirmed on a camera yet.** Sitting birds work on one Z8. A bird that is mostly hidden may not be found, and a focus box that starts on a lamp does not move to a bird sitting still next to it. To get Nikon's tracking back, build again without Steadier subject tracking; this also applies to the other subjects.
+- **Bird AF Boost was removed in v0.5.11.** Do not use this option of v0.5.9 and v0.5.10: in test firmware with the same code, the camera stopped responding during bursts, and the cause was not found. The Birds model of v0.5.16 comes from the same project, but none of that option's code is included. `BIRDFIND` and `BIRDEXAM` on a memory card are not read. See [the guide](subject-detection.md#birds).
 
 ### RAW capture and pre-capture
 

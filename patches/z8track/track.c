@@ -14,6 +14,7 @@
  */
 #include "upstream/z8_subject_policy_v2.c"
 #include "upstream/z8_hook_b1_af_roi.c"
+#include "birds.h"
 
 #define READY_VA   (Z8_AI_HUB_STATE_VA + 0x3F0u)
 #define READY      UINT32_C(0x4E465037)          /* 'NFP7' */
@@ -34,6 +35,8 @@ void *memcpy(void *restrict d, const void *restrict s, size_t n) {
     return d;
 }
 
+static int bird_rule(void) { return bird_state()->on == 1u; }
+
 static volatile uint32_t *word(uint64_t va) { return (volatile uint32_t *)(uintptr_t)va; }
 
 static void init(void) {
@@ -46,6 +49,8 @@ static void init(void) {
     };
     for (uint32_t i = 0u; i < sizeof(absent) / sizeof(absent[0]); ++i)
         for (uint32_t k = 0u; k < 8u; ++k) word(absent[i])[k] = 0u;
+    pol_zero_words(bird_state(), (uint32_t)(sizeof(bird_state_t) / 4u));
+    bird_state()->gid = -1;
     z8_af_b1_init_defaults(b1);
     b1->flags = Z8_B1_FLAG_DEFAULT_MASK | Z8_B1_FLAG_STANDALONE_NO_NF;
     z8_subject_policy_init_defaults(pol);
@@ -72,6 +77,7 @@ static void follow_setting(void) {
     case 4u: case 6u: profile = Z8_POL_PROFILE_VEHICLE; break;
     default: on = 0u; break;
     }
+    bird_state()->on = mode == 5u;
     if (pol->profile == profile && pol->enabled == on && b1->enabled == on && b1->feature_mask == feat) return;
     pol->profile = profile;
     pol->feature_mask = Z8_POL_V2_FEAT_ALL;

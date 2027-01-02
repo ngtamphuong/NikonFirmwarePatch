@@ -344,10 +344,10 @@
     "tracking": [
       {
         "offset": "0x770000",
-        "bytes": 83060,
+        "bytes": 83736,
         "purpose": "subject tracking: code",
-        "old_sha256": "9b3700728d944ada31c51c06b1ce622425bbf5195fe0848d9e440e1cc096dc36",
-        "new_sha256": "6ee39b47757b456100bca87af260e2072a1adf701ec791d8cab92c14de96f0d6"
+        "old_sha256": "6b8daa0776a75f49c73a99b4d3dd2e40f61166337b23b411ad75cb41444a1fc9",
+        "new_sha256": "515d5955e7a04540497e777093ff22a40aca354d15d6766e44ef6793f0829dd7"
       },
       {
         "offset": "0xc9f990",

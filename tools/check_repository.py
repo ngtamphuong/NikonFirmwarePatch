@@ -108,7 +108,7 @@ WPF_ICONS = {
 MODEL_FILES = {
     "resources/models/PCNNP700.BIN": "f5b0800857bbe9aacd9e4ae0ff8da704c2f79c941d11779a7a06bc94450df556",
     "resources/models/PCNNP740.BIN": "7601c2aa6877a81c729c79a21ca12973ab5905f1f440818b9fd9cb29e3d15d1b",
-    "resources/models/PCNNP744_V4.BIN": "e8bdffbbd230db63e8e8d451afa4377cdabfc5ac3d24ea759d97af158d12694a",
+    "resources/models/BIRDFIND.BIN": "cd2a44c3965b6a6f5eca720b28194cf28fa92a8b2339193443a6a7964de100de",
     "resources/models/PCNNP750_CAL.BIN": "a5f1bb540d83d3dc44338e595feca75d4634e9330ff0986d0fc70d9d7f150d0c",
     "resources/models/PCNNP754.BIN": "ebfdf5c2a568799c7ecc74f3bfd0fadc8c0f325c96d1368c0e90c8034b332682",
     "resources/models/QDATA_ANI_V2.BIN": "1be1ce6e46203a1cbd9b422a4f4c695a121553b01034874aa1ba5b5b9431e82d",

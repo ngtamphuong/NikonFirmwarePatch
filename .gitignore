@@ -49,7 +49,7 @@ secrets.json
 # Third-party models and single-point AF data, requested as repository assets; pinned by SHA-256.
 !/resources/models/PCNNP700.BIN
 !/resources/models/PCNNP740.BIN
-!/resources/models/PCNNP744_V4.BIN
+!/resources/models/BIRDFIND.BIN
 !/resources/models/PCNNP750_CAL.BIN
 !/resources/models/PCNNP754.BIN
 !/resources/models/QDATA_ANI_V2.BIN

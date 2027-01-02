@@ -1405,6 +1405,11 @@ static __attribute__((noinline)) void pol_l2t_end_frame(
  * 6. Hook Site A1 (0x40FEAEC0) Pre-Commit Core (r111 Champion)
  * ============================================================================ */
 
+/* NikonFirmwarePatch: choice of the bird, see ../birds.h */
+static int bird_rule(void);
+static int32_t bird_choose(z8_subject_policy_state_t *st, const z8_commit_ctx_t *ctx,
+                           const pol_cand_t *cands, int32_t n, int32_t stock);
+
 static uint8_t pol_on_commit_core(z8_subject_policy_state_t *st, z8_commit_ctx_t *ctx) {
     if (!pol_nf_allowed(st)) {
         st->bypass_disabled++;
@@ -1945,6 +1950,16 @@ static uint8_t pol_on_commit_core(z8_subject_policy_state_t *st, z8_commit_ctx_t
         st->coast_active = st->coast_frames = 0u;
         st->pending_gid = -1;
         st->pending_streak = 0u;
+    } else if (vip_gid < 0 && !strict_user_box && !has_bounded_af && bird_rule()) {
+        /* NikonFirmwarePatch: Birds follow the detector's finds; the subject is never taken away */
+        chosen_ci = bird_choose(st, ctx, cands, n_cands, stock_pri_ci);
+        if (chosen_ci < 0) {
+            pol_reset_tracking_state(st);
+        } else if (cands[chosen_ci].gid != prev_active_gid) {
+            pol_reset_tracking_state(st);
+            st->active_gid = cands[chosen_ci].gid;
+        }
+        st->coast_active = st->coast_frames = 0u;
     } else if (vip_box_ok) {
         /* VIP Re-ID Coexistence + Unified 4D Kinematic & Blink Stabilization */
         chosen_ci          = vip_ci;

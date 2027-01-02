@@ -45,7 +45,7 @@ enum AFOption: String, CaseIterable, Identifiable, Sendable {
         case .singlePoint:
             "Adds subject detection to Single-point AF, for photo and video: a box marks the subject while your focus point stays visible. The other AF-area modes work as Nikon designed them: Wide-area, 3D-tracking, Subject-tracking and Auto-area AF detect subjects, and Dynamic-area AF does not."
         case .tracking:
-            "Designed to stay on the same subject and its eye or head instead of jumping to another subject, the background or something passing in front. It follows the camera's Subject detection setting, including Birds. Off keeps Nikon's tracking."
+            "Designed to stay on the same subject and its eye or head instead of jumping to another subject, the background or something passing in front. It follows the camera's Subject detection setting. With Birds in Auto-area AF, lamps and other still objects do not take the box away from the bird. Off keeps Nikon's tracking."
         }
     }
 

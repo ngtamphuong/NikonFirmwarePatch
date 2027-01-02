@@ -4,7 +4,7 @@
 
 ## 简体中文
 
-v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测模型和 AF 选项默认全部开启。全部关闭时，侦测模型和 AF 逻辑与原厂相同。这些选项已在一台 Z8 上试用：侦测框可小到只框住对象的眼睛，单点 AF 的侦测工作正常；鸟类的效果不如人物。
+v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测模型和 AF 选项默认全部开启。全部关闭时，侦测模型和 AF 逻辑与原厂相同。这些选项已在一台 Z8 上试用：侦测框可小到只框住对象的眼睛，单点 AF 的侦测工作正常；鸟类的情况见[下文](#鸟类)。
 
 ### 替换侦测模型
 
@@ -14,7 +14,7 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测�
 |---|---|---|
 | 人物 | `people` | `PCNNP700.BIN` |
 | 动物 | `animals` | `PCNNP740.BIN`、`QDATA_ANI_V2.BIN` |
-| 鸟类 | `birds` | `PCNNP744_V4.BIN` |
+| 鸟类 | `birds` | `BIRDFIND.BIN` |
 | 交通工具 | `vehicles` | `PCNNP750_CAL.BIN`、`QDATA_VEH_V2.BIN` |
 | 飞机 | `airplanes` | `PCNNP754.BIN` |
 
@@ -29,11 +29,23 @@ v0.5.7 增加的可选项，与四组功能分开选择。在应用中，侦测�
   - 用相位差深度信息避开背景和前方遮挡物；
   - 对动物、鸟类和交通工具，把 AF 目标收紧到对象本身。
 
-  它跟随相机的“拍摄对象侦测”设定；“自动”使用不偏向某类对象的通用参数，“关闭”使用原厂跟踪。v0.5.13 起，“鸟类”使用与“动物”相同的参数（尚未在相机上测试）；此前的版本使用原厂跟踪。
+  它跟随相机的“拍摄对象侦测”设定；“自动”使用不偏向某类对象的通用参数，“关闭”使用原厂跟踪。设为“鸟类”且使用自动区域 AF 时，由下文的规则决定跟随哪只鸟；其他 AF 区域使用与“动物”相同的参数。
 
   它与自定义设定 a3“锁定跟踪”不冲突：跟踪调整决定跟随哪个对象和部位，a3 仍决定对焦距离突然变化时相机多快作出反应。跟踪调整不读取也不更改 a3。两者都会在物体从前方经过时延迟反应，因此 a3 设得较高时，有意切换对象可能显得较慢。
 
-z8-extended 的 Bird AF Boost（`BIRDFIND` 和 `BIRDEXAM`）是 v0.5.9 和 v0.5.10 的实验选项，**已在 v0.5.11 中移除**：测试中相机曾在连拍时停止响应，对焦框也会在鸟的头部、身体和翅膀之间跳动。请勿再使用那两版中的这一选项。鸟类请使用 V4 模型，可配合上面的跟踪调整。
+### 鸟类
+
+v0.5.16 起，鸟类模型改为 `BIRDFIND.BIN`（此前为 `PCNNP744_V4.BIN`）。它写入固件，取代原厂的鸟类模型，照片和视频均使用。在一台 Z8 上配合 600 mm 镜头试用时，它能找到很小、很远或部分被遮挡的麻雀；此前的 V4 模型在同类场景中几乎找不到。
+
+选用“更稳定的对象跟踪”，并使用“鸟类”和自动区域 AF 时：
+
+- 从相机自己选择的鸟开始；
+- 只有当另一个侦测结果相对当前对象**移动**，并且明显更像鸟，或当前对象已经找不到时，对焦框才会转过去。灯具、屋檐等静止物体即使被误认为鸟，也不会抢走对焦框；
+- 此规则不会自行取消对焦框。
+
+停在枝头或栏杆上的鸟已在一台 Z8 上测试可用。**起飞和飞行中的跟踪尚未在相机上确认**：目前只用此前拍摄的照片在电脑上模拟过。被大部分遮挡的鸟仍可能找不到；如果对焦框起初就在灯具上，它不会转到旁边静止的鸟，请重新启动对焦或移动画面。
+
+`BIRDFIND` 也曾是 Bird AF Boost（v0.5.9 和 v0.5.10 的实验选项）的一部分，该选项**已在 v0.5.11 中移除**，因为测试中相机曾在连拍时停止响应。v0.5.16 只使用这个模型文件，不包含 Bird AF Boost 的代码和第二个模型。请勿再使用那两版中的这一选项。
 
 ### 随附文件
 
@@ -45,12 +57,12 @@ z8-extended 的 Bird AF Boost（`BIRDFIND` 和 `BIRDEXAM`）是 v0.5.9 和 v0.5.
 ```sh
 python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-tools raw-precapture \
   --subject-models people animals birds vehicles airplanes --af-options single-point tracking \
-  --version 05.15 --tag p0 --output build/af
+  --version 05.16 --tag p0 --output build/af
 ```
 
 ## English
 
-These options are new in v0.5.7 and are chosen separately from the four feature groups. In the apps, all the models and AF options start on. With everything off, the detection models and the AF logic are Nikon's. They have been tried on one Z8: the detection box can be as small as a subject's eye, and detection in Single-point AF works well. Birds do not work as well as people.
+These options are new in v0.5.7 and are chosen separately from the four feature groups. In the apps, all the models and AF options start on. With everything off, the detection models and the AF logic are Nikon's. They have been tried on one Z8: the detection box can be as small as a subject's eye, and detection in Single-point AF works well. For birds, see [below](#birds).
 
 ### Replacement detection models
 
@@ -60,7 +72,7 @@ Each subject is chosen on its own. A subject that is not chosen keeps Nikon's mo
 |---|---|---|
 | People | `people` | `PCNNP700.BIN` |
 | Animals | `animals` | `PCNNP740.BIN`, `QDATA_ANI_V2.BIN` |
-| Birds | `birds` | `PCNNP744_V4.BIN` |
+| Birds | `birds` | `BIRDFIND.BIN` |
 | Vehicles | `vehicles` | `PCNNP750_CAL.BIN`, `QDATA_VEH_V2.BIN` |
 | Airplanes | `airplanes` | `PCNNP754.BIN` |
 
@@ -75,11 +87,23 @@ The two QDATA files are the animal and vehicle networks the camera uses in photo
   - use phase-detection depth to avoid the background and objects in front;
   - fit the AF target more tightly to animals, birds and vehicles.
 
-  They follow the camera's Subject detection setting. Auto uses general settings that favour no kind of subject; Off uses Nikon's tracking. Since v0.5.13, Birds uses the same settings as Animals (not tested on a camera yet); earlier versions used Nikon's tracking for Birds.
+  They follow the camera's Subject detection setting. Auto uses general settings that favour no kind of subject; Off uses Nikon's tracking. With Birds in Auto-area AF, the rule below decides which bird to follow; the other AF-area modes use the same settings as Animals.
 
   They do not conflict with Custom Setting a3, Focus tracking with lock-on. They decide which subject and part to follow; a3 still decides how quickly the camera reacts when the focus distance suddenly changes. They neither read nor change a3. Both delay a reaction to something passing in front, so with a high a3 setting a deliberate change of subject may feel slower.
 
-z8-extended's Bird AF Boost (`BIRDFIND` and `BIRDEXAM`) was an experimental option of v0.5.9 and v0.5.10 and **was removed in v0.5.11**: in tests the camera stopped responding during bursts, and the focus box jumped between the head, body and wings of a bird. Do not use the option in those two versions any more. For birds, use the V4 model, with the tracking adjustments above if you like.
+### Birds
+
+Since v0.5.16 the Birds model is `BIRDFIND.BIN` (before: `PCNNP744_V4.BIN`). It is written into the firmware in place of Nikon's Birds model and is used for photo and video. On one Z8 with a 600 mm lens it found very small, distant and partly hidden sparrows; the earlier V4 model found almost none in similar scenes.
+
+With Steadier subject tracking, Birds and Auto-area AF:
+
+- the camera starts with the bird it chooses itself;
+- the focus box moves to another detection only when that one **moves** relative to the subject, and is clearly more like a bird or the subject can no longer be found. Lamps, roof ends and other still objects that are mistaken for a bird do not take the box away;
+- the rule never removes the focus box by itself.
+
+Sitting birds work on one Z8. **Following a bird at take-off and in flight has not been confirmed on a camera yet**; it was only simulated on a computer with photos taken earlier. A bird that is mostly hidden may still not be found. If the box starts on a lamp, it does not move to a bird sitting still next to it: start focusing again or reframe.
+
+`BIRDFIND` was also part of Bird AF Boost, an experimental option of v0.5.9 and v0.5.10 that **was removed in v0.5.11** because the camera stopped responding during bursts in tests. v0.5.16 uses only this model file, without the code or the second model of Bird AF Boost. Do not use the option in those two versions any more.
 
 ### Included files
 
